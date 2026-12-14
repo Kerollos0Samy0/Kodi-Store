@@ -1,5 +1,6 @@
 import { Sparkles, Truck, ShieldCheck, MessageSquare, Ruler } from 'lucide-react';
 import { STORE_CONFIG } from '../data/catalog';
+import GarmentMockup from './GarmentMockup';
 
 export default function Hero() {
   return (
@@ -41,17 +42,65 @@ export default function Hero() {
           </div>
 
           <div className="hero-collage">
-            <div className="collage-main">
-              <img src="/images/hoodie-oversize-pink.jpg" alt="Kodi Oversize Hoodie Pastel Pink" />
-              <span className="photo-tag">هودي أوفر سايز • تصوير حقيقي</span>
+            <div
+              className="collage-main"
+              style={{
+                background: 'radial-gradient(circle at 50% 40%, #2a2725 0%, #141312 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '22px',
+              }}
+            >
+              <GarmentMockup
+                garmentType="stonewashed"
+                colorHex="#46494E"
+                view="front"
+                placement="center-chest"
+                ideaText="WINTER 26"
+                showGuide={false}
+              />
+              <span className="photo-tag">هودي محجّر • قريباً الصور الرسمية</span>
             </div>
             <div className="collage-side">
-              <div className="collage-tile">
-                <img src="/images/hoodie-oversize-sage.jpg" alt="Kodi Oversize Hoodie Sage Green" />
-                <span className="photo-tag">Sage Green</span>
+              <div
+                className="collage-tile"
+                style={{
+                  background: 'radial-gradient(circle, #f3ede5 0%, #dfd5c8 100%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '12px',
+                }}
+              >
+                <GarmentMockup
+                  garmentType="hoodie"
+                  colorHex="#5D7A6E"
+                  view="front"
+                  placement="none"
+                  showGuide={false}
+                  compact
+                />
+                <span className="photo-tag">هودي أوفر سايز</span>
               </div>
-              <div className="collage-tile">
-                <img src="/images/crewneck-plum.jpg" alt="Kodi Plain Crewneck Deep Plum" />
+              <div
+                className="collage-tile"
+                style={{
+                  background: 'radial-gradient(circle, #f3ede5 0%, #dfd5c8 100%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '12px',
+                }}
+              >
+                <GarmentMockup
+                  garmentType="crewneck"
+                  colorHex="#432440"
+                  view="front"
+                  placement="none"
+                  showGuide={false}
+                  compact
+                />
                 <span className="photo-tag">كرونيك سادة</span>
               </div>
             </div>

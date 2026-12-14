@@ -7,7 +7,6 @@ import {
   ShoppingBag,
   MessageCircle,
   CheckCircle2,
-  Image as ImageIcon,
 } from 'lucide-react';
 import { COLORS, ONEPIECE_CONFIG, STORE_CONFIG } from '../data/catalog';
 import GarmentMockup from './GarmentMockup';
@@ -26,7 +25,6 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
   const [scale, setScale] = useState(100);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
-  const [showRealPhoto, setShowRealPhoto] = useState(false);
 
   const fileInputRef = useRef(null);
 
@@ -61,7 +59,6 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
     reader.onload = () => {
       setUploadedImage(reader.result);
       setUploadedFileName(file.name);
-      setShowRealPhoto(false);
     };
     reader.readAsDataURL(file);
   };
@@ -130,73 +127,34 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
               <div className="view-tabs" role="tablist">
                 <button
                   type="button"
-                  className={`view-tab ${!showRealPhoto && view === 'front' ? 'active' : ''}`}
-                  onClick={() => {
-                    setShowRealPhoto(false);
-                    setView('front');
-                  }}
+                  className={`view-tab ${view === 'front' ? 'active' : ''}`}
+                  onClick={() => setView('front')}
                 >
                   الوجه الأمامي (Front)
                 </button>
                 <button
                   type="button"
-                  className={`view-tab ${!showRealPhoto && view === 'back' ? 'active' : ''}`}
-                  onClick={() => {
-                    setShowRealPhoto(false);
-                    setView('back');
-                  }}
+                  className={`view-tab ${view === 'back' ? 'active' : ''}`}
+                  onClick={() => setView('back')}
                 >
                   الظهر (Back)
                 </button>
               </div>
-
-              <button
-                type="button"
-                className={`view-tab ${showRealPhoto ? 'active' : ''}`}
-                style={{
-                  border: '1px solid var(--dark-border)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-                onClick={() => setShowRealPhoto((prev) => !prev)}
-              >
-                <ImageIcon size={14} />
-                <span>{showRealPhoto ? 'العودة للموك أب' : 'صورة الخامة الحقيقية'}</span>
-              </button>
             </div>
 
             <div className="mockup-canvas-wrap">
-              {showRealPhoto ? (
-                <div style={{ textAlign: 'center', width: '100%' }}>
-                  <img
-                    src={activeColor.photo || '/images/collection-rack.jpg'}
-                    alt={activeColor.name}
-                    style={{
-                      maxHeight: 370,
-                      margin: '0 auto',
-                      borderRadius: 12,
-                      border: '1px solid var(--dark-border)',
-                    }}
-                  />
-                  <p style={{ fontSize: '0.78rem', color: '#bcb3ab', marginTop: 8 }}>
-                    صورة استوديو حقيقية لخامة Kodi ({activeColor.name})
-                  </p>
-                </div>
-              ) : (
-                <GarmentMockup
-                  garmentType={garment.mockupType}
-                  colorHex={activeColor.hex}
-                  view={view}
-                  placement={placement.id}
-                  uploadedImage={uploadedImage}
-                  artworkScale={scale}
-                  artworkOffsetX={offsetX}
-                  artworkOffsetY={offsetY}
-                  ideaText={idea}
-                  vibe={vibe}
-                />
-              )}
+              <GarmentMockup
+                garmentType={garment.mockupType}
+                colorHex={activeColor.hex}
+                view={view}
+                placement={placement.id}
+                uploadedImage={uploadedImage}
+                artworkScale={scale}
+                artworkOffsetX={offsetX}
+                artworkOffsetY={offsetY}
+                ideaText={idea}
+                vibe={vibe}
+              />
             </div>
 
             <div className="stage-notice">
@@ -250,10 +208,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                         height: 28,
                         outlineColor: activeColorId === cId ? '#ffffff' : '#554d46',
                       }}
-                      onClick={() => {
-                        setColorId(cId);
-                        setShowRealPhoto(false);
-                      }}
+                      onClick={() => setColorId(cId)}
                     />
                   );
                 })}

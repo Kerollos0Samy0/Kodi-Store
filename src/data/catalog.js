@@ -16,17 +16,18 @@ export const STORE_CONFIG = {
   },
 };
 
+// يمكنك إضافة رابط الصورة الرسمية لكل لون لاحقاً عبر خاصية photo: '/images/...'
 export const COLORS = {
-  sage: { id: 'sage', name: 'أخضر سيج', en: 'Sage Green', hex: '#5D7A6E', photo: '/images/hoodie-oversize-sage.jpg' },
-  pink: { id: 'pink', name: 'بيبي بينك', en: 'Pastel Pink', hex: '#E39AA8', photo: '/images/hoodie-oversize-pink.jpg' },
-  royal: { id: 'royal', name: 'أزرق رويال', en: 'Royal Blue', hex: '#284C8F', photo: '/images/hoodie-oversize-royal.jpg' },
-  petrol: { id: 'petrol', name: 'أزرق بترولي', en: 'Petrol Blue', hex: '#1F5C73', photo: '/images/hoodie-regular-petrol.jpg' },
-  plum: { id: 'plum', name: 'برجندي غامق', en: 'Deep Plum', hex: '#432440', photo: '/images/crewneck-plum.jpg' },
-  navy: { id: 'navy', name: 'كحلي', en: 'Navy Blue', hex: '#212B46', photo: '/images/crewneck-navy.jpg' },
-  black: { id: 'black', name: 'أسود فحمي', en: 'Jet Black', hex: '#181818', photo: '/images/collection-rack.jpg' },
-  charcoal: { id: 'charcoal', name: 'رمادي محجّر', en: 'Washed Charcoal', hex: '#46494E', photo: '/images/collection-rack.jpg' },
-  brown: { id: 'brown', name: 'بني شوكولاتة', en: 'Espresso Brown', hex: '#633725', photo: '/images/collection-rack.jpg' },
-  offwhite: { id: 'offwhite', name: 'أوف وايت', en: 'Off-White', hex: '#EAE4DA', photo: '/images/collection-rack.jpg' },
+  sage: { id: 'sage', name: 'أخضر سيج', en: 'Sage Green', hex: '#5D7A6E' },
+  pink: { id: 'pink', name: 'بيبي بينك', en: 'Pastel Pink', hex: '#E39AA8' },
+  royal: { id: 'royal', name: 'أزرق رويال', en: 'Royal Blue', hex: '#284C8F' },
+  petrol: { id: 'petrol', name: 'أزرق بترولي', en: 'Petrol Blue', hex: '#1F5C73' },
+  plum: { id: 'plum', name: 'برجندي غامق', en: 'Deep Plum', hex: '#432440' },
+  navy: { id: 'navy', name: 'كحلي', en: 'Navy Blue', hex: '#212B46' },
+  black: { id: 'black', name: 'أسود فحمي', en: 'Jet Black', hex: '#181818' },
+  charcoal: { id: 'charcoal', name: 'رمادي محجّر', en: 'Washed Charcoal', hex: '#46494E' },
+  brown: { id: 'brown', name: 'بني شوكولاتة', en: 'Espresso Brown', hex: '#633725' },
+  offwhite: { id: 'offwhite', name: 'أوف وايت', en: 'Off-White', hex: '#EAE4DA' },
 };
 
 // أسعار مقترحة للبيع القطاعي بناءً على تكلفة الجملة + الطباعة والتغليف (عدّلها حسب هامش ربحك)
@@ -47,7 +48,6 @@ export const PRODUCTS = [
     colors: ['charcoal', 'black', 'brown', 'navy', 'plum'],
     sizes: ['M', 'L', 'XL', '2XL'],
     defaultColor: 'charcoal',
-    image: '/images/collection-rack.jpg',
     hasMockupPreview: true,
     mockupGarment: 'stonewashed',
   },
@@ -72,7 +72,6 @@ export const PRODUCTS = [
     sizes: ['M', 'L', 'XL', '2XL'],
     regularSizes: ['M', 'L', 'XL', '2XL', '3XL'],
     defaultColor: 'sage',
-    image: '/images/hoodie-oversize-sage.jpg',
     hasMockupPreview: true,
     mockupGarment: 'hoodie',
   },
@@ -98,7 +97,6 @@ export const PRODUCTS = [
     sizes: ['M', 'L', 'XL', '2XL'],
     regularSizes: ['M', 'L', 'XL', '2XL', '3XL'],
     defaultColor: 'pink',
-    image: '/images/hoodie-oversize-pink.jpg',
     hasMockupPreview: true,
     mockupGarment: 'hoodie',
   },
@@ -117,7 +115,6 @@ export const PRODUCTS = [
     colors: ['plum', 'navy', 'black', 'offwhite', 'sage'],
     sizes: ['M', 'L', 'XL', '2XL'],
     defaultColor: 'plum',
-    image: '/images/crewneck-plum.jpg',
     hasMockupPreview: true,
     mockupGarment: 'crewneck',
   },
@@ -137,7 +134,6 @@ export const PRODUCTS = [
     colors: ['navy', 'plum', 'black', 'offwhite'],
     sizes: ['M', 'L', 'XL', '2XL'],
     defaultColor: 'navy',
-    image: '/images/crewneck-navy.jpg',
     hasMockupPreview: true,
     mockupGarment: 'crewneck',
   },
@@ -154,8 +150,10 @@ export const BUNDLES = [
     savings: 150,
     description: 'قطعتين تغطي طول الأسبوع (الكرونيك للشغل والجامعة تحت الجاكيت + الهودي للخروجات) بخصم فوري 150 ج.م.',
     itemsSummary: '1x هودي أوفر سايز سادة + 1x كرونيك سادة',
-    image: '/images/hoodie-oversize-sage.jpg',
-    secondaryImage: '/images/crewneck-plum.jpg',
+    mockups: [
+      { type: 'hoodie', hex: '#5D7A6E', printed: false },
+      { type: 'crewneck', hex: '#432440', printed: false },
+    ],
   },
   {
     id: 'bundle-duo-printed',
@@ -167,8 +165,10 @@ export const BUNDLES = [
     savings: 190,
     description: 'اختيار مثالي لرأس السنة وأعياد الميلاد — خصم 190 ج.م على الهوديين المطبوعين مع تغليف هدايا مرتب.',
     itemsSummary: '2x هودي مطبوع (كابلز / أصدقاء)',
-    image: '/images/hoodie-oversize-pink.jpg',
-    secondaryImage: '/images/hoodie-oversize-royal.jpg',
+    mockups: [
+      { type: 'hoodie', hex: '#E39AA8', printed: true },
+      { type: 'hoodie', hex: '#284C8F', printed: true },
+    ],
   },
 ];
 

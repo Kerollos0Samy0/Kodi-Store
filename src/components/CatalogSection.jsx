@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShoppingBag, Sparkles, Ruler, Eye } from 'lucide-react';
+import { ShoppingBag, Sparkles, Ruler } from 'lucide-react';
 import { PRODUCTS, BUNDLES, COLORS } from '../data/catalog';
 import GarmentMockup from './GarmentMockup';
 
@@ -8,7 +8,6 @@ function ProductCard({ product, onAddToCart, onOpenSizeGuide }) {
   const [selectedFit, setSelectedFit] = useState(product.fitOptions ? product.fitOptions[0].id : null);
   const [selectedSize, setSelectedSize] = useState('L');
   const [selectedTheme, setSelectedTheme] = useState(product.printThemes ? product.printThemes[0] : '');
-  const [showMockupMode, setShowMockupMode] = useState(false);
 
   const activeColorObj = COLORS[selectedColor] || COLORS.black;
   const activeFitObj = product.fitOptions?.find((f) => f.id === selectedFit);
@@ -17,11 +16,6 @@ function ProductCard({ product, onAddToCart, onOpenSizeGuide }) {
     selectedFit === 'regular' && product.regularSizes ? product.regularSizes : product.sizes;
   const effectiveSize = availableSizes.includes(selectedSize) ? selectedSize : availableSizes[0];
   const chartId = activeFitObj ? activeFitObj.chartId : product.chartId;
-
-  // هل اللون المختار له صورة استوديو حقيقية خاصة به أم نعرض الموك أب التفاعلي بلونه؟
-  const hasDedicatedPhoto =
-    activeColorObj.photo &&
-    (activeColorObj.photo !== '/images/collection-rack.jpg' || product.id === 'stonewashed-hoodie');
 
   const handleAdd = () => {
     onAddToCart({
@@ -42,59 +36,29 @@ function ProductCard({ product, onAddToCart, onOpenSizeGuide }) {
   return (
     <article className="product-card">
       <div className="product-media">
-        {showMockupMode || !hasDedicatedPhoto ? (
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'radial-gradient(circle, #f3ede5 0%, #dfd5c8 100%)',
-              padding: '18px',
-            }}
-          >
-            <GarmentMockup
-              garmentType={product.mockupGarment}
-              colorHex={activeColorObj.hex}
-              view="front"
-              placement={product.category === 'printed' ? 'center-chest' : 'none'}
-              ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
-              showGuide={false}
-              compact
-            />
-          </div>
-        ) : (
-          <img src={activeColorObj.photo || product.image} alt={`${product.name} - ${activeColorObj.name}`} />
-        )}
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'radial-gradient(circle, #f3ede5 0%, #dfd5c8 100%)',
+            padding: '18px',
+          }}
+        >
+          <GarmentMockup
+            garmentType={product.mockupGarment}
+            colorHex={activeColorObj.hex}
+            view="front"
+            placement={product.category === 'printed' ? 'center-chest' : 'none'}
+            ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
+            showGuide={false}
+            compact
+          />
+        </div>
 
         <span className="product-badge">{product.badge}</span>
-
-        {hasDedicatedPhoto && (
-          <button
-            type="button"
-            onClick={() => setShowMockupMode((prev) => !prev)}
-            style={{
-              position: 'absolute',
-              bottom: '10px',
-              left: '10px',
-              background: 'rgba(17,17,16,0.8)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '999px',
-              padding: '4px 10px',
-              fontSize: '0.73rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-            }}
-          >
-            <Eye size={13} />
-            <span>{showMockupMode ? 'صورة الاستوديو' : 'معاينة الموك أب'}</span>
-          </button>
-        )}
       </div>
 
       <div className="product-body">
@@ -282,8 +246,31 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
             {BUNDLES.map((b) => (
               <div key={b.id} className="bundle-card">
                 <div className="bundle-thumbs">
-                  <img src={b.image} alt={b.name} />
-                  <img src={b.secondaryImage} alt={b.subtitle} />
+                  {(b.mockups || []).map((mk, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        background: 'radial-gradient(circle, #f3ede5 0%, #dfd5c8 100%)',
+                        borderRadius: 8,
+                        border: '1px solid var(--border)',
+                        padding: 6,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        aspectRatio: '3 / 4',
+                      }}
+                    >
+                      <GarmentMockup
+                        garmentType={mk.type}
+                        colorHex={mk.hex}
+                        view="front"
+                        placement={mk.printed ? 'center-chest' : 'none'}
+                        ideaText={mk.printed ? 'KODI' : ''}
+                        showGuide={false}
+                        compact
+                      />
+                    </div>
+                  ))}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                   <span
