@@ -155,6 +155,12 @@ textarea {
   color: var(--ink);
 }
 
+.brand-logo-img {
+  height: 31px;
+  width: auto;
+  display: block;
+}
+
 .logo-pill {
   background: var(--ink);
   color: #ffffff;

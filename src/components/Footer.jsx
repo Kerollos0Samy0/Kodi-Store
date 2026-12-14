@@ -8,12 +8,11 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-              <span
-                className="logo-pill"
-                style={{ background: '#ffffff', color: '#111111', fontSize: '1.15rem' }}
-              >
-                Kodi
-              </span>
+              <img
+                src="/kodi-logo.png"
+                alt="Kodi"
+                style={{ height: 28, width: 'auto', filter: 'brightness(0) invert(1)' }}
+              />
               <span className="ltr" style={{ fontSize: '0.82rem', color: '#bdb4ac' }}>
                 Do it Yourself • Unisex Wear
               </span>
