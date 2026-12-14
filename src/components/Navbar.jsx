@@ -10,8 +10,8 @@ export default function Navbar({ cartCount, onOpenCart }) {
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#top" className="brand-mark">
-            <img src="/kodi-logo.png" alt={STORE_CONFIG.brandName} className="brand-logo-img" />
             <span className="brand-sub ltr">Do it Yourself</span>
+            <img src="/kodi-logo.png" alt={STORE_CONFIG.brandName} className="brand-logo-img" />
           </a>
 
           <nav className="nav-links" aria-label="التنقل الرئيسي">

@@ -8,14 +8,14 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+              <span className="ltr" style={{ fontSize: '0.82rem', color: '#bdb4ac' }}>
+                Do it Yourself • Unisex Wear
+              </span>
               <img
                 src="/kodi-logo.png"
                 alt="Kodi"
                 style={{ height: 28, width: 'auto', filter: 'brightness(0) invert(1)' }}
               />
-              <span className="ltr" style={{ fontSize: '0.82rem', color: '#bdb4ac' }}>
-                Do it Yourself • Unisex Wear
-              </span>
             </div>
             <p style={{ fontSize: '0.84rem', color: '#a89f97', maxWidth: 460 }}>
               براند أزياء شبابية مصري — خامات قطن تقيلة وقَصّة أوفر سايز مظبوطة، مع استوديو{' '}
