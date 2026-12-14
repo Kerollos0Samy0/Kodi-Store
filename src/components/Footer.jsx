@@ -27,7 +27,7 @@ export default function Footer() {
             <div>
               <strong>سياسة التجهيز والاستبدال:</strong>
             </div>
-            <div style={{ color: '#a89f97' }}>• استبدال خلال 14 يوماً للقطع السادة والمحجّر والمطبوع الجاهز.</div>
+            <div style={{ color: '#a89f97' }}>• استبدال خلال 14 يوماً للقطع السادة والمحجّر.</div>
             <div style={{ color: '#a89f97' }}>• طلبات OnePiece [1/1] تُنفذ خصيصاً خلال 4–6 أيام بعربون 50%.</div>
           </div>
 
