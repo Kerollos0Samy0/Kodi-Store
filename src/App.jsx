@@ -1,0 +1,128 @@
+import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import CatalogSection from './components/CatalogSection';
+import OnePieceStudio from './components/OnePieceStudio';
+import SizeGuideSection from './components/SizeGuideSection';
+import CartDrawer from './components/CartDrawer';
+import Footer from './components/Footer';
+
+const STORAGE_KEY = 'kodi_winter26_cart_v1';
+
+export default function App() {
+  const [cart, setCart] = useState(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [cartOpen, setCartOpen] = useState(false);
+  const [sizeModalChart, setSizeModalChart] = useState(null);
+  const [toast, setToast] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // ignore storage errors
+    }
+  }, [cart]);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 2600);
+  };
+
+  const handleAddToCart = (newItem) => {
+    setCart((prev) => {
+      const existing = prev.find((it) => it.key === newItem.key);
+      if (existing) {
+        return prev.map((it) =>
+          it.key === newItem.key ? { ...it, quantity: it.quantity + newItem.quantity } : it
+        );
+      }
+      return [...prev, newItem];
+    });
+    showToast(`تمت إضافة "${newItem.title}" إلى السلة ✓`);
+  };
+
+  const handleOpenCheckoutWithItem = (newItem) => {
+    setCart((prev) => [...prev, newItem]);
+    setCartOpen(true);
+  };
+
+  const handleUpdateQty = (key, delta) => {
+    setCart((prev) =>
+      prev
+        .map((it) => (it.key === key ? { ...it, quantity: it.quantity + delta } : it))
+        .filter((it) => it.quantity > 0)
+    );
+  };
+
+  const handleRemoveItem = (key) => {
+    setCart((prev) => prev.filter((it) => it.key !== key));
+  };
+
+  const cartCount = cart.reduce((sum, it) => sum + it.quantity, 0);
+
+  return (
+    <>
+      <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+
+      <main>
+        <Hero />
+        <CatalogSection
+          onAddToCart={handleAddToCart}
+          onOpenSizeGuide={(chartId) => setSizeModalChart(chartId || 'oversizeHoodie')}
+        />
+        <OnePieceStudio
+          onAddToCart={handleAddToCart}
+          onOpenCheckoutWithItem={handleOpenCheckoutWithItem}
+          onOpenSizeGuide={(chartId) => setSizeModalChart(chartId || 'oversizeHoodie')}
+        />
+        <SizeGuideSection />
+      </main>
+
+      <Footer />
+
+      <CartDrawer
+        isOpen={cartOpen}
+        onClose={() => setCartOpen(false)}
+        items={cart}
+        onUpdateQty={handleUpdateQty}
+        onRemoveItem={handleRemoveItem}
+        onClearCart={() => setCart([])}
+      />
+
+      {sizeModalChart && (
+        <div
+          className="overlay overlay-center"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSizeModalChart(null);
+          }}
+        >
+          <div className="modal-box">
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 4 }}>
+              <button
+                type="button"
+                className="btn btn-light btn-sm"
+                onClick={() => setSizeModalChart(null)}
+              >
+                <X size={16} />
+                <span>إغلاق</span>
+              </button>
+            </div>
+            <SizeGuideSection key={sizeModalChart} initialChartId={sizeModalChart} inModal />
+          </div>
+        </div>
+      )}
+
+      {toast && <div className="toast">{toast}</div>}
+    </>
+  );
+}

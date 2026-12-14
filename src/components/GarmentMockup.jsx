@@ -1,0 +1,360 @@
+import { useId } from 'react';
+
+function isLightHex(hex) {
+  const clean = (hex || '#181818').replace('#', '');
+  const r = parseInt(clean.slice(0, 2), 16) || 0;
+  const g = parseInt(clean.slice(2, 4), 16) || 0;
+  const b = parseInt(clean.slice(4, 6), 16) || 0;
+  const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+  return luma > 155;
+}
+
+/**
+ * محرك موك أب تفاعلي بدقة استوديو للملابس (هودي أوفر سايز / محجّر / كرونيك)
+ * يدعم الوجه الأمامي والخلفي، تغيير الألوان الفوري، نسيج المحجّر، ومنطقة معاينة التصميم
+ */
+export default function GarmentMockup({
+  garmentType = 'hoodie', // 'hoodie' | 'stonewashed' | 'crewneck'
+  colorHex = '#181818',
+  view = 'front', // 'front' | 'back'
+  placement = 'center-chest', // 'left-chest' | 'center-chest' | 'full-back' | 'front-back'
+  uploadedImage = null,
+  artworkScale = 100,
+  artworkOffsetX = 0,
+  artworkOffsetY = 0,
+  ideaText = '',
+  vibe = '',
+  showGuide = true,
+  compact = false,
+}) {
+  const uid = useId().replace(/:/g, '');
+  const light = isLightHex(colorHex);
+  const strokeColor = light ? 'rgba(20, 18, 16, 0.24)' : 'rgba(255, 255, 255, 0.18)';
+  const seamColor = light ? 'rgba(20, 18, 16, 0.16)' : 'rgba(255, 255, 255, 0.14)';
+  const shadowFill = light ? 'rgba(0, 0, 0, 0.08)' : 'rgba(0, 0, 0, 0.26)';
+  const innerHoodFill = light ? 'rgba(0, 0, 0, 0.14)' : 'rgba(0, 0, 0, 0.42)';
+  const guideStroke = light ? 'rgba(122, 46, 46, 0.7)' : 'rgba(232, 180, 154, 0.78)';
+  const textOnGarment = light ? '#1E1B18' : '#F6EFE8';
+
+  const isHoodie = garmentType === 'hoodie' || garmentType === 'stonewashed';
+  const isStonewashed = garmentType === 'stonewashed';
+
+  // هل يجب عرض منطقة الطباعة في الواجهة الحالية؟
+  const showArtworkOnCurrentView =
+    (view === 'front' && (placement === 'left-chest' || placement === 'center-chest' || placement === 'front-back')) ||
+    (view === 'back' && (placement === 'full-back' || placement === 'front-back'));
+
+  // إحداثيات منطقة الطباعة في الـ ViewBox (400 x 460)
+  let zone = { x: 145, y: 145, w: 110, h: 120 };
+  if (view === 'front') {
+    if (placement === 'left-chest') {
+      zone = { x: 214, y: 142, w: 52, h: 52 };
+    } else {
+      zone = { x: 144, y: 145, w: 112, h: 115 };
+    }
+  } else {
+    zone = { x: 132, y: 130, w: 136, h: 175 };
+  }
+
+  const scaleFactor = artworkScale / 100;
+  const artW = zone.w * scaleFactor;
+  const artH = zone.h * scaleFactor;
+  const artX = zone.x + (zone.w - artW) / 2 + artworkOffsetX;
+  const artY = zone.y + (zone.h - artH) / 2 + artworkOffsetY;
+
+  return (
+    <svg
+      viewBox="0 0 400 460"
+      style={{
+        width: '100%',
+        maxWidth: compact ? '250px' : '370px',
+        height: 'auto',
+        filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',
+        userSelect: 'none',
+      }}
+      role="img"
+      aria-label="معاينة موك أب Kodi"
+    >
+      <defs>
+        {/* تدرج إضاءة ناعم لإعطاء حجم القماش */}
+        <linearGradient id={`shade-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity={light ? '0.18' : '0.1'} />
+          <stop offset="55%" stopColor="#000000" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity={light ? '0.12' : '0.28'} />
+        </linearGradient>
+
+        {/* فلتر نسيج محجّر (Stonewashed Texture) */}
+        {isStonewashed && (
+          <filter id={`stonewash-${uid}`} x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="4" seed="11" result="noise" />
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 0.88  0 0 0 0 0.86  0 0 0 0 0.84  0 0 0 0.24 0"
+              in="noise"
+              result="washed"
+            />
+            <feComposite in="washed" in2="SourceAlpha" operator="in" result="clipped" />
+            <feMerge>
+              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="clipped" />
+            </feMerge>
+          </filter>
+        )}
+
+        {/* قص منطقة الطباعة داخل جسم القطعة */}
+        <clipPath id={`body-clip-${uid}`}>
+          <path d="M118,86 L156,74 L244,74 L282,86 L346,162 L358,318 L316,322 L298,200 L294,398 L106,398 L102,200 L84,322 L42,318 L54,162 Z" />
+        </clipPath>
+      </defs>
+
+      <g filter={isStonewashed ? `url(#stonewash-${uid})` : undefined}>
+        {/* الجسم الرئيسي والأكمام (Drop Shoulder Oversized Silhouette) */}
+        <path
+          d="M118,86 L156,74 Q200,82 244,74 L282,86 L344,158 L358,312 L316,318 L296,204 L294,396 L106,396 L104,204 L84,318 L42,312 L56,158 Z"
+          fill={colorHex}
+          stroke={strokeColor}
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+
+        {/* تظليل ثلاثي الأبعاد للقماش */}
+        <path
+          d="M118,86 L156,74 Q200,82 244,74 L282,86 L344,158 L358,312 L316,318 L296,204 L294,396 L106,396 L104,204 L84,318 L42,312 L56,158 Z"
+          fill={`url(#shade-${uid})`}
+          pointerEvents="none"
+        />
+
+        {/* خطوط خياطة الأكتاف الساقطة (Drop Shoulder Seams) */}
+        <path d="M104,204 L82,132" stroke={seamColor} strokeWidth="1.4" strokeDasharray="3 2" fill="none" />
+        <path d="M296,204 L318,132" stroke={seamColor} strokeWidth="1.4" strokeDasharray="3 2" fill="none" />
+
+        {/* ثنيات خفيفة تحت الإبط لإعطاء واقعية */}
+        <path d="M104,204 Q112,216 116,232" stroke={shadowFill} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <path d="M296,204 Q288,216 284,232" stroke={shadowFill} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+
+        {/* أساور الأكمام (Ribbed Cuffs) */}
+        <path
+          d="M42,312 L84,318 L81,342 L45,336 Z"
+          fill={colorHex}
+          stroke={strokeColor}
+          strokeWidth="1.4"
+        />
+        <path d="M45,336 L81,342 L81,342" stroke={shadowFill} strokeWidth="3" opacity="0.5" />
+
+        <path
+          d="M358,312 L316,318 L319,342 L355,336 Z"
+          fill={colorHex}
+          stroke={strokeColor}
+          strokeWidth="1.4"
+        />
+
+        {/* حزام الوسط (Ribbed Bottom Hem) */}
+        <rect
+          x="106"
+          y="394"
+          width="188"
+          height="28"
+          rx="4"
+          fill={colorHex}
+          stroke={strokeColor}
+          strokeWidth="1.4"
+        />
+        <rect x="106" y="394" width="188" height="28" rx="4" fill={shadowFill} opacity="0.32" pointerEvents="none" />
+        <line x1="108" y1="395" x2="292" y2="395" stroke={seamColor} strokeWidth="1.2" strokeDasharray="3 2" />
+
+        {/* تفاصيل الكابيشو أو ياقة الكرونيك */}
+        {isHoodie ? (
+          view === 'front' ? (
+            <g>
+              {/* الكابيشو الأمامي مع تقاطع الرقبة المميز لـ Kodi Oversize */}
+              <path
+                d="M150,76 Q146,34 176,24 Q200,19 224,24 Q254,34 250,76 Q226,104 200,108 Q174,104 150,76 Z"
+                fill={colorHex}
+                stroke={strokeColor}
+                strokeWidth="1.6"
+              />
+              {/* التجويف الداخلي للكابيشو */}
+              <path
+                d="M164,74 Q166,42 200,38 Q234,42 236,74 Q216,96 200,102 Q184,96 164,74 Z"
+                fill={innerHoodFill}
+              />
+              {/* تقاطع الكابيشو عند الرقبة */}
+              <path d="M166,76 Q192,98 214,106" stroke={strokeColor} strokeWidth="1.6" fill="none" />
+              <path d="M234,76 Q208,98 186,106" stroke={strokeColor} strokeWidth="1.6" fill="none" />
+            </g>
+          ) : (
+            <g>
+              {/* الكابيشو من الخلف */}
+              <path
+                d="M154,75 Q172,56 200,56 Q228,56 246,75 L254,112 Q226,136 200,136 Q174,136 146,112 Z"
+                fill={colorHex}
+                stroke={strokeColor}
+                strokeWidth="1.6"
+              />
+              <path
+                d="M154,75 Q200,88 246,75"
+                stroke={shadowFill}
+                strokeWidth="3"
+                fill="none"
+              />
+              <path d="M148,112 Q200,134 252,112" stroke={seamColor} strokeWidth="1.3" strokeDasharray="3 2" fill="none" />
+            </g>
+          )
+        ) : (
+          /* ياقة الكرونيك الدائرية (Ribbed Crewneck Collar) */
+          <g>
+            {view === 'front' ? (
+              <>
+                <path
+                  d="M156,74 Q200,114 244,74 Q236,64 200,68 Q164,64 156,74 Z"
+                  fill={innerHoodFill}
+                  stroke={strokeColor}
+                  strokeWidth="1.4"
+                />
+                <path
+                  d="M150,76 Q200,124 250,76"
+                  stroke={strokeColor}
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                  fill="none"
+                  opacity="0.35"
+                />
+                <path
+                  d="M152,75 Q200,122 248,75"
+                  stroke={seamColor}
+                  strokeWidth="1.4"
+                  strokeDasharray="3 2"
+                  fill="none"
+                />
+              </>
+            ) : (
+              <>
+                <path
+                  d="M156,74 Q200,90 244,74 Q230,68 200,70 Q170,68 156,74 Z"
+                  fill={innerHoodFill}
+                  stroke={strokeColor}
+                  strokeWidth="1.4"
+                />
+                <path
+                  d="M153,77 Q200,95 247,77"
+                  stroke={seamColor}
+                  strokeWidth="1.4"
+                  strokeDasharray="3 2"
+                  fill="none"
+                />
+              </>
+            )}
+          </g>
+        )}
+
+        {/* جيب الكانجارو الأمامي للهودي */}
+        {isHoodie && view === 'front' && (
+          <g>
+            <path
+              d="M142,292 L258,292 L274,358 L266,393 L134,393 L126,358 Z"
+              fill={colorHex}
+              stroke={strokeColor}
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M142,292 L258,292 L274,358 L266,393 L134,393 L126,358 Z"
+              fill={shadowFill}
+              opacity="0.16"
+              pointerEvents="none"
+            />
+            {/* فتحتا اليد */}
+            <path d="M142,292 L126,358" stroke={seamColor} strokeWidth="2" />
+            <path d="M258,292 L274,358" stroke={seamColor} strokeWidth="2" />
+            <path
+              d="M145,296 L255,296"
+              stroke={seamColor}
+              strokeWidth="1.1"
+              strokeDasharray="3 2"
+            />
+          </g>
+        )}
+      </g>
+
+      {/* منطقة معاينة الطباعة والتصميم */}
+      {showArtworkOnCurrentView && (
+        <g clipPath={`url(#body-clip-${uid})`}>
+          {showGuide && (
+            <rect
+              x={zone.x}
+              y={zone.y}
+              width={zone.w}
+              height={zone.h}
+              rx="6"
+              fill="none"
+              stroke={guideStroke}
+              strokeWidth="1.3"
+              strokeDasharray="4 3"
+            />
+          )}
+
+          {uploadedImage ? (
+            <image
+              href={uploadedImage}
+              x={artX}
+              y={artY}
+              width={artW}
+              height={artH}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          ) : (
+            <g>
+              {/* معاينة تيبوجرافي افتراضية تعبر عن OnePiece 1/1 */}
+              <rect
+                x={zone.x + 6}
+                y={zone.y + 8}
+                width={zone.w - 12}
+                height={zone.h - 16}
+                rx="6"
+                fill={light ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)'}
+              />
+              <text
+                x={zone.x + zone.w / 2}
+                y={zone.y + zone.h / 2 - (placement === 'left-chest' ? 4 : 12)}
+                textAnchor="middle"
+                fill={textOnGarment}
+                fontWeight="800"
+                fontSize={placement === 'left-chest' ? '9' : '14'}
+                fontFamily="Space Grotesk, Cairo, sans-serif"
+              >
+                KODI [1/1]
+              </text>
+              {placement !== 'left-chest' && (
+                <>
+                  <text
+                    x={zone.x + zone.w / 2}
+                    y={zone.y + zone.h / 2 + 8}
+                    textAnchor="middle"
+                    fill={textOnGarment}
+                    opacity="0.82"
+                    fontSize="8.5"
+                    fontWeight="600"
+                  >
+                    {ideaText?.trim()
+                      ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
+                      : vibe || 'ONEPIECE EDITION'}
+                  </text>
+                  <text
+                    x={zone.x + zone.w / 2}
+                    y={zone.y + zone.h / 2 + 24}
+                    textAnchor="middle"
+                    fill={light ? '#7A2E2E' : '#E8B49A'}
+                    fontSize="7.5"
+                    fontWeight="700"
+                  >
+                    EXCLUSIVE ARTWORK
+                  </text>
+                </>
+              )}
+            </g>
+          )}
+        </g>
+      )}
+    </svg>
+  );
+}
