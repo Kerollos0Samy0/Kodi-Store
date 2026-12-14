@@ -30,16 +30,18 @@ export const COLORS = {
   offwhite: { id: 'offwhite', name: 'أوف وايت', en: 'Off-White', hex: '#EAE4DA' },
 };
 
-// أسعار مقترحة للبيع القطاعي بناءً على تكلفة الجملة + الطباعة والتغليف (عدّلها حسب هامش ربحك)
+// الأسعار المعتمدة لـ Kodi Winter 26 (سادة / مطبوع / برايفت)
+export const SHOW_BUNDLES = false;
+
 export const PRODUCTS = [
   {
     id: 'stonewashed-hoodie',
     category: 'stonewashed',
-    badge: 'الأكثر جذباً 🔥',
-    name: 'هودي محجّر (Stonewashed)',
+    categories: ['stonewashed', 'basics'],
+    badge: 'الأكثر طلباً 🔥',
+    name: 'هودي محجّر سادة (Stonewashed)',
     enName: 'Stonewashed Street Hoodie',
-    price: 790,
-    compareAt: 890,
+    price: 700,
     fitLabel: 'Stonewashed Fit',
     chartId: 'stonewashedHoodie',
     description:
@@ -54,19 +56,19 @@ export const PRODUCTS = [
   {
     id: 'plain-hoodie',
     category: 'basics',
+    categories: ['basics'],
     badge: 'Kodi Basics',
     name: 'هودي سادة',
     enName: 'Essential Plain Hoodie',
-    price: 690,
-    oversizeAddOn: 30, // +30 ج.م للأوفر سايز (720 ج.م)
+    price: 600,
     fitOptions: [
-      { id: 'oversize', label: 'أوفر سايز (Drop Shoulder)', chartId: 'oversizeHoodie', addPrice: 30 },
       { id: 'regular', label: 'تلبيس عادي (كلاسيك)', chartId: 'regularHoodie', addPrice: 0 },
+      { id: 'oversize', label: 'أوفر سايز (Drop Shoulder)', chartId: 'oversizeHoodie', addPrice: 50 },
     ],
-    fitLabel: 'Oversize / Regular',
-    chartId: 'oversizeHoodie',
+    fitLabel: 'Regular / Oversize',
+    chartId: 'regularHoodie',
     description:
-      'القطعة الأساسية لكل يوم — خامة قطن تقيلة ناعمة من الداخل، متوفر بقَصّة أوفر سايز أو تلبيس عادي بألوان شتوية غنية.',
+      'القطعة الأساسية لكل يوم — خامة قطن تقيلة ناعمة من الداخل، متوفر بتلبيس عادي (600 ج.م) أو أوفر سايز (650 ج.م).',
     highlights: ['متوفر تلبيس عادي وأوفر سايز', 'أكمام وأساور متماسكة', 'ثبات لون بعد الغسيل'],
     colors: ['sage', 'pink', 'royal', 'petrol', 'black', 'brown', 'offwhite'],
     sizes: ['M', 'L', 'XL', '2XL'],
@@ -76,37 +78,13 @@ export const PRODUCTS = [
     mockupGarment: 'hoodie',
   },
   {
-    id: 'printed-hoodie',
-    category: 'printed',
-    badge: 'Studio Prints 🎨',
-    name: 'هودي مطبوع',
-    enName: 'Graphic Printed Hoodie',
-    price: 820,
-    compareAt: 920,
-    fitOptions: [
-      { id: 'oversize', label: 'أوفر سايز (Drop Shoulder)', chartId: 'oversizeHoodie', addPrice: 30 },
-      { id: 'regular', label: 'تلبيس عادي (كلاسيك)', chartId: 'regularHoodie', addPrice: 0 },
-    ],
-    fitLabel: 'Oversize / Regular',
-    chartId: 'oversizeHoodie',
-    description:
-      'اختر من تصاميم استوديو Kodi الجاهزة أو ابعتلنا تصميمك/صورتك نطبعها بجودة DTF عالية الثبات على خامة قطن تقيلة.',
-    highlights: ['طباعة أصلية عالية الثبات', 'مناسب للهدايا والكابلز', 'تنفيذ خلال 2–4 أيام'],
-    printThemes: ['تصميم من استوديو Kodi', 'كورة / رياضة', 'أنمي / بوب كالتشر', 'كابلز / أصدقاء', 'سأرسل صورتي على واتساب'],
-    colors: ['black', 'sage', 'pink', 'royal', 'offwhite', 'brown'],
-    sizes: ['M', 'L', 'XL', '2XL'],
-    regularSizes: ['M', 'L', 'XL', '2XL', '3XL'],
-    defaultColor: 'pink',
-    hasMockupPreview: true,
-    mockupGarment: 'hoodie',
-  },
-  {
     id: 'plain-crewneck',
     category: 'basics',
+    categories: ['basics'],
     badge: 'الأكثر عملية',
     name: 'كرونيك سادة',
     enName: 'Essential Plain Crewneck',
-    price: 590,
+    price: 550,
     fitLabel: 'Crewneck Fit',
     chartId: 'crewneck',
     description:
@@ -119,12 +97,58 @@ export const PRODUCTS = [
     mockupGarment: 'crewneck',
   },
   {
+    id: 'printed-stonewashed-hoodie',
+    category: 'printed',
+    categories: ['stonewashed', 'printed'],
+    badge: 'Stonewashed Print 🎨',
+    name: 'هودي محجّر مطبوع',
+    enName: 'Stonewashed Graphic Hoodie',
+    price: 800,
+    fitLabel: 'Stonewashed Fit',
+    chartId: 'stonewashedHoodie',
+    description:
+      'الجمع بين المظهر المحجّر التقيل (Vintage Washed) وطباعة DTF عالية الثبات من تصاميم استوديو Kodi أو تصميمك الخاص.',
+    highlights: ['خامة محجّرة + طباعة أصلية', 'ثبات عالي للغسيل', 'تنفيذ خلال 2–4 أيام'],
+    printThemes: ['تصميم من استوديو Kodi', 'كورة / رياضة', 'أنمي / بوب كالتشر', 'تيبوجرافي عربي', 'سأرسل صورتي على واتساب'],
+    colors: ['charcoal', 'black', 'brown', 'navy', 'plum'],
+    sizes: ['M', 'L', 'XL', '2XL'],
+    defaultColor: 'charcoal',
+    hasMockupPreview: true,
+    mockupGarment: 'stonewashed',
+  },
+  {
+    id: 'printed-hoodie',
+    category: 'printed',
+    categories: ['printed'],
+    badge: 'Studio Prints 🎨',
+    name: 'هودي مطبوع',
+    enName: 'Graphic Printed Hoodie',
+    price: 700,
+    fitOptions: [
+      { id: 'regular', label: 'تلبيس عادي (كلاسيك)', chartId: 'regularHoodie', addPrice: 0 },
+      { id: 'oversize', label: 'أوفر سايز (Drop Shoulder)', chartId: 'oversizeHoodie', addPrice: 50 },
+    ],
+    fitLabel: 'Regular / Oversize',
+    chartId: 'regularHoodie',
+    description:
+      'اختر من تصاميم استوديو Kodi الجاهزة أو ابعتلنا تصميمك/صورتك نطبعها بجودة DTF عالية الثبات على هودي عادي (700) أو أوفر سايز (750).',
+    highlights: ['طباعة أصلية عالية الثبات', 'مناسب للهدايا والكابلز', 'تنفيذ خلال 2–4 أيام'],
+    printThemes: ['تصميم من استوديو Kodi', 'كورة / رياضة', 'أنمي / بوب كالتشر', 'كابلز / أصدقاء', 'سأرسل صورتي على واتساب'],
+    colors: ['black', 'sage', 'pink', 'royal', 'offwhite', 'brown'],
+    sizes: ['M', 'L', 'XL', '2XL'],
+    regularSizes: ['M', 'L', 'XL', '2XL', '3XL'],
+    defaultColor: 'pink',
+    hasMockupPreview: true,
+    mockupGarment: 'hoodie',
+  },
+  {
     id: 'printed-crewneck',
     category: 'printed',
+    categories: ['printed'],
     badge: 'Smart Graphic',
     name: 'كرونيك مطبوع',
     enName: 'Graphic Printed Crewneck',
-    price: 720,
+    price: 650,
     fitLabel: 'Crewneck Fit',
     chartId: 'crewneck',
     description:
@@ -139,46 +163,26 @@ export const PRODUCTS = [
   },
 ];
 
-export const BUNDLES = [
-  {
-    id: 'bundle-university',
-    badge: 'الأكثر توفيراً',
-    name: 'باندل الجامعة والشتاء (Layering Bundle)',
-    subtitle: 'هودي أوفر سايز سادة + كرونيك سادة',
-    price: 1160,
-    originalPrice: 1310,
-    savings: 150,
-    description: 'قطعتين تغطي طول الأسبوع (الكرونيك للشغل والجامعة تحت الجاكيت + الهودي للخروجات) بخصم فوري 150 ج.م.',
-    itemsSummary: '1x هودي أوفر سايز سادة + 1x كرونيك سادة',
-    mockups: [
-      { type: 'hoodie', hex: '#5D7A6E', printed: false },
-      { type: 'crewneck', hex: '#432440', printed: false },
-    ],
-  },
-  {
-    id: 'bundle-duo-printed',
-    badge: 'هدايا وكابلز 🖤',
-    name: 'باندل الكابلز والأصدقاء (Duo Printed)',
-    subtitle: '2 هودي مطبوع (بتصميم موحد أو تصميمين)',
-    price: 1450,
-    originalPrice: 1640,
-    savings: 190,
-    description: 'اختيار مثالي لرأس السنة وأعياد الميلاد — خصم 190 ج.م على الهوديين المطبوعين مع تغليف هدايا مرتب.',
-    itemsSummary: '2x هودي مطبوع (كابلز / أصدقاء)',
-    mockups: [
-      { type: 'hoodie', hex: '#E39AA8', printed: true },
-      { type: 'hoodie', hex: '#284C8F', printed: true },
-    ],
-  },
-];
+// مؤجلة لمرحلة لاحقة حسب قرار الإدارة
+export const BUNDLES = [];
 
 export const ONEPIECE_CONFIG = {
   baseGarments: [
     {
+      id: 'classic',
+      label: 'هودي عادي برايفت',
+      sub: 'تلبيس كلاسيك • قطن تقيل',
+      price: 800,
+      chartId: 'regularHoodie',
+      mockupType: 'hoodie',
+      colors: ['sage', 'pink', 'royal', 'petrol', 'black', 'brown', 'offwhite'],
+      sizes: ['M', 'L', 'XL', '2XL', '3XL'],
+    },
+    {
       id: 'oversize',
-      label: 'هودي أوفر سايز سادة',
-      sub: 'Drop Shoulder • ثقيل 100% قطن',
-      price: 990,
+      label: 'هودي أوفر سايز برايفت',
+      sub: 'Drop Shoulder • 100% قطن',
+      price: 850,
       chartId: 'oversizeHoodie',
       mockupType: 'hoodie',
       colors: ['black', 'sage', 'pink', 'royal', 'brown', 'offwhite'],
@@ -186,9 +190,9 @@ export const ONEPIECE_CONFIG = {
     },
     {
       id: 'stonewashed',
-      label: 'هودي محجّر (Stonewashed)',
+      label: 'هودي محجّر برايفت (Stonewashed)',
       sub: 'أعلى فئة • Vintage Washed',
-      price: 1090,
+      price: 900,
       chartId: 'stonewashedHoodie',
       mockupType: 'stonewashed',
       colors: ['charcoal', 'black', 'brown', 'navy', 'plum'],
@@ -196,9 +200,9 @@ export const ONEPIECE_CONFIG = {
     },
     {
       id: 'crewneck',
-      label: 'كرونيك سادة',
+      label: 'كرونيك برايفت',
       sub: 'قَصّة شيك بدون كابيشو',
-      price: 890,
+      price: 750,
       chartId: 'crewneck',
       mockupType: 'crewneck',
       colors: ['plum', 'navy', 'black', 'offwhite', 'sage'],

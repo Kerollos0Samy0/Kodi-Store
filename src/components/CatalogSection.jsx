@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ShoppingBag, Sparkles, Ruler } from 'lucide-react';
-import { PRODUCTS, BUNDLES, COLORS } from '../data/catalog';
+import { PRODUCTS, BUNDLES, COLORS, SHOW_BUNDLES } from '../data/catalog';
 import GarmentMockup from './GarmentMockup';
 
 function ProductCard({ product, onAddToCart, onOpenSizeGuide }) {
@@ -187,24 +187,26 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
   const [filter, setFilter] = useState('all');
 
   const filters = [
-    { id: 'all', label: 'الكل (5 قطع)' },
+    { id: 'all', label: 'الكل (6 موديلات)' },
     { id: 'stonewashed', label: 'هودي محجّر' },
     { id: 'basics', label: 'الأساسيات السادة' },
     { id: 'printed', label: 'المطبوع (Studio Prints)' },
   ];
 
   const visibleProducts =
-    filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
+    filter === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => (p.categories || [p.category]).includes(filter));
 
   return (
     <section id="catalog" className="section">
       <div className="container">
         <div className="section-header">
           <div>
-            <h2 className="section-title">كولكشن شتاء 26 — الـ 5 قطع الأساسية</h2>
+            <h2 className="section-title">كولكشن شتاء 26 — السادة والمحجّر والمطبوع</h2>
             <p className="section-subtitle">
-              اختر اللون والمقاس وتأكد من الأبعاد بالسنتيمتر، أو حوّل أي قطعة لنسخة{' '}
-              <strong className="ltr">OnePiece [1/1]</strong> حصرية.
+              اختر اللون والمقاس وتأكد من الأبعاد بالسنتيمتر، أو صمّم نسختك الحصرية{' '}
+              <strong className="ltr">OnePiece [1/1]</strong> في الاستوديو بالأسفل.
             </p>
           </div>
 
@@ -233,7 +235,8 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
           ))}
         </div>
 
-        {/* قسم الباندلات */}
+        {/* قسم الباندلات — مؤجل لمرحلة لاحقة */}
+        {SHOW_BUNDLES && BUNDLES.length > 0 && (
         <div id="bundles" style={{ marginTop: 46 }}>
           <div className="section-header" style={{ marginBottom: 16 }}>
             <div>
@@ -322,6 +325,7 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

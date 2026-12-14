@@ -32,7 +32,7 @@ export default function Hero() {
                 <span>صمّم قطعتك OnePiece [1/1]</span>
               </a>
               <a href="#catalog" className="btn btn-primary">
-                <span>تسوق كولكشن الشتاء (5 قطع)</span>
+                <span>تسوق كولكشن الشتاء (6 موديلات)</span>
               </a>
               <a href="#size-guide" className="btn btn-light">
                 <Ruler size={17} />

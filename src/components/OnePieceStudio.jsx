@@ -44,6 +44,9 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
     if (nextG && !nextG.colors.includes(colorId)) {
       setColorId(nextG.colors[0]);
     }
+    if (nextG && !nextG.sizes.includes(size)) {
+      setSize(nextG.sizes.includes('L') ? 'L' : nextG.sizes[0]);
+    }
   };
 
   const handlePlacementChange = (p) => {

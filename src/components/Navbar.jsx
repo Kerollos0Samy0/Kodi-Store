@@ -16,7 +16,6 @@ export default function Navbar({ cartCount, onOpenCart }) {
 
           <nav className="nav-links" aria-label="التنقل الرئيسي">
             <a href="#catalog">كولكشن الشتاء</a>
-            <a href="#bundles">الباندلات والعروض</a>
             <a href="#onepiece-studio">استوديو OnePiece 1/1</a>
             <a href="#size-guide">جدول المقاسات</a>
           </nav>
