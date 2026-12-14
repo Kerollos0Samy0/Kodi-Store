@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CatalogSection from './components/CatalogSection';
@@ -11,6 +12,7 @@ import Footer from './components/Footer';
 const STORAGE_KEY = 'kodi_winter26_cart_v1';
 
 export default function App() {
+  const { t } = useLanguage();
   const [cart, setCart] = useState(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -46,7 +48,7 @@ export default function App() {
       }
       return [...prev, newItem];
     });
-    showToast(`تمت إضافة "${newItem.title}" إلى السلة ✓`);
+    showToast(t.catalog.addedToast.replace('{title}', newItem.title));
   };
 
   const handleOpenCheckoutWithItem = (newItem) => {
@@ -114,7 +116,7 @@ export default function App() {
                 onClick={() => setSizeModalChart(null)}
               >
                 <X size={16} />
-                <span>إغلاق</span>
+                <span>{t.catalog.close}</span>
               </button>
             </div>
             <SizeGuideSection key={sizeModalChart} initialChartId={sizeModalChart} inModal />

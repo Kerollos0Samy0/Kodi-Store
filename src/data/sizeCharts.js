@@ -1,57 +1,52 @@
-// جداول المقاسات الفعلية المستخرجة من بيانات Kodi Winter 26 (بالسنتيمتر)
+// جداول المقاسات الفعلية (عربي / إنجليزي — بالسنتيمتر)
 export const SIZE_CHARTS = {
   oversizeHoodie: {
     id: 'oversizeHoodie',
-    label: 'هودي أوفر سايز',
-    sublabel: 'قَصّة واسعة (Drop Shoulder)',
+    label: { ar: 'هودي أوفر سايز', en: 'Oversized Hoodie' },
+    sublabel: { ar: 'قَصّة واسعة (Drop Shoulder)', en: 'Relaxed Drop-Shoulder Fit' },
     rows: [
-      { size: 'M', length: 77, width: 61, weightHint: '60 - 75 كجم' },
-      { size: 'L', length: 79, width: 62.5, weightHint: '75 - 88 كجم' },
-      { size: 'XL', length: 81, width: 64.5, weightHint: '88 - 102 كجم' },
-      { size: '2XL', length: 83, width: 67, weightHint: '102 - 118 كجم' },
+      { size: 'M', length: 77, width: 61, weightHint: { ar: '60 - 75 كجم', en: '60 - 75 kg' } },
+      { size: 'L', length: 79, width: 62.5, weightHint: { ar: '75 - 88 كجم', en: '75 - 88 kg' } },
+      { size: 'XL', length: 81, width: 64.5, weightHint: { ar: '88 - 102 كجم', en: '88 - 102 kg' } },
+      { size: '2XL', length: 83, width: 67, weightHint: { ar: '102 - 118 كجم', en: '102 - 118 kg' } },
     ],
   },
   regularHoodie: {
     id: 'regularHoodie',
-    label: 'هودي تلبيس عادي',
-    sublabel: 'قَصّة كلاسيك مظبوطة',
+    label: { ar: 'هودي تلبيس عادي', en: 'Classic Hoodie' },
+    sublabel: { ar: 'قَصّة كلاسيك مظبوطة', en: 'Standard Regular Cut' },
     rows: [
-      { size: 'M', length: 75, width: 51, weightHint: '58 - 70 كجم' },
-      { size: 'L', length: 76.5, width: 53, weightHint: '70 - 80 كجم' },
-      { size: 'XL', length: 79, width: 55, weightHint: '80 - 92 كجم' },
-      { size: '2XL', length: 81, width: 57, weightHint: '92 - 105 كجم' },
-      { size: '3XL', length: 83, width: 59, weightHint: '105 - 118 كجم' },
+      { size: 'M', length: 75, width: 51, weightHint: { ar: '58 - 70 كجم', en: '58 - 70 kg' } },
+      { size: 'L', length: 76.5, width: 53, weightHint: { ar: '70 - 80 كجم', en: '70 - 80 kg' } },
+      { size: 'XL', length: 79, width: 55, weightHint: { ar: '80 - 92 كجم', en: '80 - 92 kg' } },
+      { size: '2XL', length: 81, width: 57, weightHint: { ar: '92 - 105 كجم', en: '92 - 105 kg' } },
+      { size: '3XL', length: 83, width: 59, weightHint: { ar: '105 - 118 كجم', en: '105 - 118 kg' } },
     ],
   },
   stonewashedHoodie: {
     id: 'stonewashedHoodie',
-    label: 'هودي محجّر (Stonewashed)',
-    sublabel: 'مقاسات مريحة مخصصة للمحجّر (تحقق في الشات لو حابب مقاس أوسع)',
-    // ملحوظة للمؤسس: إذا كان مقاس المحجّر عندك مطابقاً للتلبيس العادي أو الأوفر سايز عدّل الجدول هنا بسهولة
+    label: { ar: 'هودي محجّر', en: 'Stonewashed' },
+    sublabel: { ar: 'مقاسات مريحة للمحجّر', en: 'Comfort Street Fit' },
     rows: [
-      { size: 'M', length: 75, width: 53, weightHint: '60 - 72 كجم' },
-      { size: 'L', length: 77, width: 55, weightHint: '72 - 84 كجم' },
-      { size: 'XL', length: 79, width: 58, weightHint: '84 - 96 كجم' },
-      { size: '2XL', length: 81, width: 61, weightHint: '96 - 110 كجم' },
+      { size: 'M', length: 75, width: 53, weightHint: { ar: '60 - 72 كجم', en: '60 - 72 kg' } },
+      { size: 'L', length: 77, width: 55, weightHint: { ar: '72 - 84 كجم', en: '72 - 84 kg' } },
+      { size: 'XL', length: 79, width: 58, weightHint: { ar: '84 - 96 كجم', en: '84 - 96 kg' } },
+      { size: '2XL', length: 81, width: 61, weightHint: { ar: '96 - 110 كجم', en: '96 - 110 kg' } },
     ],
   },
   crewneck: {
     id: 'crewneck',
-    label: 'كرونيك (سادة / مطبوع)',
-    sublabel: 'قَصّة مريحة للبس اليومي والـ Layering',
-    // ملحوظة للمؤسس: عدّل الأبعاد لو كان مقاس دفعة الكرونيك مختلفاً عن هذا الجدول
+    label: { ar: 'كرونيك', en: 'Crewneck' },
+    sublabel: { ar: 'قَصّة يومية مرتبة', en: 'Clean Daily Cut' },
     rows: [
-      { size: 'M', length: 73, width: 52, weightHint: '58 - 72 كجم' },
-      { size: 'L', length: 75, width: 54.5, weightHint: '72 - 84 كجم' },
-      { size: 'XL', length: 77, width: 57, weightHint: '84 - 96 كجم' },
-      { size: '2XL', length: 79, width: 60, weightHint: '96 - 110 كجم' },
+      { size: 'M', length: 73, width: 52, weightHint: { ar: '58 - 72 كجم', en: '58 - 72 kg' } },
+      { size: 'L', length: 75, width: 54.5, weightHint: { ar: '72 - 84 كجم', en: '72 - 84 kg' } },
+      { size: 'XL', length: 77, width: 57, weightHint: { ar: '84 - 96 كجم', en: '84 - 96 kg' } },
+      { size: '2XL', length: 79, width: 60, weightHint: { ar: '96 - 110 كجم', en: '96 - 110 kg' } },
     ],
   },
 };
 
-/**
- * حاسبة ترشيح المقاس الذكية حسب الطول والوزن ونوع القصة
- */
 export function recommendSize({ heightCm, weightKg, chartId = 'oversizeHoodie', stylePref = 'balanced' }) {
   const h = Number(heightCm);
   const w = Number(weightKg);
@@ -59,7 +54,6 @@ export function recommendSize({ heightCm, weightKg, chartId = 'oversizeHoodie', 
     return null;
   }
 
-  // مؤشر مركب للطول والوزن
   let score = 0;
   if (w < 68) score = 0;
   else if (w < 80) score = 1;
@@ -67,12 +61,10 @@ export function recommendSize({ heightCm, weightKg, chartId = 'oversizeHoodie', 
   else if (w < 107) score = 3;
   else score = 4;
 
-  // تأثير الطول
   if (h >= 186 && score < 3) score += 1;
   else if (h >= 178 && score === 0) score = 1;
   else if (h <= 165 && score > 0 && w < 78) score -= 1;
 
-  // تفضيل اللبس الواسع جداً أو الملموم
   if (stylePref === 'baggy') score += 1;
   if (stylePref === 'fitted' && score > 0) score -= 1;
 
@@ -85,9 +77,9 @@ export function recommendSize({ heightCm, weightKg, chartId = 'oversizeHoodie', 
     chartLabel: chart.label,
     note:
       stylePref === 'baggy'
-        ? 'مرشح للبس واسع ومريح جداً (Baggy Look)'
+        ? { ar: 'مرشح للبس واسع (Baggy Look)', en: 'Recommended for an extra-relaxed fit' }
         : stylePref === 'fitted'
-          ? 'مرشح للبس مظبوط ومرتب'
-          : 'أفضل توازن بين الطول وعرض الصدر',
+          ? { ar: 'مرشح للبس مظبوط ومرتب', en: 'Recommended for a clean tailored fit' }
+          : { ar: 'أفضل توازن بين الطول والعرض', en: 'Optimal chest-to-length balance' },
   };
 }

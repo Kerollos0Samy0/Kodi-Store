@@ -1,41 +1,45 @@
-import { ShoppingBag, MessageCircle } from 'lucide-react';
+import { ShoppingBag, Globe } from 'lucide-react';
 import { STORE_CONFIG } from '../data/catalog';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Navbar({ cartCount, onOpenCart }) {
+  const { t, toggleLang } = useLanguage();
+
+  const announcement = t.announcement
+    .replace('{remaining}', STORE_CONFIG.onePieceSlots.remaining)
+    .replace('{month}', t.months[STORE_CONFIG.onePieceSlots.month] || STORE_CONFIG.onePieceSlots.month);
+
   return (
     <>
-      <div className="top-strip">
-        ❄️ كولكشن شتاء 26 متاح الآن • شحن لجميع المحافظات • خدمة <strong>OnePiece [1/1]</strong> حصرية على يد مصمم البراند 👑
-      </div>
+      <div className="top-strip">{announcement}</div>
       <header className="navbar">
         <div className="container navbar-inner">
-          <a href="#top" className="brand-mark">
-            <span className="brand-sub ltr">Do it Yourself</span>
+          <a href="#top" className="brand-mark ltr">
             <img src="/kodi-logo.png" alt={STORE_CONFIG.brandName} className="brand-logo-img" />
+            <span className="brand-sub">{STORE_CONFIG.tagline}</span>
           </a>
 
-          <nav className="nav-links" aria-label="التنقل الرئيسي">
-            <a href="#catalog">كولكشن الشتاء</a>
-            <a href="#onepiece-studio">استوديو OnePiece 1/1</a>
-            <a href="#size-guide">جدول المقاسات</a>
+          <nav className="nav-links" aria-label="Primary Navigation">
+            <a href="#catalog">{t.nav.shop}</a>
+            <a href="#onepiece-studio">{t.nav.studio}</a>
+            <a href="#size-guide">{t.nav.sizes}</a>
           </nav>
 
           <div className="nav-actions">
-            <a
-              href={`https://wa.me/${STORE_CONFIG.whatsappNumber}`}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-light btn-sm nav-wa-btn"
-              title="تواصل عبر واتساب"
-              aria-label={`واتساب ${STORE_CONFIG.displayPhone}`}
+            <button
+              type="button"
+              className="lang-toggle-btn"
+              onClick={toggleLang}
+              aria-label={t.nav.langSwitchLabel}
+              title={t.nav.langSwitchLabel}
             >
-              <MessageCircle size={16} />
-              <span className="ltr nav-wa-text">{STORE_CONFIG.displayPhone}</span>
-            </a>
+              <Globe size={14} />
+              <span>{t.nav.langSwitch}</span>
+            </button>
 
             <button type="button" className="cart-trigger" onClick={onOpenCart}>
-              <ShoppingBag size={17} />
-              <span>السلة</span>
+              <ShoppingBag size={16} />
+              <span>{t.nav.bag}</span>
               <span className="cart-badge">{cartCount}</span>
             </button>
           </div>

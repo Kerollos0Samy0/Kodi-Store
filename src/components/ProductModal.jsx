@@ -1,0 +1,203 @@
+import { useState } from 'react';
+import { X, ShoppingBag, Ruler, Sparkles } from 'lucide-react';
+import { COLORS } from '../data/catalog';
+import { useLanguage } from '../context/LanguageContext';
+import GarmentMockup from './GarmentMockup';
+
+export default function ProductModal({ product, initialColor, onClose, onAddToCart, onOpenSizeGuide }) {
+  const { t, pick, currency } = useLanguage();
+  const [selectedColor, setSelectedColor] = useState(initialColor || product.defaultColor);
+  const [selectedFit, setSelectedFit] = useState(product.fitOptions ? product.fitOptions[0].id : null);
+  const [selectedSize, setSelectedSize] = useState('L');
+  const [selectedThemeIdx, setSelectedThemeIdx] = useState(0);
+
+  const activeColorObj = COLORS[selectedColor] || COLORS.black;
+  const activeFitObj = product.fitOptions?.find((f) => f.id === selectedFit);
+  const finalPrice = product.price + (activeFitObj ? activeFitObj.addPrice : 0);
+  const availableSizes =
+    selectedFit === 'regular' && product.regularSizes ? product.regularSizes : product.sizes;
+  const effectiveSize = availableSizes.includes(selectedSize) ? selectedSize : availableSizes[0];
+  const chartId = activeFitObj ? activeFitObj.chartId : product.chartId;
+  const themeObj = product.printThemes?.[selectedThemeIdx] || null;
+
+  const handleConfirm = () => {
+    const title = pick(product.name);
+    onAddToCart({
+      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${themeObj?.id || 'plain'}`,
+      id: product.id,
+      title,
+      unitPrice: finalPrice,
+      colorId: selectedColor,
+      colorName: pick(activeColorObj),
+      size: effectiveSize,
+      fitLabel: activeFitObj ? pick(activeFitObj.label) : pick(product.fitLabel),
+      printTheme: themeObj ? pick(themeObj) : null,
+      quantity: 1,
+      isOnePiece: false,
+    });
+    onClose();
+  };
+
+  return (
+    <div
+      className="overlay overlay-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label={pick(product.name)}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="modal-box" style={{ maxWidth: 740 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+          <span
+            style={{
+              background: 'var(--surface-warm)',
+              color: 'var(--ink)',
+              fontSize: '0.74rem',
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: 999,
+            }}
+          >
+            {pick(product.badge)}
+          </span>
+          <button type="button" className="btn btn-light btn-sm" onClick={onClose} aria-label={t.catalog.close}>
+            <X size={16} />
+            <span>{t.catalog.close}</span>
+          </button>
+        </div>
+
+        <div className="product-modal-grid">
+          <div className="product-modal-stage">
+            <GarmentMockup
+              garmentType={product.mockupGarment}
+              colorHex={activeColorObj.hex}
+              view="front"
+              placement={product.category === 'printed' ? 'center-chest' : 'none'}
+              ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
+              showGuide={false}
+            />
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 900 }}>{pick(product.name)}</h2>
+              <strong style={{ fontSize: '1.22rem', fontWeight: 900, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
+                {finalPrice} {currency}
+              </strong>
+            </div>
+
+            <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)' }}>{pick(product.description)}</p>
+
+            {product.fitOptions && (
+              <div>
+                <div className="field-label">
+                  <span>{t.catalog.fitLabel}:</span>
+                </div>
+                <div className="chip-row">
+                  {product.fitOptions.map((fit) => (
+                    <button
+                      key={fit.id}
+                      type="button"
+                      className={`chip-btn ${selectedFit === fit.id ? 'active' : ''}`}
+                      onClick={() => setSelectedFit(fit.id)}
+                    >
+                      {pick(fit.label)} {fit.addPrice > 0 ? `(+${fit.addPrice})` : ''}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <div className="field-label">
+                <span>
+                  {t.catalog.colorLabel}: {pick(activeColorObj)}
+                </span>
+              </div>
+              <div className="swatch-row">
+                {product.colors.map((cId) => {
+                  const c = COLORS[cId];
+                  if (!c) return null;
+                  return (
+                    <button
+                      key={cId}
+                      type="button"
+                      title={pick(c)}
+                      className={`swatch ${selectedColor === cId ? 'active' : ''}`}
+                      style={{ backgroundColor: c.hex, width: 26, height: 26 }}
+                      onClick={() => setSelectedColor(cId)}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {product.printThemes && (
+              <div>
+                <div className="field-label">
+                  <span>{t.catalog.printLabel}:</span>
+                </div>
+                <select
+                  className="select-input"
+                  value={selectedThemeIdx}
+                  onChange={(e) => setSelectedThemeIdx(Number(e.target.value))}
+                >
+                  {product.printThemes.map((theme, idx) => (
+                    <option key={theme.id} value={idx}>
+                      {pick(theme)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <div>
+              <div className="field-label">
+                <span>{t.catalog.sizeLabel}:</span>
+                <button type="button" className="link-btn" onClick={() => onOpenSizeGuide(chartId)}>
+                  <Ruler size={12} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: 4 }} />
+                  {t.catalog.sizeGuideLink}
+                </button>
+              </div>
+              <div className="chip-row">
+                {availableSizes.map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    className={`chip-btn ltr ${effectiveSize === sz ? 'active' : ''}`}
+                    onClick={() => setSelectedSize(sz)}
+                  >
+                    {sz}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}>
+              <button type="button" className="btn btn-primary" style={{ width: '100%' }} onClick={handleConfirm}>
+                <ShoppingBag size={16} />
+                <span>
+                  {t.catalog.addToBag} — {finalPrice} {currency}
+                </span>
+              </button>
+
+              {product.category !== 'printed' && (
+                <a
+                  href="#onepiece-studio"
+                  onClick={onClose}
+                  className="btn btn-light btn-sm"
+                  style={{ width: '100%' }}
+                >
+                  <Sparkles size={14} />
+                  <span>{t.catalog.customizeOnePiece}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

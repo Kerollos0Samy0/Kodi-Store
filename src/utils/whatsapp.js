@@ -9,58 +9,71 @@ export function buildWhatsAppOrderMessage({
   orderId,
   items,
   customer,
-  governorate,
+  governorateLabel,
   paymentMethod,
   subtotal,
   shippingCost,
   total,
   hasOnePiece,
+  lang = 'ar',
 }) {
-  const lines = [
-    `مرحباً Kodi 🖤`,
-    `طلب جديد رقم: #${orderId}`,
-    `━━━━━━━━━━━━━━`,
-    `🛍️ تفاصيل الطلب:`,
-  ];
+  const isEn = lang === 'en';
+  const cur = isEn ? 'EGP' : 'ج.م';
+
+  const lines = isEn
+    ? [`Hello Kodi`, `New Order: #${orderId}`, `━━━━━━━━━━━━━━`, `Order Items:`]
+    : [`مرحباً Kodi`, `طلب جديد رقم: #${orderId}`, `━━━━━━━━━━━━━━`, `تفاصيل الطلب:`];
 
   items.forEach((item, idx) => {
-    lines.push(`${idx + 1}) ${item.title} (${item.quantity}x) — ${item.unitPrice * item.quantity} ج.م`);
+    lines.push(`${idx + 1}) ${item.title} (${item.quantity}x) — ${item.unitPrice * item.quantity} ${cur}`);
     const specs = [];
-    if (item.fitLabel) specs.push(`القَصّة: ${item.fitLabel}`);
-    if (item.colorName) specs.push(`اللون: ${item.colorName}`);
-    if (item.size) specs.push(`المقاس: ${item.size}`);
-    if (item.placementLabel) specs.push(`مكان الطباعة: ${item.placementLabel}`);
-    if (item.printTheme) specs.push(`التصميم: ${item.printTheme}`);
+    if (item.fitLabel) specs.push(item.fitLabel);
+    if (item.colorName) specs.push(item.colorName);
+    if (item.size) specs.push(`${isEn ? 'Size' : 'مقاس'}: ${item.size}`);
+    if (item.placementLabel) specs.push(item.placementLabel);
+    if (item.printTheme) specs.push(item.printTheme);
     if (specs.length) lines.push(`   • ${specs.join(' | ')}`);
 
     if (item.isOnePiece) {
-      if (item.vibe) lines.push(`   • الستايل المطلوب: ${item.vibe}`);
-      if (item.idea) lines.push(`   • فكرة التصميم: ${item.idea}`);
-      if (item.certName) lines.push(`   • الاسم على شهادة 1/1: ${item.certName}`);
-      if (item.hasUploadedImage) lines.push(`   • 📎 سأقوم بإرفاق صورة التصميم/المرجع في هذه المحادثة`);
+      if (item.vibe) lines.push(`   • ${isEn ? 'Style' : 'الستايل'}: ${item.vibe}`);
+      if (item.idea) lines.push(`   • ${isEn ? 'Idea' : 'الفكرة'}: ${item.idea}`);
+      if (item.certName) lines.push(`   • ${isEn ? '1/1 Cert Name' : 'شهادة 1/1'}: ${item.certName}`);
+      if (item.hasUploadedImage) {
+        lines.push(
+          isEn
+            ? `   • I will attach my artwork image in this chat`
+            : `   • سأقوم بإرفاق صورة التصميم في هذه المحادثة`
+        );
+      }
     }
   });
 
   lines.push(`━━━━━━━━━━━━━━`);
-  lines.push(`💰 الحساب:`);
-  lines.push(`• المنتجات: ${subtotal} ج.م`);
-  lines.push(`• الشحن (${governorate.label}): ${shippingCost} ج.م`);
-  lines.push(`• الإجمالي: ${total} ج.م`);
+  lines.push(isEn ? `• Subtotal: ${subtotal} ${cur}` : `• المنتجات: ${subtotal} ${cur}`);
+  lines.push(
+    isEn
+      ? `• Shipping (${governorateLabel}): ${shippingCost} ${cur}`
+      : `• الشحن (${governorateLabel}): ${shippingCost} ${cur}`
+  );
+  lines.push(isEn ? `• Total: ${total} ${cur}` : `• الإجمالي: ${total} ${cur}`);
 
   if (hasOnePiece) {
     const deposit = Math.round(total * 0.5);
-    lines.push(`• 👑 نظام طلب OnePiece [1/1]: عربون 50% (${deposit} ج.م) عبر ${paymentMethod} لبدء التصميم وقفل النسخة باسمك.`);
+    lines.push(
+      isEn
+        ? `• OnePiece [1/1]: 50% deposit (${deposit} ${cur}) via ${paymentMethod}`
+        : `• نظام OnePiece [1/1]: عربون 50% (${deposit} ${cur}) عبر ${paymentMethod}`
+    );
   } else {
-    lines.push(`• طريقة الدفع المختارة: ${paymentMethod}`);
+    lines.push(isEn ? `• Payment: ${paymentMethod}` : `• الدفع: ${paymentMethod}`);
   }
 
   lines.push(`━━━━━━━━━━━━━━`);
-  lines.push(`📍 بيانات العميل:`);
-  lines.push(`• الاسم: ${customer.name}`);
-  lines.push(`• الموبايل: ${customer.phone}`);
-  lines.push(`• العنوان: ${customer.address}`);
+  lines.push(isEn ? `• Name: ${customer.name}` : `• الاسم: ${customer.name}`);
+  lines.push(isEn ? `• Phone: ${customer.phone}` : `• الموبايل: ${customer.phone}`);
+  lines.push(isEn ? `• Address: ${customer.address}` : `• العنوان: ${customer.address}`);
   if (customer.notes?.trim()) {
-    lines.push(`• ملاحظات: ${customer.notes.trim()}`);
+    lines.push(isEn ? `• Notes: ${customer.notes.trim()}` : `• ملاحظات: ${customer.notes.trim()}`);
   }
 
   return lines.join('\n');

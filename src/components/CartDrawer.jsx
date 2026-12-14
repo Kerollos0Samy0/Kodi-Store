@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Trash2, MessageCircle, Copy, Check, AlertCircle, ShieldCheck } from 'lucide-react';
 import { GOVERNORATES, STORE_CONFIG } from '../data/catalog';
+import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppOrderMessage, generateOrderId, getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function CartDrawer({
@@ -11,12 +12,13 @@ export default function CartDrawer({
   onRemoveItem,
   onClearCart,
 }) {
+  const { t, lang, pick, currency } = useLanguage();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [govId, setGovId] = useState(GOVERNORATES[0].id);
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('InstaPay');
+  const [paymentMethod, setPaymentMethod] = useState('');
   const [error, setError] = useState('');
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [copied, setCopied] = useState(false);
@@ -31,20 +33,15 @@ export default function CartDrawer({
   const total = subtotal + shippingCost;
   const depositAmount = Math.round(total * 0.5);
 
-  const paymentOptions = hasOnePiece
-    ? ['InstaPay (عربون 50%)', 'Vodafone Cash (عربون 50%)']
-    : ['الدفع عند الاستلام (COD)', 'InstaPay', 'Vodafone Cash'];
-
-  const effectivePayment = paymentOptions.includes(paymentMethod)
-    ? paymentMethod
-    : paymentOptions[0];
+  const paymentOptions = hasOnePiece ? t.cart.paymentOptionsOnePiece : t.cart.paymentOptionsStandard;
+  const effectivePayment = paymentOptions.includes(paymentMethod) ? paymentMethod : paymentOptions[0];
 
   const handleCheckout = (e) => {
     e.preventDefault();
     if (items.length === 0) return;
 
     if (!name.trim() || !phone.trim() || !address.trim()) {
-      setError('من فضلك أدخل الاسم ورقم الموبايل والعنوان بالتفصيل لإتمام الطلب.');
+      setError(t.cart.validationError);
       return;
     }
 
@@ -54,12 +51,13 @@ export default function CartDrawer({
       orderId,
       items,
       customer: { name: name.trim(), phone: phone.trim(), address: address.trim(), notes },
-      governorate,
+      governorateLabel: pick(governorate),
       paymentMethod: effectivePayment,
       subtotal,
       shippingCost,
       total,
       hasOnePiece,
+      lang,
     });
 
     const whatsappUrl = getWhatsAppUrl(message);
@@ -79,13 +77,26 @@ export default function CartDrawer({
   };
 
   return (
-    <div className="overlay" role="dialog" aria-modal="true" aria-label="سلة الطلبات">
+    <div
+      className="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.cart.title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          setSubmittedOrder(null);
+          onClose();
+        }
+      }}
+    >
       <div className="drawer">
         <div className="drawer-head">
           <div>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 900 }}>سلة الطلبات ({items.length})</h2>
-            <p style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-              تأكيد الطلب والدفع مباشرة عبر واتساب (<span className="ltr">{STORE_CONFIG.displayPhone}</span>)
+            <h2 style={{ fontSize: '1.08rem', fontWeight: 900 }}>
+              {t.cart.title} ({items.length})
+            </h2>
+            <p style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+              {t.cart.subtitle} (<span className="ltr">{STORE_CONFIG.displayPhone}</span>)
             </p>
           </div>
           <button
@@ -95,7 +106,7 @@ export default function CartDrawer({
               setSubmittedOrder(null);
               onClose();
             }}
-            aria-label="إغلاق السلة"
+            aria-label={t.catalog.close}
           >
             <X size={17} />
           </button>
@@ -112,33 +123,25 @@ export default function CartDrawer({
                   padding: 14,
                 }}
               >
-                <div style={{ fontWeight: 900, color: '#146635', fontSize: '1.02rem' }}>
-                  ✅ تم تجهيز طلبك رقم #{submittedOrder.orderId}
+                <div style={{ fontWeight: 900, color: '#146635', fontSize: '1rem' }}>
+                  {t.cart.submittedTitle.replace('{id}', submittedOrder.orderId)}
                 </div>
-                <p style={{ fontSize: '0.84rem', color: '#1d4d30', marginTop: 4 }}>
-                  إذا لم يفتح تطبيق واتساب تلقائياً، اضغط الزر الأخضر بالأسفل لإرسال رسالة الطلب إلى{' '}
-                  <strong className="ltr">{STORE_CONFIG.displayPhone}</strong>.
-                </p>
+                <p style={{ fontSize: '0.82rem', color: '#1d4d30', marginTop: 4 }}>{t.cart.submittedSub}</p>
                 {hasUploadedImage && (
-                  <p style={{ fontSize: '0.82rem', color: '#7A2E2E', fontWeight: 700, marginTop: 6 }}>
-                    📎 تنبيه مهم: لا تنسَ إرفاق صورة التصميم/الاسكتش داخل محادثة واتساب بعد فتحها!
+                  <p style={{ fontSize: '0.8rem', color: '#7A2E2E', fontWeight: 700, marginTop: 6 }}>
+                    {t.cart.uploadReminder}
                   </p>
                 )}
               </div>
 
-              <a
-                href={submittedOrder.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-whatsapp"
-              >
+              <a href={submittedOrder.whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
                 <MessageCircle size={18} />
-                <span>فتح محادثة واتساب وإرسال الطلب</span>
+                <span>{t.cart.openWaBtn}</span>
               </a>
 
               <button type="button" className="btn btn-light" onClick={handleCopy}>
                 {copied ? <Check size={16} /> : <Copy size={16} />}
-                <span>{copied ? 'تم نسخ نص الطلب' : 'نسخ تفاصيل الطلب'}</span>
+                <span>{copied ? t.cart.copiedBtn : t.cart.copyBtn}</span>
               </button>
 
               <pre
@@ -147,7 +150,7 @@ export default function CartDrawer({
                   border: '1px solid var(--border)',
                   borderRadius: 10,
                   padding: 12,
-                  fontSize: '0.78rem',
+                  fontSize: '0.76rem',
                   whiteSpace: 'pre-wrap',
                   fontFamily: 'inherit',
                   lineHeight: 1.55,
@@ -165,42 +168,43 @@ export default function CartDrawer({
                   onClose();
                 }}
               >
-                إفراغ السلة والعودة للمتجر
+                {t.cart.clearBtn}
               </button>
             </div>
           ) : items.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '44px 16px', color: 'var(--ink-muted)' }}>
-              <p style={{ fontWeight: 800, fontSize: '1rem', marginBottom: 6 }}>السلة فارغة حالياً</p>
-              <p style={{ fontSize: '0.86rem', marginBottom: 16 }}>
-                أضف قطعة من كولكشن الشتاء أو صمّم قطعتك الحصرية في استوديو OnePiece [1/1].
-              </p>
+              <p style={{ fontWeight: 800, fontSize: '1rem', marginBottom: 6 }}>{t.cart.emptyTitle}</p>
+              <p style={{ fontSize: '0.84rem', marginBottom: 16 }}>{t.cart.emptySub}</p>
               <button type="button" className="btn btn-primary btn-sm" onClick={onClose}>
-                تصفح المنتجات
+                {t.cart.browseBtn}
               </button>
             </div>
           ) : (
             <>
-              {/* قائمة المنتجات */}
               {items.map((item) => (
                 <div key={item.key} className="cart-item">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{item.title}</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                        {item.colorName} • مقاس <span className="ltr">{item.size}</span>
+                      <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{item.title}</div>
+                      <div style={{ fontSize: '0.77rem', color: 'var(--ink-muted)' }}>
+                        {item.colorName} • {t.cart.sizeWord} <span className="ltr">{item.size}</span>
                         {item.fitLabel ? ` • ${item.fitLabel}` : ''}
                       </div>
                       {item.printTheme && (
-                        <div style={{ fontSize: '0.77rem', color: 'var(--accent)' }}>
-                          التصميم: {item.printTheme}
+                        <div style={{ fontSize: '0.76rem', color: 'var(--accent)' }}>
+                          {t.cart.printPrefix}: {item.printTheme}
                         </div>
                       )}
                       {item.isOnePiece && (
-                        <div style={{ fontSize: '0.76rem', color: '#5e2b2b', marginTop: 3 }}>
-                          👑 {item.placementLabel} | الشهادة: {item.certName}
-                          <div>الفكرة: {item.idea}</div>
+                        <div style={{ fontSize: '0.75rem', color: '#5e2b2b', marginTop: 3 }}>
+                          {item.placementLabel} | {t.cart.certPrefix}: {item.certName}
+                          <div>
+                            {t.cart.ideaPrefix}: {item.idea}
+                          </div>
                           {item.hasUploadedImage && (
-                            <div style={{ fontWeight: 700 }}>📎 صورة مرفوعة: {item.uploadedFileName}</div>
+                            <div style={{ fontWeight: 700 }}>
+                              {t.cart.filePrefix}: {item.uploadedFileName}
+                            </div>
                           )}
                         </div>
                       )}
@@ -210,7 +214,7 @@ export default function CartDrawer({
                       type="button"
                       onClick={() => onRemoveItem(item.key)}
                       style={{ background: 'none', border: 'none', color: '#8f3030', cursor: 'pointer' }}
-                      aria-label="حذف المنتج"
+                      aria-label="Remove item"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -221,23 +225,20 @@ export default function CartDrawer({
                       <button type="button" onClick={() => onUpdateQty(item.key, -1)}>
                         -
                       </button>
-                      <span style={{ fontWeight: 700, fontSize: '0.86rem' }}>{item.quantity}</span>
+                      <span style={{ fontWeight: 700, fontSize: '0.84rem' }}>{item.quantity}</span>
                       <button type="button" onClick={() => onUpdateQty(item.key, 1)}>
                         +
                       </button>
                     </div>
-                    <strong style={{ fontSize: '0.95rem', color: 'var(--accent)' }}>
-                      {item.unitPrice * item.quantity} ج.م
+                    <strong style={{ fontSize: '0.92rem', color: 'var(--accent)' }}>
+                      {item.unitPrice * item.quantity} {currency}
                     </strong>
                   </div>
                 </div>
               ))}
 
-              {/* نموذج الشحن والدفع */}
               <form id="checkout-form" onSubmit={handleCheckout} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <h3 style={{ fontSize: '0.94rem', fontWeight: 800, marginTop: 4 }}>
-                  بيانات التوصيل وتأكيد الدفع
-                </h3>
+                <h3 style={{ fontSize: '0.92rem', fontWeight: 800, marginTop: 4 }}>{t.cart.checkoutHeading}</h3>
 
                 {hasOnePiece && (
                   <div
@@ -246,21 +247,19 @@ export default function CartDrawer({
                       border: '1px solid #dfc1b1',
                       borderRadius: 8,
                       padding: '8px 10px',
-                      fontSize: '0.78rem',
+                      fontSize: '0.76rem',
                       color: '#5e2b2b',
                     }}
                   >
-                    <ShieldCheck size={14} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 4 }} />
-                    تحتوي السلة على طلب <strong>OnePiece [1/1]</strong>: يتم تأكيد التصميم وبدء الرسم بعربون{' '}
-                    <strong>50% ({depositAmount} ج.م)</strong> عبر InstaPay أو Vodafone Cash على{' '}
-                    <strong className="ltr">{STORE_CONFIG.displayPhone}</strong>.
+                    <ShieldCheck size={14} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: 4 }} />
+                    {t.cart.onePieceNotice.replace('{deposit}', depositAmount)}
                   </div>
                 )}
 
                 <input
                   type="text"
                   className="text-input"
-                  placeholder="الاسم بالكامل *"
+                  placeholder={t.cart.namePlaceholder}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -268,18 +267,18 @@ export default function CartDrawer({
                 <input
                   type="tel"
                   className="text-input"
-                  placeholder="رقم الموبايل / واتساب للتواصل *"
+                  placeholder={t.cart.phonePlaceholder}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
                 />
 
                 <div>
-                  <label className="field-label">المحافظة (حساب الشحن)</label>
+                  <label className="field-label">{t.cart.govLabel}</label>
                   <select className="select-input" value={govId} onChange={(e) => setGovId(e.target.value)}>
                     {GOVERNORATES.map((g) => (
                       <option key={g.id} value={g.id}>
-                        {g.label} (+{g.shipping} ج.م)
+                        {pick(g)} (+{g.shipping} {currency})
                       </option>
                     ))}
                   </select>
@@ -288,14 +287,14 @@ export default function CartDrawer({
                 <textarea
                   rows={2}
                   className="textarea-input"
-                  placeholder="العنوان بالتفصيل (المنطقة، الشارع، رقم العمارة والشقة) *"
+                  placeholder={t.cart.addressPlaceholder}
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   required
                 />
 
                 <div>
-                  <label className="field-label">طريقة الدفع المفضلة</label>
+                  <label className="field-label">{t.cart.paymentLabel}</label>
                   <select
                     className="select-input"
                     value={effectivePayment}
@@ -312,7 +311,7 @@ export default function CartDrawer({
                 <input
                   type="text"
                   className="text-input"
-                  placeholder="ملاحظات إضافية (اختياري)"
+                  placeholder={t.cart.notesPlaceholder}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
@@ -331,31 +330,39 @@ export default function CartDrawer({
         {items.length > 0 && !submittedOrder && (
           <div className="drawer-foot">
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', marginBottom: 3 }}>
-              <span>المجموع الفرعي:</span>
-              <strong>{subtotal} ج.م</strong>
+              <span>{t.cart.subtotal}:</span>
+              <strong>
+                {subtotal} {currency}
+              </strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', marginBottom: 6 }}>
-              <span>الشحن ({governorate.label}):</span>
-              <strong>{shippingCost} ج.م</strong>
+              <span>
+                {t.cart.shipping} ({pick(governorate)}):
+              </span>
+              <strong>
+                {shippingCost} {currency}
+              </strong>
             </div>
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: '1.08rem',
+                fontSize: '1.05rem',
                 fontWeight: 900,
                 borderTop: '1px solid var(--border)',
                 paddingTop: 6,
                 marginBottom: 10,
               }}
             >
-              <span>الإجمالي النهائي:</span>
-              <span style={{ color: 'var(--accent)' }}>{total} ج.م</span>
+              <span>{t.cart.total}:</span>
+              <span style={{ color: 'var(--accent)' }}>
+                {total} {currency}
+              </span>
             </div>
 
             <button type="submit" form="checkout-form" className="btn btn-whatsapp" style={{ width: '100%' }}>
               <MessageCircle size={18} />
-              <span>إرسال وتأكيد الطلب على واتساب</span>
+              <span>{t.cart.submitBtn}</span>
             </button>
           </div>
         )}

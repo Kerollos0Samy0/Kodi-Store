@@ -1,23 +1,17 @@
 import { useState, useRef } from 'react';
-import {
-  Sparkles,
-  Upload,
-  Trash2,
-  Ruler,
-  ShoppingBag,
-  MessageCircle,
-  CheckCircle2,
-} from 'lucide-react';
+import { Upload, Trash2, Ruler, ShoppingBag, MessageCircle } from 'lucide-react';
 import { COLORS, ONEPIECE_CONFIG, STORE_CONFIG } from '../data/catalog';
+import { useLanguage } from '../context/LanguageContext';
 import GarmentMockup from './GarmentMockup';
 
 export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, onOpenSizeGuide }) {
+  const { t, lang, pick, currency } = useLanguage();
   const [garmentId, setGarmentId] = useState('stonewashed');
   const [colorId, setColorId] = useState('charcoal');
   const [size, setSize] = useState('L');
   const [view, setView] = useState('front');
   const [placementId, setPlacementId] = useState('full-back');
-  const [vibe, setVibe] = useState(ONEPIECE_CONFIG.vibes[0]);
+  const [vibeIdx, setVibeIdx] = useState(0);
   const [idea, setIdea] = useState('');
   const [certName, setCertName] = useState('');
   const [uploadedImage, setUploadedImage] = useState(null);
@@ -34,9 +28,15 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
   const activeColor = COLORS[activeColorId] || COLORS.black;
   const placement =
     ONEPIECE_CONFIG.placements.find((p) => p.id === placementId) || ONEPIECE_CONFIG.placements[1];
+  const vibeObj = ONEPIECE_CONFIG.vibes[vibeIdx] || ONEPIECE_CONFIG.vibes[0];
 
   const totalPrice = garment.price + placement.addPrice;
   const depositAmount = Math.round(totalPrice * 0.5);
+
+  const slotsText = t.studio.slots
+    .replace('{remaining}', STORE_CONFIG.onePieceSlots.remaining)
+    .replace('{total}', STORE_CONFIG.onePieceSlots.total)
+    .replace('{month}', t.months[STORE_CONFIG.onePieceSlots.month] || STORE_CONFIG.onePieceSlots.month);
 
   const handleGarmentChange = (nextId) => {
     setGarmentId(nextId);
@@ -69,16 +69,16 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
   const buildOrderItem = () => ({
     key: `onepiece-${garment.id}-${activeColorId}-${size}-${placement.id}-${Date.now()}`,
     id: `onepiece-${garment.id}`,
-    title: `OnePiece [1/1] — ${garment.label}`,
+    title: `OnePiece [1/1] — ${pick(garment.label)}`,
     unitPrice: totalPrice,
     colorId: activeColorId,
-    colorName: activeColor.name,
+    colorName: pick(activeColor),
     size,
-    fitLabel: garment.label,
-    placementLabel: placement.label,
-    vibe,
-    idea: idea.trim() || 'سيتم مناقشة الفكرة مع المصمم في الشات',
-    certName: certName.trim() || 'باسم العميل',
+    fitLabel: pick(garment.label),
+    placementLabel: pick(placement.label),
+    vibe: pick(vibeObj),
+    idea: idea.trim() || t.studio.defaultIdea,
+    certName: certName.trim() || t.studio.defaultCert,
     hasUploadedImage: Boolean(uploadedImage),
     uploadedFileName,
     quantity: 1,
@@ -92,39 +92,30 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
           <div>
             <span
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                background: '#2a221d',
-                color: '#f2c8b4',
-                border: '1px solid #593b2d',
-                padding: '4px 12px',
-                borderRadius: 999,
-                fontSize: '0.78rem',
+                display: 'inline-block',
+                color: '#d89a7e',
+                fontSize: '0.72rem',
                 fontWeight: 800,
+                letterSpacing: '0.1em',
                 marginBottom: 8,
               }}
             >
-              <Sparkles size={14} />
-              <span>EXCLUSIVE 1 OF 1 DESIGNER STUDIO</span>
+              {t.studio.badge}
             </span>
             <h2 className="section-title" style={{ color: '#ffffff' }}>
-              استوديو <span className="ltr">Kodi OnePiece [1/1]</span> التفاعلي
+              {t.studio.titlePrefix ? `${t.studio.titlePrefix} ` : ''}
+              <span className="ltr">Kodi OnePiece [1/1]</span>{' '}
+              {lang === 'ar' ? t.studio.titleSuffix : ''}
             </h2>
-            <p className="section-subtitle" style={{ color: '#c4bab1' }}>
-              جرّب اللون والمقاس ومكان الطباعة على الموك أب، وارفع فكرتك أو اسكتشك ليحوله مصمم البراند إلى{' '}
-              <strong style={{ color: '#ffffff' }}>قطعة واحدة ليك لوحدك — مش بتتكرر لحد تاني</strong>.
+            <p className="section-subtitle" style={{ color: '#b8afa7' }}>
+              {t.studio.subtitle}
             </p>
           </div>
 
-          <div className="scarcity-pill">
-            👑 متاح {STORE_CONFIG.onePieceSlots.remaining} من {STORE_CONFIG.onePieceSlots.total} مكان فقط في شهر{' '}
-            {STORE_CONFIG.onePieceSlots.month}
-          </div>
+          <div className="scarcity-pill">{slotsText}</div>
         </div>
 
         <div className="studio-grid">
-          {/* العمود الأيمن/الأول: مسرح الموك أب التفاعلي */}
           <div className="studio-stage">
             <div className="stage-topbar">
               <div className="view-tabs" role="tablist">
@@ -133,16 +124,19 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                   className={`view-tab ${view === 'front' ? 'active' : ''}`}
                   onClick={() => setView('front')}
                 >
-                  الوجه الأمامي (Front)
+                  {t.studio.frontBtn}
                 </button>
                 <button
                   type="button"
                   className={`view-tab ${view === 'back' ? 'active' : ''}`}
                   onClick={() => setView('back')}
                 >
-                  الظهر (Back)
+                  {t.studio.backBtn}
                 </button>
               </div>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#d89a7e' }}>
+                {pick(activeColor)} • {size}
+              </span>
             </div>
 
             <div className="mockup-canvas-wrap">
@@ -156,24 +150,20 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                 artworkOffsetX={offsetX}
                 artworkOffsetY={offsetY}
                 ideaText={idea}
-                vibe={vibe}
+                vibe={pick(vibeObj)}
               />
             </div>
 
-            <div className="stage-notice">
-              <strong style={{ color: '#f3d2c3' }}>ملاحظة المصمم:</strong> المعاينة دي تقريبية لتصور اللون والمكان؛
-              بعد تأكيد الطلب على واتساب هيرسم لك مصمم Kodi التصميم النهائي بدقة عالية ويبعتلك الموك أب للموافقة
-              (حتى تعديلين) قبل الطباعة، وبعدها التصميم بيتقفل باسمك <span className="ltr">1/1</span> للأبد.
-            </div>
+            <div className="stage-notice">{t.studio.designerNote}</div>
           </div>
 
-          {/* العمود الثاني: خطوات التخصيص */}
           <div className="studio-controls">
-            {/* خطوة 1: القطعة الأساسية */}
             <div>
               <div className="studio-step-title">
-                <span>1. اختر القطعة الأساسية</span>
-                <span style={{ color: '#d89a7e', fontSize: '0.8rem' }}>{garment.price} ج.م</span>
+                <span>{t.studio.stepGarment}</span>
+                <span style={{ color: '#d89a7e', fontSize: '0.82rem' }}>
+                  {garment.price} {currency}
+                </span>
               </div>
               <div className="studio-garment-grid">
                 {ONEPIECE_CONFIG.baseGarments.map((g) => (
@@ -183,45 +173,75 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                     className={`dark-chip ${garmentId === g.id ? 'active' : ''}`}
                     onClick={() => handleGarmentChange(g.id)}
                   >
-                    <div style={{ fontWeight: 800 }}>{g.label}</div>
-                    <div style={{ fontSize: '0.72rem', opacity: 0.78 }}>{g.price} ج.م</div>
+                    <div style={{ fontWeight: 800 }}>{pick(g.label)}</div>
+                    <div style={{ fontSize: '0.72rem', opacity: 0.78 }}>
+                      {g.price} {currency}
+                    </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* خطوة 2: اللون */}
-            <div>
-              <div className="studio-step-title">
-                <span>2. اختر اللون: {activeColor.name}</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between' }}>
+              <div>
+                <div className="studio-step-title">
+                  <span>{t.studio.stepColorSize}</span>
+                </div>
+                <div className="swatch-row">
+                  {garment.colors.map((cId) => {
+                    const c = COLORS[cId];
+                    if (!c) return null;
+                    return (
+                      <button
+                        key={cId}
+                        type="button"
+                        title={pick(c)}
+                        className={`swatch ${activeColorId === cId ? 'active' : ''}`}
+                        style={{
+                          backgroundColor: c.hex,
+                          width: 26,
+                          height: 26,
+                          outlineColor: activeColorId === cId ? '#ffffff' : '#554d46',
+                        }}
+                        onClick={() => setColorId(cId)}
+                      />
+                    );
+                  })}
+                </div>
               </div>
-              <div className="swatch-row">
-                {garment.colors.map((cId) => {
-                  const c = COLORS[cId];
-                  if (!c) return null;
-                  return (
+
+              <div>
+                <div className="studio-step-title" style={{ gap: 10 }}>
+                  <span>{t.catalog.sizeLabel}</span>
+                  <button
+                    type="button"
+                    className="link-btn"
+                    style={{ color: '#e8b49a', fontSize: '0.74rem' }}
+                    onClick={() => onOpenSizeGuide(garment.chartId)}
+                  >
+                    <Ruler size={12} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: 3 }} />
+                    {t.catalog.sizeGuideLink}
+                  </button>
+                </div>
+                <div className="chip-row">
+                  {garment.sizes.map((sz) => (
                     <button
-                      key={cId}
+                      key={sz}
                       type="button"
-                      title={c.name}
-                      className={`swatch ${activeColorId === cId ? 'active' : ''}`}
-                      style={{
-                        backgroundColor: c.hex,
-                        width: 28,
-                        height: 28,
-                        outlineColor: activeColorId === cId ? '#ffffff' : '#554d46',
-                      }}
-                      onClick={() => setColorId(cId)}
-                    />
-                  );
-                })}
+                      className={`dark-chip ltr ${size === sz ? 'active' : ''}`}
+                      style={{ minWidth: 42, padding: '6px 10px', textAlign: 'center' }}
+                      onClick={() => setSize(sz)}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* خطوة 3: مكان الطباعة + رفع اسكتش */}
             <div>
               <div className="studio-step-title">
-                <span>3. مكان الطباعة والتصميم على الموك أب</span>
+                <span>{t.studio.stepPlacement}</span>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginBottom: 10 }}>
                 {ONEPIECE_CONFIG.placements.map((p) => (
@@ -231,7 +251,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                     className={`dark-chip ${placementId === p.id ? 'active' : ''}`}
                     onClick={() => handlePlacementChange(p)}
                   >
-                    {p.label} {p.addPrice > 0 ? `(+${p.addPrice} ج.م)` : ''}
+                    {pick(p.label)} {p.addPrice > 0 ? `(+${p.addPrice})` : ''}
                   </button>
                 ))}
               </div>
@@ -243,8 +263,8 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                     className="btn btn-outline-light btn-sm"
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <Upload size={15} />
-                    <span>{uploadedImage ? 'تغيير الصورة المرفوعة' : 'ارفع صورة أو اسكتش للمعاينة'}</span>
+                    <Upload size={14} />
+                    <span>{uploadedImage ? t.studio.changeBtn : t.studio.uploadBtn}</span>
                   </button>
                   {uploadedImage && (
                     <button
@@ -257,7 +277,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                       }}
                     >
                       <Trash2 size={14} />
-                      <span>إزالة</span>
+                      <span>{t.studio.removeBtn}</span>
                     </button>
                   )}
                   <input
@@ -272,7 +292,9 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                 {uploadedImage && (
                   <div className="sliders-grid">
                     <div className="slider-item">
-                      <label>الحجم ({scale}%)</label>
+                      <label>
+                        {t.studio.scaleLabel} ({scale}%)
+                      </label>
                       <input
                         type="range"
                         min="45"
@@ -282,7 +304,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                       />
                     </div>
                     <div className="slider-item">
-                      <label>إزاحة أفقية</label>
+                      <label>{t.studio.offsetXLabel}</label>
                       <input
                         type="range"
                         min="-30"
@@ -292,7 +314,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                       />
                     </div>
                     <div className="slider-item">
-                      <label>إزاحة رأسية</label>
+                      <label>{t.studio.offsetYLabel}</label>
                       <input
                         type="range"
                         min="-30"
@@ -306,29 +328,29 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
 
                 <div className="studio-meta-grid">
                   <div>
-                    <label style={{ fontSize: '0.75rem', color: '#c4bab1', display: 'block', marginBottom: 4 }}>
-                      ستايل التصميم (Vibe)
+                    <label style={{ fontSize: '0.73rem', color: '#b8afa7', display: 'block', marginBottom: 4 }}>
+                      {t.studio.vibeLabel}
                     </label>
                     <select
                       className="dark-input"
-                      value={vibe}
-                      onChange={(e) => setVibe(e.target.value)}
+                      value={vibeIdx}
+                      onChange={(e) => setVibeIdx(Number(e.target.value))}
                     >
-                      {ONEPIECE_CONFIG.vibes.map((v) => (
-                        <option key={v} value={v}>
-                          {v}
+                      {ONEPIECE_CONFIG.vibes.map((v, idx) => (
+                        <option key={v.en} value={idx}>
+                          {pick(v)}
                         </option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.75rem', color: '#c4bab1', display: 'block', marginBottom: 4 }}>
-                      الاسم على كارت شهادة 1/1
+                    <label style={{ fontSize: '0.73rem', color: '#b8afa7', display: 'block', marginBottom: 4 }}>
+                      {t.studio.certLabel}
                     </label>
                     <input
                       type="text"
                       className="dark-input"
-                      placeholder="مثال: Ahmed / Youssef"
+                      placeholder={t.studio.certPlaceholder}
                       value={certName}
                       onChange={(e) => setCertName(e.target.value)}
                     />
@@ -338,43 +360,13 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                 <textarea
                   rows={2}
                   className="dark-textarea"
-                  placeholder="اوصف فكرتك باختصار للمصمم (مثال: رسمة سيارة مع جملة عربية على الظهر بألوان دافئة...)"
+                  placeholder={t.studio.ideaPlaceholder}
                   value={idea}
                   onChange={(e) => setIdea(e.target.value)}
                 />
               </div>
             </div>
 
-            {/* خطوة 4: المقاس */}
-            <div>
-              <div className="studio-step-title">
-                <span>4. اختر المقاس: {size}</span>
-                <button
-                  type="button"
-                  className="link-btn"
-                  style={{ color: '#e8b49a' }}
-                  onClick={() => onOpenSizeGuide(garment.chartId)}
-                >
-                  <Ruler size={13} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 4 }} />
-                  جدول المقاسات والحاسبة الذكية
-                </button>
-              </div>
-              <div className="chip-row">
-                {garment.sizes.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    className={`dark-chip ltr ${size === sz ? 'active' : ''}`}
-                    style={{ minWidth: 52, textAlign: 'center' }}
-                    onClick={() => setSize(sz)}
-                  >
-                    {sz}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* خطوة 5: الملخص والتحويل */}
             <div
               style={{
                 borderTop: '1px solid var(--dark-border)',
@@ -384,17 +376,15 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                 gap: 10,
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                 <div>
-                  <div style={{ fontSize: '0.78rem', color: '#c4bab1' }}>الإجمالي الشامل للقطعة الحصرية</div>
-                  <div style={{ fontSize: '1.38rem', fontWeight: 900, color: '#ffffff' }}>
-                    {totalPrice} ج.م
+                  <div style={{ fontSize: '0.76rem', color: '#b8afa7' }}>{t.studio.totalLabel}</div>
+                  <div style={{ fontSize: '1.36rem', fontWeight: 900, color: '#ffffff' }}>
+                    {totalPrice} {currency}
                   </div>
                 </div>
-                <div style={{ textAlign: 'left', fontSize: '0.77rem', color: '#f2c8b4' }}>
-                  <CheckCircle2 size={13} style={{ display: 'inline', verticalAlign: 'middle' }} /> عربون جدية 50% (
-                  {depositAmount} ج.م)
-                  <div>التنفيذ خلال 4–6 أيام عمل</div>
+                <div style={{ fontSize: '0.76rem', color: '#e8b49a', textAlign: 'end' }}>
+                  {t.studio.termsLine.replace('{deposit}', depositAmount)}
                 </div>
               </div>
 
@@ -405,8 +395,8 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                   style={{ flex: 1 }}
                   onClick={() => onOpenCheckoutWithItem(buildOrderItem())}
                 >
-                  <MessageCircle size={18} />
-                  <span>تأكيد وطلب عبر واتساب الآن</span>
+                  <MessageCircle size={16} />
+                  <span>{t.studio.confirmWaBtn}</span>
                 </button>
 
                 <button
@@ -414,8 +404,8 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                   className="btn btn-outline-light"
                   onClick={() => onAddToCart(buildOrderItem())}
                 >
-                  <ShoppingBag size={17} />
-                  <span>أضف للسلة</span>
+                  <ShoppingBag size={16} />
+                  <span>{t.studio.addBagBtn}</span>
                 </button>
               </div>
             </div>
