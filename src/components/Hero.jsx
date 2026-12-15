@@ -46,14 +46,17 @@ export default function Hero() {
               />
               <span className="photo-tag">{t.hero.showcasePrimaryTag}</span>
             </div>
-            <div className="showcase-card-light">
+            <div className="showcase-card-light has-photo">
               <GarmentMockup
                 garmentType="hoodie"
-                colorHex="#5D7A6E"
+                garmentId="oversize"
+                colorId="olive"
+                colorHex="#46532D"
                 view="front"
                 placement="none"
                 showGuide={false}
                 compact
+                flatSurface
               />
               <span className="photo-tag">{t.hero.showcaseSecondaryTag}</span>
             </div>

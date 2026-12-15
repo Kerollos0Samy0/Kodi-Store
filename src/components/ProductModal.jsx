@@ -69,14 +69,17 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
         </div>
 
         <div className="product-modal-grid">
-          <div className="product-modal-stage">
+          <div className={`product-modal-stage ${product.mockupGarment === 'stonewashed' ? '' : 'has-photo'}`}>
             <GarmentMockup
               garmentType={product.mockupGarment}
+              garmentId={selectedFit || product.mockupGarment}
+              colorId={selectedColor}
               colorHex={activeColorObj.hex}
               view="front"
               placement={product.category === 'printed' ? 'center-chest' : 'none'}
               ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
               showGuide={false}
+              flatSurface={product.mockupGarment !== 'stonewashed'}
             />
           </div>
 

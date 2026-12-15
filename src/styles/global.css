@@ -349,6 +349,11 @@ textarea {
   box-shadow: var(--shadow-sm);
 }
 
+.showcase-card-light.has-photo {
+  background: #ffffff;
+  padding: 10px;
+}
+
 .photo-tag {
   position: absolute;
   bottom: 12px;
@@ -443,6 +448,11 @@ textarea {
   justify-content: center;
   padding: 20px;
   cursor: pointer;
+}
+
+.product-media.has-photo {
+  background: #ffffff;
+  padding: 12px;
 }
 
 .product-badge {
@@ -591,6 +601,11 @@ textarea {
   align-items: center;
   justify-content: center;
   aspect-ratio: 1 / 1.06;
+}
+
+.product-modal-stage.has-photo {
+  background: #ffffff;
+  padding: 12px;
 }
 
 /* OnePiece Dark Studio */

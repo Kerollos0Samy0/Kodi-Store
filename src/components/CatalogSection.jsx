@@ -9,6 +9,7 @@ function ProductCard({ product, onOpenQuickShop }) {
   const [previewColor, setPreviewColor] = useState(product.defaultColor);
 
   const activeColorObj = COLORS[previewColor] || COLORS.black;
+  const isStonewashed = product.mockupGarment === 'stonewashed';
   const maxPrice = product.fitOptions
     ? product.price + Math.max(...product.fitOptions.map((f) => f.addPrice))
     : product.price;
@@ -16,7 +17,7 @@ function ProductCard({ product, onOpenQuickShop }) {
   return (
     <article className="product-card">
       <div
-        className="product-media"
+        className={`product-media ${isStonewashed ? '' : 'has-photo'}`}
         role="button"
         tabIndex={0}
         onClick={() => onOpenQuickShop(product, previewColor)}
@@ -29,12 +30,15 @@ function ProductCard({ product, onOpenQuickShop }) {
       >
         <GarmentMockup
           garmentType={product.mockupGarment}
+          garmentId={product.fitOptions ? 'regular' : product.mockupGarment}
+          colorId={previewColor}
           colorHex={activeColorObj.hex}
           view="front"
           placement={product.category === 'printed' ? 'center-chest' : 'none'}
           ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
           showGuide={false}
           compact
+          flatSurface={!isStonewashed}
         />
         <span className="product-badge">{pick(product.badge)}</span>
       </div>

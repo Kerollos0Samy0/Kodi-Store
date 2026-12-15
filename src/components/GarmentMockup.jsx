@@ -11,64 +11,74 @@ function isLightHex(hex) {
 
 const MOCKUP_PHOTOS = {
   crewneck: {
-    'black-front': '/mockups/crewneck/black-front.png',
-    'brown-front': '/mockups/crewneck/brown-front.png',
-    'brown-back': '/mockups/crewneck/brown-back.png',
-    'charcoal-front': '/mockups/crewneck/charcoal-front.png',
-    'charcoal-back': '/mockups/crewneck/charcoal-back.png',
-    'offwhite-front': '/mockups/crewneck/offwhite-front.png',
-    'offwhite-back': '/mockups/crewneck/offwhite-back.png',
-    'lightgray-front': '/mockups/crewneck/lightgray-front.png',
-    'navy-front': '/mockups/crewneck/navy-front.png',
-    'navy-back': '/mockups/crewneck/navy-back.png',
-    'olive-front': '/mockups/crewneck/olive-front.png',
-    'olive-back': '/mockups/crewneck/olive-back.png',
-    'plum-back': '/mockups/crewneck/plum-back.png',
+    'black-front': '/mockups/crewneck/black-front.webp',
+    'brown-front': '/mockups/crewneck/brown-front.webp',
+    'brown-back': '/mockups/crewneck/brown-back.webp',
+    'charcoal-front': '/mockups/crewneck/charcoal-front.webp',
+    'charcoal-back': '/mockups/crewneck/charcoal-back.webp',
+    'beige-front': '/mockups/crewneck/beige-front.webp',
+    'offwhite-front': '/mockups/crewneck/offwhite-front.webp',
+    'offwhite-back': '/mockups/crewneck/offwhite-back.webp',
+    'lightgray-front': '/mockups/crewneck/lightgray-front.webp',
+    'navy-front': '/mockups/crewneck/navy-front.webp',
+    'navy-back': '/mockups/crewneck/navy-back.webp',
+    'olive-front': '/mockups/crewneck/olive-front.webp',
+    'olive-back': '/mockups/crewneck/olive-back.webp',
+    'plum-back': '/mockups/crewneck/plum-back.webp',
   },
   oversize: {
-    'black-front': '/mockups/oversize/black-front.png',
-    'black-back': '/mockups/oversize/black-back.png',
-    'brown-front': '/mockups/oversize/brown-front.png',
-    'brown-back': '/mockups/oversize/brown-back.png',
-    'charcoal-front': '/mockups/oversize/charcoal-front.png',
-    'charcoal-back': '/mockups/oversize/charcoal-back.png',
-    'offwhite-front': '/mockups/oversize/offwhite-front.png',
-    'offwhite-back': '/mockups/oversize/offwhite-back.png',
-    'lightgray-front': '/mockups/oversize/lightgray-front.png',
-    'lightgray-back': '/mockups/oversize/lightgray-back.png',
-    'navy-front': '/mockups/oversize/navy-front.png',
-    'navy-back': '/mockups/oversize/navy-back.png',
-    'olive-front': '/mockups/oversize/olive-front.png',
-    'olive-back': '/mockups/oversize/olive-back.png',
-    'plum-front': '/mockups/oversize/plum-front.png',
-    'plum-back': '/mockups/oversize/plum-back.png',
+    'black-front': '/mockups/oversize/black-front.webp',
+    'black-back': '/mockups/oversize/black-back.webp',
+    'brown-front': '/mockups/oversize/brown-front.webp',
+    'brown-back': '/mockups/oversize/brown-back.webp',
+    'charcoal-front': '/mockups/oversize/charcoal-front.webp',
+    'charcoal-back': '/mockups/oversize/charcoal-back.webp',
+    'beige-front': '/mockups/oversize/beige-front.webp',
+    'beige-back': '/mockups/oversize/beige-back.webp',
+    'offwhite-front': '/mockups/oversize/offwhite-front.webp',
+    'offwhite-back': '/mockups/oversize/offwhite-back.webp',
+    'white-front': '/mockups/oversize/white-front.webp',
+    'white-back': '/mockups/oversize/white-back.webp',
+    'lightgray-front': '/mockups/oversize/lightgray-front.webp',
+    'lightgray-back': '/mockups/oversize/lightgray-back.webp',
+    'navy-front': '/mockups/oversize/navy-front.webp',
+    'navy-back': '/mockups/oversize/navy-back.webp',
+    'olive-front': '/mockups/oversize/olive-front.webp',
+    'olive-back': '/mockups/oversize/olive-back.webp',
+    'plum-front': '/mockups/oversize/plum-front.webp',
+    'plum-back': '/mockups/oversize/plum-back.webp',
   },
   regular: {
-    'black-front': '/mockups/regular/black-front.png',
-    'black-back': '/mockups/regular/black-back.png',
-    'brown-front': '/mockups/regular/brown-front.png',
-    'brown-back': '/mockups/regular/brown-back.png',
-    'charcoal-front': '/mockups/regular/charcoal-front.png',
-    'charcoal-back': '/mockups/regular/charcoal-back.png',
-    'offwhite-front': '/mockups/regular/offwhite-front.png',
-    'offwhite-back': '/mockups/regular/offwhite-back.png',
-    'lightgray-front': '/mockups/regular/lightgray-front.png',
-    'lightgray-back': '/mockups/regular/lightgray-back.png',
-    'navy-front': '/mockups/regular/navy-front.png',
-    'navy-back': '/mockups/regular/navy-back.png',
-    'olive-front': '/mockups/regular/olive-front.png',
-    'olive-back': '/mockups/regular/olive-back.png',
-    'plum-front': '/mockups/regular/plum-front.png',
-    'plum-back': '/mockups/regular/plum-back.png',
+    'black-front': '/mockups/regular/black-front.webp',
+    'black-back': '/mockups/regular/black-back.webp',
+    'brown-front': '/mockups/regular/brown-front.webp',
+    'brown-back': '/mockups/regular/brown-back.webp',
+    'charcoal-front': '/mockups/regular/charcoal-front.webp',
+    'charcoal-back': '/mockups/regular/charcoal-back.webp',
+    'beige-front': '/mockups/regular/beige-front.webp',
+    'beige-back': '/mockups/regular/beige-back.webp',
+    'offwhite-front': '/mockups/regular/offwhite-front.webp',
+    'offwhite-back': '/mockups/regular/offwhite-back.webp',
+    'white-front': '/mockups/regular/white-front.webp',
+    'white-back': '/mockups/regular/white-back.webp',
+    'lightgray-front': '/mockups/regular/lightgray-front.webp',
+    'lightgray-back': '/mockups/regular/lightgray-back.webp',
+    'navy-front': '/mockups/regular/navy-front.webp',
+    'navy-back': '/mockups/regular/navy-back.webp',
+    'olive-front': '/mockups/regular/olive-front.webp',
+    'olive-back': '/mockups/regular/olive-back.webp',
+    'plum-front': '/mockups/regular/plum-front.webp',
+    'plum-back': '/mockups/regular/plum-back.webp',
   },
 };
 
 function resolvePhotoUrl(garmentId, garmentType, colorId, view) {
   if (!colorId) return null;
+  if (garmentId === 'stonewashed' || garmentType === 'stonewashed') return null;
   let folder = 'regular';
   if (garmentId === 'crewneck' || garmentType === 'crewneck') folder = 'crewneck';
-  else if (garmentId === 'oversize' || garmentId === 'stonewashed' || garmentType === 'stonewashed') folder = 'oversize';
-  else if (garmentId === 'classic') folder = 'regular';
+  else if (garmentId === 'oversize') folder = 'oversize';
+  else if (garmentId === 'classic' || garmentId === 'regular') folder = 'regular';
   return MOCKUP_PHOTOS[folder]?.[`${colorId}-${view}`] || null;
 }
 
@@ -91,6 +101,7 @@ export default function GarmentMockup({
   vibe = '',
   showGuide = true,
   compact = false,
+  flatSurface = false,
 }) {
   const uid = useId().replace(/:/g, '');
   const light = isLightHex(colorHex);
@@ -130,36 +141,58 @@ export default function GarmentMockup({
   const photoUrl = resolvePhotoUrl(garmentId, garmentType, colorId, view);
 
   if (photoUrl) {
-    const pct = (val, total) => `${(val / total) * 100}%`;
+    // 1:1 studio photo print zones (percentage of square image)
+    let photoZone = { x: 35, y: 36, w: 30, h: 24 };
+    if (view === 'front') {
+      if (placement === 'left-chest') {
+        photoZone = { x: 54, y: 34, w: 14, h: 14 };
+      } else if (garmentType === 'crewneck' || garmentId === 'crewneck') {
+        photoZone = { x: 35, y: 30, w: 30, h: 25 };
+      } else {
+        photoZone = { x: 35, y: 37, w: 30, h: 23 };
+      }
+    } else {
+      photoZone = { x: 33, y: 27, w: 34, h: 35 };
+    }
+
+    const pW = photoZone.w * scaleFactor;
+    const pH = photoZone.h * scaleFactor;
+    const pX = photoZone.x + (photoZone.w - pW) / 2 + (artworkOffsetX / 400) * 100;
+    const pY = photoZone.y + (photoZone.h - pH) / 2 + (artworkOffsetY / 460) * 100;
+    const displayIdea = ideaText?.trim()
+      ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
+      : vibe || 'ONEPIECE EDITION';
+
     return (
       <div
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: compact ? '250px' : '370px',
+          maxWidth: compact ? '270px' : '370px',
           margin: '0 auto',
           userSelect: 'none',
-          filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',
+          filter: flatSurface ? 'none' : 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',
         }}
       >
         <img
           src={photoUrl}
           alt="معاينة موك أب Kodi"
+          loading="lazy"
           style={{
             width: '100%',
             height: 'auto',
             display: 'block',
-            borderRadius: '12px',
+            borderRadius: flatSurface ? '8px' : '14px',
           }}
         />
         {showArtworkOnCurrentView && (
           <div
             style={{
               position: 'absolute',
-              left: pct(artX, 400),
-              top: pct(artY, 460),
-              width: pct(artW, 400),
-              height: pct(artH, 460),
+              left: `${pX}%`,
+              top: `${pY}%`,
+              width: `${pW}%`,
+              height: `${pH}%`,
               border: showGuide ? `1.5px dashed ${guideStroke}` : 'none',
               borderRadius: '6px',
               display: 'flex',
@@ -175,20 +208,61 @@ export default function GarmentMockup({
                 alt="Artwork preview"
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />
-            ) : ideaText ? (
-              <span
+            ) : (
+              <div
                 style={{
-                  color: textOnGarment,
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  textAlign: 'center',
+                  width: '92%',
+                  height: '90%',
+                  borderRadius: '6px',
+                  background: light ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.08)',
+                  backdropFilter: 'blur(2px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '2px',
                   padding: '4px',
-                  textShadow: '0 1px 4px rgba(0,0,0,0.45)',
+                  textAlign: 'center',
                 }}
               >
-                {ideaText}
-              </span>
-            ) : null}
+                <span
+                  style={{
+                    color: textOnGarment,
+                    fontWeight: 800,
+                    fontSize: placement === 'left-chest' ? '0.52rem' : compact ? '0.68rem' : '0.82rem',
+                    fontFamily: 'Space Grotesk, Cairo, sans-serif',
+                    lineHeight: 1.15,
+                  }}
+                >
+                  KODI [1/1]
+                </span>
+                {placement !== 'left-chest' && (
+                  <>
+                    <span
+                      style={{
+                        color: textOnGarment,
+                        opacity: 0.85,
+                        fontSize: compact ? '0.48rem' : '0.56rem',
+                        fontWeight: 600,
+                        lineHeight: 1.15,
+                      }}
+                    >
+                      {displayIdea}
+                    </span>
+                    <span
+                      style={{
+                        color: light ? '#7A2E2E' : '#E8B49A',
+                        fontSize: compact ? '0.42rem' : '0.48rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      EXCLUSIVE ARTWORK
+                    </span>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
