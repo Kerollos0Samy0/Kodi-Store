@@ -3,6 +3,7 @@ import { X, Trash2, MessageCircle, Copy, Check, AlertCircle, ShieldCheck } from 
 import { GOVERNORATES, STORE_CONFIG } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppOrderMessage, generateOrderId, getWhatsAppUrl } from '../utils/whatsapp';
+import { submitOrderToSupabase } from '../utils/supabaseOrders';
 
 export default function CartDrawer({
   isOpen,
@@ -20,6 +21,7 @@ export default function CartDrawer({
   const [notes, setNotes] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedOrder, setSubmittedOrder] = useState(null);
   const [copied, setCopied] = useState(false);
 
@@ -36,9 +38,9 @@ export default function CartDrawer({
   const paymentOptions = hasOnePiece ? t.cart.paymentOptionsOnePiece : t.cart.paymentOptionsStandard;
   const effectivePayment = paymentOptions.includes(paymentMethod) ? paymentMethod : paymentOptions[0];
 
-  const handleCheckout = (e) => {
+  const handleCheckout = async (e) => {
     e.preventDefault();
-    if (items.length === 0) return;
+    if (items.length === 0 || isSubmitting) return;
 
     if (!name.trim() || !phone.trim() || !address.trim()) {
       setError(t.cart.validationError);
@@ -46,12 +48,29 @@ export default function CartDrawer({
     }
 
     setError('');
+    setIsSubmitting(true);
     const orderId = generateOrderId();
+    const customer = { name: name.trim(), phone: phone.trim(), address: address.trim(), notes };
+    const govLabel = pick(governorate);
+
     const message = buildWhatsAppOrderMessage({
       orderId,
       items,
-      customer: { name: name.trim(), phone: phone.trim(), address: address.trim(), notes },
-      governorateLabel: pick(governorate),
+      customer,
+      governorateLabel: govLabel,
+      paymentMethod: effectivePayment,
+      subtotal,
+      shippingCost,
+      total,
+      hasOnePiece,
+      lang,
+    });
+
+    const dbResult = await submitOrderToSupabase({
+      orderId,
+      items,
+      customer,
+      governorateLabel: govLabel,
       paymentMethod: effectivePayment,
       subtotal,
       shippingCost,
@@ -61,8 +80,13 @@ export default function CartDrawer({
     });
 
     const whatsappUrl = getWhatsAppUrl(message);
-    setSubmittedOrder({ orderId, message, whatsappUrl });
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setSubmittedOrder({
+      orderId,
+      message,
+      whatsappUrl,
+      savedToDb: dbResult.saved,
+    });
+    setIsSubmitting(false);
   };
 
   const handleCopy = async () => {
@@ -126,6 +150,11 @@ export default function CartDrawer({
                 <div style={{ fontWeight: 900, color: '#146635', fontSize: '1rem' }}>
                   {t.cart.submittedTitle.replace('{id}', submittedOrder.orderId)}
                 </div>
+                {submittedOrder.savedToDb && (
+                  <div style={{ fontSize: '0.78rem', color: '#146635', fontWeight: 700, marginTop: 4 }}>
+                    ✓ {t.cart.savedDbBadge}
+                  </div>
+                )}
                 <p style={{ fontSize: '0.82rem', color: '#1d4d30', marginTop: 4 }}>{t.cart.submittedSub}</p>
                 {hasUploadedImage && (
                   <p style={{ fontSize: '0.8rem', color: '#7A2E2E', fontWeight: 700, marginTop: 6 }}>
@@ -365,9 +394,15 @@ export default function CartDrawer({
               </span>
             </div>
 
-            <button type="submit" form="checkout-form" className="btn btn-whatsapp" style={{ width: '100%' }}>
+            <button
+              type="submit"
+              form="checkout-form"
+              className="btn btn-whatsapp"
+              style={{ width: '100%' }}
+              disabled={isSubmitting}
+            >
               <MessageCircle size={18} />
-              <span>{t.cart.submitBtn}</span>
+              <span>{isSubmitting ? t.cart.submittingBtn : t.cart.submitBtn}</span>
             </button>
           </div>
         )}
