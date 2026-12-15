@@ -508,6 +508,20 @@ textarea {
   align-items: center;
 }
 
+.product-card .swatch-row {
+  display: grid;
+  grid-template-columns: repeat(5, 22px);
+  gap: 8px;
+  align-items: center;
+}
+
+.product-modal-grid .swatch-row {
+  display: grid;
+  grid-template-columns: repeat(5, 26px);
+  gap: 9px;
+  align-items: center;
+}
+
 .swatch {
   width: 22px;
   height: 22px;
