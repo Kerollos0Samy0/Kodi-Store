@@ -53,7 +53,7 @@ export default function Hero() {
                 colorId="olive"
                 colorHex="#46532D"
                 view="front"
-                placement="none"
+                placement="logo-chest-7cm"
                 showGuide={false}
                 compact
                 flatSurface

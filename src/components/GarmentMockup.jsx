@@ -114,6 +114,8 @@ export default function GarmentMockup({
 
   const isHoodie = garmentType === 'hoodie' || garmentType === 'stonewashed';
   const isStonewashed = garmentType === 'stonewashed';
+  const isBrandLogoPlacement = placement === 'logo-chest-7cm' || placement === 'logo-sleeve-4cm';
+  const logoFilter = light ? 'brightness(0.12)' : 'invert(1) brightness(0.95)';
 
   // هل يجب عرض منطقة الطباعة في الواجهة الحالية؟
   const showArtworkOnCurrentView =
@@ -163,6 +165,45 @@ export default function GarmentMockup({
       ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
       : vibe || 'ONEPIECE EDITION';
 
+    // Brand logo positions: 7 cm center chest vs 4 cm on sleeve
+    let brandLogoStyle = null;
+    if (isBrandLogoPlacement && view === 'front') {
+      if (placement === 'logo-sleeve-4cm') {
+        const sleeveCoords =
+          garmentId === 'oversize'
+            ? { left: '78.6%', top: '80.0%', rot: '-5deg' }
+            : garmentId === 'crewneck' || garmentType === 'crewneck'
+              ? { left: '78.8%', top: '80.5%', rot: '-6deg' }
+              : { left: '76.0%', top: '79.5%', rot: '-6deg' };
+        brandLogoStyle = {
+          position: 'absolute',
+          left: sleeveCoords.left,
+          top: sleeveCoords.top,
+          width: '6.8%',
+          transform: `rotate(${sleeveCoords.rot})`,
+          filter: logoFilter,
+          opacity: 0.94,
+          pointerEvents: 'none',
+        };
+      } else {
+        const chestTop =
+          garmentId === 'crewneck' || garmentType === 'crewneck'
+            ? '34.5%'
+            : garmentId === 'oversize'
+              ? '47.0%'
+              : '48.5%';
+        brandLogoStyle = {
+          position: 'absolute',
+          left: '44.2%',
+          top: chestTop,
+          width: '11.6%',
+          filter: logoFilter,
+          opacity: 0.94,
+          pointerEvents: 'none',
+        };
+      }
+    }
+
     return (
       <div
         style={{
@@ -185,6 +226,13 @@ export default function GarmentMockup({
             borderRadius: flatSurface ? '8px' : '14px',
           }}
         />
+        {brandLogoStyle && (
+          <img
+            src="/kodi-logo.png"
+            alt="Kodi Logo"
+            style={brandLogoStyle}
+          />
+        )}
         {showArtworkOnCurrentView && (
           <div
             style={{
@@ -482,6 +530,32 @@ export default function GarmentMockup({
           </g>
         )}
       </g>
+
+      {/* لوجو Kodi الرسمي (7 سم نص الصدر أو 4 سم على الكم) */}
+      {isBrandLogoPlacement && view === 'front' && (
+        <g clipPath={`url(#body-clip-${uid})`} style={{ filter: logoFilter, opacity: 0.94 }}>
+          {placement === 'logo-sleeve-4cm' ? (
+            <image
+              href="/kodi-logo.png"
+              x="323"
+              y="286"
+              width="26"
+              height="18"
+              transform="rotate(-8 336 295)"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          ) : (
+            <image
+              href="/kodi-logo.png"
+              x="176"
+              y="168"
+              width="48"
+              height="32"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          )}
+        </g>
+      )}
 
       {/* منطقة معاينة الطباعة والتصميم */}
       {showArtworkOnCurrentView && (

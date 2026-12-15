@@ -195,6 +195,11 @@ export default function CartDrawer({
                           {t.cart.printPrefix}: {item.printTheme}
                         </div>
                       )}
+                      {!item.isOnePiece && item.placementLabel && (
+                        <div style={{ fontSize: '0.76rem', color: 'var(--accent)' }}>
+                          {item.placementLabel}
+                        </div>
+                      )}
                       {item.isOnePiece && (
                         <div style={{ fontSize: '0.75rem', color: '#5e2b2b', marginTop: 3 }}>
                           {item.placementLabel} | {t.cart.certPrefix}: {item.certName}

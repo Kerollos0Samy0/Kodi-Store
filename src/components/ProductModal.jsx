@@ -8,11 +8,13 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
   const { t, pick, currency } = useLanguage();
   const [selectedColor, setSelectedColor] = useState(initialColor || product.defaultColor);
   const [selectedFit, setSelectedFit] = useState(product.fitOptions ? product.fitOptions[0].id : null);
+  const [selectedLogoIdx, setSelectedLogoIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState('L');
   const [selectedThemeIdx, setSelectedThemeIdx] = useState(0);
 
   const activeColorObj = COLORS[selectedColor] || COLORS.black;
   const activeFitObj = product.fitOptions?.find((f) => f.id === selectedFit);
+  const logoObj = product.logoOptions?.[selectedLogoIdx] || null;
   const finalPrice = product.price + (activeFitObj ? activeFitObj.addPrice : 0);
   const availableSizes =
     selectedFit === 'regular' && product.regularSizes ? product.regularSizes : product.sizes;
@@ -23,7 +25,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
   const handleConfirm = () => {
     const title = pick(product.name);
     onAddToCart({
-      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${themeObj?.id || 'plain'}`,
+      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${logoObj?.id || themeObj?.id || 'std'}`,
       id: product.id,
       title,
       unitPrice: finalPrice,
@@ -31,6 +33,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
       colorName: pick(activeColorObj),
       size: effectiveSize,
       fitLabel: activeFitObj ? pick(activeFitObj.label) : pick(product.fitLabel),
+      placementLabel: logoObj ? pick(logoObj.label) : null,
       printTheme: themeObj ? pick(themeObj) : null,
       quantity: 1,
       isOnePiece: false,
@@ -76,7 +79,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
               colorId={selectedColor}
               colorHex={activeColorObj.hex}
               view="front"
-              placement={product.category === 'printed' ? 'center-chest' : 'none'}
+              placement={logoObj ? logoObj.id : product.category === 'printed' ? 'center-chest' : 'none'}
               ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
               showGuide={false}
               flatSurface={product.mockupGarment !== 'stonewashed'}
@@ -136,6 +139,26 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                 })}
               </div>
             </div>
+
+            {product.logoOptions && (
+              <div>
+                <div className="field-label">
+                  <span>{t.catalog.logoLabel}:</span>
+                </div>
+                <div className="chip-row">
+                  {product.logoOptions.map((opt, idx) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`chip-btn ${selectedLogoIdx === idx ? 'active' : ''}`}
+                      onClick={() => setSelectedLogoIdx(idx)}
+                    >
+                      {pick(opt.label)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {product.printThemes && (
               <div>

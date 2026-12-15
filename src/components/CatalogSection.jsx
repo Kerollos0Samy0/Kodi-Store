@@ -34,7 +34,7 @@ function ProductCard({ product, onOpenQuickShop }) {
           colorId={previewColor}
           colorHex={activeColorObj.hex}
           view="front"
-          placement={product.category === 'printed' ? 'center-chest' : 'none'}
+          placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'center-chest' : 'none'}
           ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
           showGuide={false}
           compact
