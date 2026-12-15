@@ -66,35 +66,37 @@ export default function SizeGuideSection({ initialChartId = 'oversizeHoodie', in
             </span>
           </div>
 
-          <table className="size-table">
-            <thead>
-              <tr>
-                <th>{t.sizes.colSize}</th>
-                <th>{t.sizes.colLength}</th>
-                <th>{t.sizes.colWidth}</th>
-                <th>{t.sizes.colWeight}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {activeChart.rows.map((row) => {
-                const isRec = recommendation && recommendation.size === row.size;
-                return (
-                  <tr key={row.size} className={isRec ? 'recommended-row' : ''}>
-                    <td className="ltr">
-                      <strong>{row.size}</strong> {isRec ? t.sizes.recommendedTag : ''}
-                    </td>
-                    <td>
-                      {row.length} {cmUnit}
-                    </td>
-                    <td>
-                      {row.width} {cmUnit}
-                    </td>
-                    <td>{pick(row.weightHint)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="table-scroll">
+            <table className="size-table">
+              <thead>
+                <tr>
+                  <th>{t.sizes.colSize}</th>
+                  <th>{t.sizes.colLength}</th>
+                  <th>{t.sizes.colWidth}</th>
+                  <th>{t.sizes.colWeight}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {activeChart.rows.map((row) => {
+                  const isRec = recommendation && recommendation.size === row.size;
+                  return (
+                    <tr key={row.size} className={isRec ? 'recommended-row' : ''}>
+                      <td>
+                        <strong className="ltr">{row.size}</strong> {isRec ? t.sizes.recommendedTag : ''}
+                      </td>
+                      <td>
+                        {row.length} {cmUnit}
+                      </td>
+                      <td>
+                        {row.width} {cmUnit}
+                      </td>
+                      <td>{pick(row.weightHint)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div className="size-card" style={{ background: '#FAF8F5' }}>

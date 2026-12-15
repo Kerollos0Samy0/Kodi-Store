@@ -38,6 +38,11 @@ export default function Navbar({ cartCount, onOpenCart }) {
             </button>
           </div>
         </div>
+        <nav className="mobile-nav-strip" aria-label="Mobile Navigation">
+          <a href="#catalog">{t.nav.shop}</a>
+          <a href="#onepiece-studio">{t.nav.studio}</a>
+          <a href="#size-guide">{t.nav.sizes}</a>
+        </nav>
       </header>
   );
 }
