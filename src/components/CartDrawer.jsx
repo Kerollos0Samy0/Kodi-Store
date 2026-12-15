@@ -3,7 +3,7 @@ import { X, Trash2, MessageCircle, Copy, Check, AlertCircle, ShieldCheck } from 
 import { GOVERNORATES, STORE_CONFIG } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppOrderMessage, generateOrderId, getWhatsAppUrl } from '../utils/whatsapp';
-import { submitOrderToSupabase } from '../utils/supabaseOrders';
+import { submitOrderToSupabase, normalizeEgyptPhone, isSupabaseOrdersEnabled } from '../utils/supabaseOrders';
 
 export default function CartDrawer({
   isOpen,
@@ -12,6 +12,7 @@ export default function CartDrawer({
   onUpdateQty,
   onRemoveItem,
   onClearCart,
+  onOrderSuccess,
 }) {
   const { t, lang, pick, currency } = useLanguage();
   const [name, setName] = useState('');
@@ -47,11 +48,23 @@ export default function CartDrawer({
       return;
     }
 
+    const phoneCheck = normalizeEgyptPhone(phone);
+    if (!phoneCheck.valid) {
+      setError(t.cart.invalidPhoneError);
+      return;
+    }
+
     setError('');
     setIsSubmitting(true);
     const orderId = generateOrderId();
-    const customer = { name: name.trim(), phone: phone.trim(), address: address.trim(), notes };
+    const customer = {
+      name: name.trim(),
+      phone: phoneCheck.formatted,
+      address: address.trim(),
+      notes,
+    };
     const govLabel = pick(governorate);
+    const hadUploadedImage = hasUploadedImage;
 
     const message = buildWhatsAppOrderMessage({
       orderId,
@@ -79,12 +92,19 @@ export default function CartDrawer({
       lang,
     });
 
+    if (dbResult.saved || !isSupabaseOrdersEnabled()) {
+      onClearCart();
+      onOrderSuccess?.();
+    }
+
     const whatsappUrl = getWhatsAppUrl(message);
     setSubmittedOrder({
       orderId,
       message,
       whatsappUrl,
       savedToDb: dbResult.saved,
+      saveFailed: isSupabaseOrdersEnabled() && !dbResult.saved,
+      hadUploadedImage,
     });
     setIsSubmitting(false);
   };
@@ -155,8 +175,13 @@ export default function CartDrawer({
                     ✓ {t.cart.savedDbBadge}
                   </div>
                 )}
+                {submittedOrder.saveFailed && (
+                  <div style={{ fontSize: '0.78rem', color: '#a32626', fontWeight: 700, marginTop: 4 }}>
+                    {t.cart.saveFailedError}
+                  </div>
+                )}
                 <p style={{ fontSize: '0.82rem', color: '#1d4d30', marginTop: 4 }}>{t.cart.submittedSub}</p>
-                {hasUploadedImage && (
+                {submittedOrder.hadUploadedImage && (
                   <p style={{ fontSize: '0.8rem', color: '#7A2E2E', fontWeight: 700, marginTop: 6 }}>
                     {t.cart.uploadReminder}
                   </p>

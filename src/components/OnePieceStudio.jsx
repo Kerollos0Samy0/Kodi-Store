@@ -23,7 +23,15 @@ import {
 import { setCartArtwork } from '../utils/artworkCache';
 import GarmentMockup from './GarmentMockup';
 
-export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, onOpenSizeGuide }) {
+const CURRENT_MONTH_AR = new Date().toLocaleDateString('ar-EG', { month: 'long' });
+const CURRENT_MONTH_EN = new Date().toLocaleDateString('en-US', { month: 'long' });
+
+export default function OnePieceStudio({
+  onAddToCart,
+  onOpenCheckoutWithItem,
+  onOpenSizeGuide,
+  liveSlots = null,
+}) {
   const { t, lang, pick, currency } = useLanguage();
   const [garmentId, setGarmentId] = useState('stonewashed');
   const [colorId, setColorId] = useState('charcoal');
@@ -58,10 +66,14 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
   const totalPrice = garment.price + placement.addPrice;
   const depositAmount = Math.round(totalPrice * 0.5);
 
+  const remainingSlots = liveSlots?.remaining ?? STORE_CONFIG.onePieceSlots.remaining;
+  const totalSlots = liveSlots?.total ?? STORE_CONFIG.onePieceSlots.total;
+  const currentMonthLabel = lang === 'ar' ? CURRENT_MONTH_AR : CURRENT_MONTH_EN;
+
   const slotsText = t.studio.slots
-    .replace('{remaining}', STORE_CONFIG.onePieceSlots.remaining)
-    .replace('{total}', STORE_CONFIG.onePieceSlots.total)
-    .replace('{month}', t.months[STORE_CONFIG.onePieceSlots.month] || STORE_CONFIG.onePieceSlots.month);
+    .replace('{remaining}', remainingSlots)
+    .replace('{total}', totalSlots)
+    .replace('{month}', currentMonthLabel);
 
   const handleGarmentChange = (nextId) => {
     setGarmentId(nextId);

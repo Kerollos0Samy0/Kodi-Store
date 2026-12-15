@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
+import { STORE_CONFIG } from './data/catalog';
+import { deleteCartArtwork, clearCartArtworks } from './utils/artworkCache';
+import { fetchOnePieceMonthlySlots } from './utils/supabaseOrders';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CatalogSection from './components/CatalogSection';
@@ -24,6 +27,13 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [sizeModalChart, setSizeModalChart] = useState(null);
   const [toast, setToast] = useState('');
+  const [liveSlots, setLiveSlots] = useState(null);
+
+  useEffect(() => {
+    fetchOnePieceMonthlySlots(STORE_CONFIG.onePieceSlots.total).then((res) => {
+      if (res) setLiveSlots(res);
+    });
+  }, []);
 
   useEffect(() => {
     try {
@@ -60,12 +70,21 @@ export default function App() {
     setCart((prev) =>
       prev
         .map((it) => (it.key === key ? { ...it, quantity: it.quantity + delta } : it))
-        .filter((it) => it.quantity > 0)
+        .filter((it) => {
+          if (it.quantity <= 0) deleteCartArtwork(it.key);
+          return it.quantity > 0;
+        })
     );
   };
 
   const handleRemoveItem = (key) => {
+    deleteCartArtwork(key);
     setCart((prev) => prev.filter((it) => it.key !== key));
+  };
+
+  const handleClearCart = () => {
+    clearCartArtworks();
+    setCart([]);
   };
 
   const cartCount = cart.reduce((sum, it) => sum + it.quantity, 0);
@@ -84,6 +103,7 @@ export default function App() {
           onAddToCart={handleAddToCart}
           onOpenCheckoutWithItem={handleOpenCheckoutWithItem}
           onOpenSizeGuide={(chartId) => setSizeModalChart(chartId || 'oversizeHoodie')}
+          liveSlots={liveSlots}
         />
         <SizeGuideSection />
       </main>
@@ -96,7 +116,12 @@ export default function App() {
         items={cart}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
-        onClearCart={() => setCart([])}
+        onClearCart={handleClearCart}
+        onOrderSuccess={() => {
+          fetchOnePieceMonthlySlots(STORE_CONFIG.onePieceSlots.total).then((res) => {
+            if (res) setLiveSlots(res);
+          });
+        }}
       />
 
       {sizeModalChart && (

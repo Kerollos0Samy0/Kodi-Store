@@ -628,6 +628,51 @@ textarea {
   padding: 12px;
 }
 
+.modal-view-switch {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.print-album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.print-album-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  transition: border-color 0.14s, background-color 0.14s;
+}
+
+.print-album-card.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.print-album-card.active .print-album-thumb {
+  filter: invert(1);
+}
+
+.print-album-thumb {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
 /* OnePiece Dark Studio */
 .studio-section {
   background: var(--dark-bg);
@@ -1146,9 +1191,12 @@ textarea {
     aspect-ratio: auto;
     padding: 8px;
   }
-  .product-modal-stage > div,
+  .product-modal-stage > div:not(.modal-view-switch),
   .product-modal-stage > svg {
     max-width: 220px !important;
+  }
+  .print-album-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .chip-btn {
     min-height: 38px;

@@ -6,11 +6,17 @@ import GarmentMockup from './GarmentMockup';
 
 export default function ProductModal({ product, initialColor, onClose, onAddToCart, onOpenSizeGuide }) {
   const { t, pick, currency } = useLanguage();
+  const initialPrintIdx = Math.max(
+    0,
+    product.printThemes?.findIndex((pt) => pt.id === product.defaultPrintId) ?? 0
+  );
   const [selectedColor, setSelectedColor] = useState(initialColor || product.defaultColor);
   const [selectedFit, setSelectedFit] = useState(product.fitOptions ? product.fitOptions[0].id : null);
   const [selectedLogoIdx, setSelectedLogoIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState('L');
-  const [selectedThemeIdx, setSelectedThemeIdx] = useState(0);
+  const [selectedThemeIdx, setSelectedThemeIdx] = useState(initialPrintIdx);
+  const [selectedPrintPlaceIdx, setSelectedPrintPlaceIdx] = useState(0);
+  const [view, setView] = useState('front');
 
   const activeColorObj = COLORS[selectedColor] || COLORS.black;
   const activeFitObj = product.fitOptions?.find((f) => f.id === selectedFit);
@@ -21,11 +27,20 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
   const effectiveSize = availableSizes.includes(selectedSize) ? selectedSize : availableSizes[0];
   const chartId = activeFitObj ? activeFitObj.chartId : product.chartId;
   const themeObj = product.printThemes?.[selectedThemeIdx] || null;
+  const printPlaceObj = product.printPlacements?.[selectedPrintPlaceIdx] || null;
+
+  const activePlacement = logoObj
+    ? logoObj.id
+    : printPlaceObj
+      ? printPlaceObj.id
+      : product.category === 'printed'
+        ? 'center-chest'
+        : 'none';
 
   const handleConfirm = () => {
     const title = pick(product.name);
     onAddToCart({
-      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${logoObj?.id || themeObj?.id || 'std'}`,
+      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${logoObj?.id || `${themeObj?.id || 'std'}-${printPlaceObj?.id || 'front'}`}`,
       id: product.id,
       title,
       unitPrice: finalPrice,
@@ -33,7 +48,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
       colorName: pick(activeColorObj),
       size: effectiveSize,
       fitLabel: activeFitObj ? pick(activeFitObj.label) : pick(product.fitLabel),
-      placementLabel: logoObj ? pick(logoObj.label) : null,
+      placementLabel: logoObj ? pick(logoObj.label) : printPlaceObj ? pick(printPlaceObj.label) : null,
       printTheme: themeObj ? pick(themeObj) : null,
       quantity: 1,
       isOnePiece: false,
@@ -72,14 +87,33 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
         </div>
 
         <div className="product-modal-grid">
-          <div className="product-modal-stage has-photo">
+          <div className="product-modal-stage has-photo" style={{ flexDirection: 'column', gap: 8 }}>
+            <div className="modal-view-switch">
+              <button
+                type="button"
+                className={`pill-btn ${view === 'front' ? 'active' : ''}`}
+                style={{ padding: '4px 12px', fontSize: '0.74rem' }}
+                onClick={() => setView('front')}
+              >
+                {t.studio.frontBtn}
+              </button>
+              <button
+                type="button"
+                className={`pill-btn ${view === 'back' ? 'active' : ''}`}
+                style={{ padding: '4px 12px', fontSize: '0.74rem' }}
+                onClick={() => setView('back')}
+              >
+                {t.studio.backBtn}
+              </button>
+            </div>
             <GarmentMockup
               garmentType={product.mockupGarment}
               garmentId={selectedFit || product.mockupId || product.mockupGarment}
               colorId={selectedColor}
               colorHex={activeColorObj.hex}
-              view="front"
-              placement={logoObj ? logoObj.id : product.category === 'printed' ? 'center-chest' : 'none'}
+              view={view}
+              placement={activePlacement}
+              printImage={themeObj?.image || null}
               ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
               showGuide={false}
               flatSurface
@@ -165,17 +199,46 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                 <div className="field-label">
                   <span>{t.catalog.printLabel}:</span>
                 </div>
-                <select
-                  className="select-input"
-                  value={selectedThemeIdx}
-                  onChange={(e) => setSelectedThemeIdx(Number(e.target.value))}
-                >
+                <div className="print-album-grid">
                   {product.printThemes.map((theme, idx) => (
-                    <option key={theme.id} value={idx}>
-                      {pick(theme)}
-                    </option>
+                    <button
+                      key={theme.id}
+                      type="button"
+                      className={`print-album-card ${selectedThemeIdx === idx ? 'active' : ''}`}
+                      onClick={() => setSelectedThemeIdx(idx)}
+                    >
+                      {theme.image ? (
+                        <img src={theme.image} alt={pick(theme)} className="print-album-thumb" />
+                      ) : (
+                        <Sparkles size={20} color="var(--accent)" />
+                      )}
+                      <span>{pick(theme)}</span>
+                    </button>
                   ))}
-                </select>
+                </div>
+              </div>
+            )}
+
+            {product.printPlacements && (
+              <div>
+                <div className="field-label">
+                  <span>{t.catalog.printPlaceLabel}:</span>
+                </div>
+                <div className="chip-row">
+                  {product.printPlacements.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`chip-btn ${selectedPrintPlaceIdx === idx ? 'active' : ''}`}
+                      onClick={() => {
+                        setSelectedPrintPlaceIdx(idx);
+                        setView(p.view);
+                      }}
+                    >
+                      {pick(p.label)}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 

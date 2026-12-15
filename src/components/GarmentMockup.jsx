@@ -100,6 +100,7 @@ export default function GarmentMockup({
   view = 'front', // 'front' | 'back'
   placement = 'center-chest', // 'left-chest' | 'center-chest' | 'full-back' | 'front-back'
   uploadedImage = null,
+  printImage = null,
   artworkFilter = 'none',
   artworkScale = 100,
   artworkOffsetX = 0,
@@ -264,6 +265,18 @@ export default function GarmentMockup({
                   height: '100%',
                   objectFit: 'contain',
                   filter: artworkFilter !== 'none' ? artworkFilter : undefined,
+                }}
+              />
+            ) : printImage ? (
+              <img
+                src={printImage}
+                alt="Studio Print"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  filter: logoFilter,
+                  opacity: 0.94,
                 }}
               />
             ) : (

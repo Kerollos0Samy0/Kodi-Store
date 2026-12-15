@@ -1,4 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
 import { getCartArtworkBlob, clearCartArtworks } from './artworkCache';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
@@ -12,13 +11,64 @@ const isConfigured =
   !supabaseUrl.includes('YOUR_PROJECT_ID') &&
   !supabaseKey.includes('YOUR_SUPABASE');
 
-const supabase = isConfigured ? createClient(supabaseUrl, supabaseKey) : null;
+let clientPromise = null;
 
-export function isSupabaseOrdersEnabled() {
-  return Boolean(supabase);
+async function getSupabaseClient() {
+  if (!isConfigured) return null;
+  if (!clientPromise) {
+    clientPromise = import('@supabase/supabase-js').then(({ createClient }) =>
+      createClient(supabaseUrl, supabaseKey)
+    );
+  }
+  return clientPromise;
 }
 
-async function uploadOrderArtwork(orderId, itemIndex, itemKey) {
+export function isSupabaseOrdersEnabled() {
+  return isConfigured;
+}
+
+/**
+ * Converts Eastern Arabic digits to Western digits and validates Egyptian mobile numbers.
+ */
+export function normalizeEgyptPhone(rawPhone) {
+  const easternMap = {
+    '٠': '0',
+    '١': '1',
+    '٢': '2',
+    '٣': '3',
+    '٤': '4',
+    '٥': '5',
+    '٦': '6',
+    '٧': '7',
+    '٨': '8',
+    '٩': '9',
+  };
+  const normalized = String(rawPhone || '')
+    .replace(/[٠-٩]/g, (ch) => easternMap[ch] || ch)
+    .replace(/[^\d+]/g, '');
+  const digitsOnly = normalized.replace(/\D/g, '');
+  const valid = /^(20|0)?1[0125]\d{8}$/.test(digitsOnly);
+  if (!valid) return { valid: false, formatted: rawPhone?.trim() || '' };
+
+  let local = digitsOnly;
+  if (local.startsWith('20')) local = `0${local.slice(2)}`;
+  else if (!local.startsWith('0')) local = `0${local}`;
+  return { valid: true, formatted: local };
+}
+
+export async function fetchOnePieceMonthlySlots(defaultTotal = 15) {
+  const supabase = await getSupabaseClient();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.rpc('get_onepiece_monthly_slots', { p_total: defaultTotal });
+    if (error || !data) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+async function uploadOrderArtwork(supabase, orderId, itemIndex, itemKey) {
   if (!supabase || !itemKey) return '';
   const blob = await getCartArtworkBlob(itemKey);
   if (!blob) return '';
@@ -37,7 +87,7 @@ async function uploadOrderArtwork(orderId, itemIndex, itemKey) {
 
 /**
  * Inserts a lightweight text-only order row into Supabase (anon INSERT-only policy).
- * Uploads compressed OnePiece artworks to private Storage bucket when available.
+ * Uploads compressed OnePiece artworks from IndexedDB to private Storage bucket.
  */
 export async function submitOrderToSupabase({
   orderId,
@@ -51,13 +101,14 @@ export async function submitOrderToSupabase({
   hasOnePiece,
   lang = 'ar',
 }) {
+  const supabase = await getSupabaseClient();
   if (!supabase) {
     return { saved: false, reason: 'not_configured' };
   }
 
   const sanitizedItems = await Promise.all(
     items.map(async (it, idx) => {
-      const artworkPath = it.hasUploadedImage ? await uploadOrderArtwork(orderId, idx, it.key) : '';
+      const artworkPath = it.hasUploadedImage ? await uploadOrderArtwork(supabase, orderId, idx, it.key) : '';
       return {
         id: it.id,
         title: it.title,

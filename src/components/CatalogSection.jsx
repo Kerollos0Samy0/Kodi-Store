@@ -9,6 +9,7 @@ function ProductCard({ product, onOpenQuickShop }) {
   const [previewColor, setPreviewColor] = useState(product.defaultColor);
 
   const activeColorObj = COLORS[previewColor] || COLORS.black;
+  const defaultPrint = product.printThemes?.find((pt) => pt.id === product.defaultPrintId) || product.printThemes?.[0];
   const maxPrice = product.fitOptions
     ? product.price + Math.max(...product.fitOptions.map((f) => f.addPrice))
     : product.price;
@@ -34,6 +35,7 @@ function ProductCard({ product, onOpenQuickShop }) {
           colorHex={activeColorObj.hex}
           view="front"
           placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'center-chest' : 'none'}
+          printImage={defaultPrint?.image || null}
           ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
           showGuide={false}
           compact
