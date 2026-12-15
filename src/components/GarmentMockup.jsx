@@ -149,18 +149,18 @@ export default function GarmentMockup({
   const photoUrl = resolvePhotoUrl(garmentId, garmentType, colorId, view);
 
   if (photoUrl) {
-    // 1:1 studio photo print zones (percentage of square image)
-    let photoZone = { x: 35, y: 36, w: 30, h: 24 };
+    // 1:1 studio photo print zones (percentage of square image, 7 cm collar drop)
+    let photoZone = { x: 35, y: 31, w: 30, h: 24 };
     if (view === 'front') {
       if (placement === 'left-chest') {
-        photoZone = { x: 54, y: 34, w: 14, h: 14 };
+        photoZone = { x: 54, y: 31, w: 14, h: 14 };
       } else if (garmentType === 'crewneck' || garmentId === 'crewneck') {
-        photoZone = { x: 35, y: 30, w: 30, h: 25 };
+        photoZone = { x: 35, y: 23, w: 30, h: 27 };
       } else {
-        photoZone = { x: 35, y: 37, w: 30, h: 23 };
+        photoZone = { x: 35, y: 31, w: 30, h: 24 };
       }
     } else {
-      photoZone = { x: 33, y: 27, w: 34, h: 35 };
+      photoZone = { x: 33, y: 25, w: 34, h: 35 };
     }
 
     const pW = photoZone.w * scaleFactor;
@@ -171,7 +171,7 @@ export default function GarmentMockup({
       ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
       : vibe || 'CUSTOM STUDIO';
 
-    // Brand logo positions: 7 cm center chest vs 4 cm on sleeve
+    // Brand logo positions: 7 cm collar drop center chest vs 4 cm on sleeve
     let brandLogoStyle = null;
     if (isBrandLogoPlacement && view === 'front') {
       const isWideHoodieCut = garmentId === 'oversize' || garmentId === 'stonewashed' || garmentType === 'stonewashed';
@@ -192,17 +192,15 @@ export default function GarmentMockup({
           pointerEvents: 'none',
         };
       } else {
-        const chestTop =
-          garmentId === 'crewneck' || garmentType === 'crewneck'
-            ? '34.5%'
-            : isWideHoodieCut
-              ? '47.0%'
-              : '48.5%';
+        const isCrew = garmentId === 'crewneck' || garmentType === 'crewneck';
+        const chestTop = isCrew ? '22.0%' : isWideHoodieCut ? '30.0%' : '31.0%';
+        const chestWidth = isCrew ? '8.2%' : '7.4%';
+        const chestLeft = isCrew ? '45.9%' : '46.3%';
         brandLogoStyle = {
           position: 'absolute',
-          left: '44.2%',
+          left: chestLeft,
           top: chestTop,
-          width: '11.6%',
+          width: chestWidth,
           filter: logoFilter,
           opacity: 0.94,
           pointerEvents: 'none',

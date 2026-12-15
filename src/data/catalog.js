@@ -37,8 +37,8 @@ export const SHOW_BUNDLES = false;
 export const BUNDLES = [];
 
 export const LOGO_PLACEMENTS = [
-  { id: 'logo-chest-7cm', label: { ar: 'لوجو 7 سم — نص الصدر', en: '7 cm Logo — Center Chest' } },
-  { id: 'logo-sleeve-4cm', label: { ar: 'لوجو 4 سم — على الكم', en: '4 cm Logo — On Sleeve' } },
+  { id: 'logo-chest-7cm', label: { ar: 'لوجو نص الصدر (سقوط 7 سم)', en: 'Center Chest Logo (7 cm drop)' } },
+  { id: 'logo-sleeve-4cm', label: { ar: 'لوجو 4 سم على الكم', en: '4 cm Logo on Sleeve' } },
 ];
 
 export const PRODUCTS = [
@@ -48,10 +48,10 @@ export const PRODUCTS = [
     categories: ['basics'],
     badge: { ar: 'ريجولار', en: 'Regular' },
     name: { ar: 'هودي ريجولار — لوجو Kodi', en: 'Regular Hoodie — Kodi Logo' },
-    subtitle: { ar: 'لوجو 7 سم بنص الصدر أو 4 سم على الكم', en: '7 cm Center Chest or 4 cm Sleeve Logo' },
+    subtitle: { ar: 'لوجو الصدر (سقوط 7 سم) أو 4 سم على الكم', en: 'Chest Logo (7 cm drop) or 4 cm Sleeve' },
     description: {
-      ar: 'هودي بتلبيس ريجولار مظبوط من قطن مبطن تقيل مع لوجو Kodi الرسمي (7 سم في نص الصدر أو 4 سم على الكم).',
-      en: 'Heavyweight cotton fleece regular-fit hoodie finished with the Kodi logo (7 cm center chest or 4 cm sleeve).',
+      ar: 'هودي بتلبيس ريجولار مظبوط من قطن مبطن تقيل مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Heavyweight cotton fleece regular-fit hoodie finished with the Kodi logo (7 cm drop chest or 4 cm sleeve).',
     },
     price: 600,
     fitLabel: { ar: 'ريجولار (Regular)', en: 'Regular Fit' },
@@ -69,10 +69,10 @@ export const PRODUCTS = [
     categories: ['basics'],
     badge: { ar: 'أوفر سايز', en: 'Oversized' },
     name: { ar: 'هودي أوفر سايز — لوجو Kodi', en: 'Oversized Hoodie — Kodi Logo' },
-    subtitle: { ar: 'لوجو 7 سم بنص الصدر أو 4 سم على الكم', en: '7 cm Center Chest or 4 cm Sleeve Logo' },
+    subtitle: { ar: 'لوجو الصدر (سقوط 7 سم) أو 4 سم على الكم', en: 'Chest Logo (7 cm drop) or 4 cm Sleeve' },
     description: {
-      ar: 'هودي أوفر سايز بكتف ساقط وقَصّة واسعة من قطن تقيل مبطن مع لوجو Kodi الرسمي (7 سم في نص الصدر أو 4 سم على الكم).',
-      en: 'Drop-shoulder oversized heavyweight fleece hoodie finished with the Kodi logo (7 cm chest or 4 cm sleeve).',
+      ar: 'هودي أوفر سايز بكتف ساقط وقَصّة واسعة من قطن تقيل مبطن مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Drop-shoulder oversized heavyweight fleece hoodie finished with the Kodi logo (7 cm drop chest or 4 cm sleeve).',
     },
     price: 650,
     fitLabel: { ar: 'أوفر سايز (Oversized)', en: 'Oversized Fit' },
@@ -90,10 +90,10 @@ export const PRODUCTS = [
     categories: ['stonewashed', 'basics'],
     badge: { ar: 'محجّر', en: 'Stonewashed' },
     name: { ar: 'هودي محجّر — لوجو Kodi', en: 'Stonewashed Hoodie — Kodi Logo' },
-    subtitle: { ar: 'لوجو 7 سم بنص الصدر أو 4 سم على الكم', en: '7 cm Center Chest or 4 cm Sleeve Logo' },
+    subtitle: { ar: 'لوجو الصدر (سقوط 7 سم) أو 4 سم على الكم', en: 'Chest Logo (7 cm drop) or 4 cm Sleeve' },
     description: {
-      ar: 'هودي شتوي بتأثير حجري مميز وخامة قطن تقيلة مبطنة مع لوجو Kodi الرسمي (7 سم في نص الصدر أو 4 سم على الكم).',
-      en: 'Heavyweight winter fleece hoodie with signature vintage stonewash and the Kodi logo (7 cm chest or 4 cm sleeve).',
+      ar: 'هودي شتوي بتأثير حجري مميز وخامة قطن تقيلة مبطنة مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Heavyweight winter fleece hoodie with signature vintage stonewash and the Kodi logo (7 cm drop chest or 4 cm sleeve).',
     },
     price: 700,
     fitLabel: { ar: 'محجّر (Stonewashed)', en: 'Stonewashed Fit' },
@@ -111,10 +111,10 @@ export const PRODUCTS = [
     categories: ['basics'],
     badge: { ar: 'كرونيك', en: 'Crewneck' },
     name: { ar: 'كرونيك — لوجو Kodi', en: 'Crewneck — Kodi Logo' },
-    subtitle: { ar: 'لوجو 7 سم بنص الصدر أو 4 سم على الكم', en: '7 cm Center Chest or 4 cm Sleeve Logo' },
+    subtitle: { ar: 'لوجو الصدر (سقوط 7 سم) أو 4 سم على الكم', en: 'Chest Logo (7 cm drop) or 4 cm Sleeve' },
     description: {
-      ar: 'سويت شيرت برقبة دائرية من قطن تقيل مبطن مع لوجو Kodi الرسمي (7 سم في نص الصدر أو 4 سم على الكم).',
-      en: 'Heavyweight collarless crewneck sweatshirt finished with the Kodi logo (7 cm center chest or 4 cm sleeve).',
+      ar: 'سويت شيرت برقبة دائرية من قطن تقيل مبطن مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Heavyweight collarless crewneck sweatshirt finished with the Kodi logo (7 cm drop chest or 4 cm sleeve).',
     },
     price: 550,
     fitLabel: { ar: 'كرونيك', en: 'Crewneck Fit' },
