@@ -142,6 +142,8 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
             <div className="mockup-canvas-wrap">
               <GarmentMockup
                 garmentType={garment.mockupType}
+                garmentId={garment.id}
+                colorId={activeColorId}
                 colorHex={activeColor.hex}
                 view={view}
                 placement={placement.id}

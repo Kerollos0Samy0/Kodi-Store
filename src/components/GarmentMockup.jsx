@@ -9,12 +9,77 @@ function isLightHex(hex) {
   return luma > 155;
 }
 
+const MOCKUP_PHOTOS = {
+  crewneck: {
+    'black-front': '/mockups/crewneck/black-front.png',
+    'brown-front': '/mockups/crewneck/brown-front.png',
+    'brown-back': '/mockups/crewneck/brown-back.png',
+    'charcoal-front': '/mockups/crewneck/charcoal-front.png',
+    'charcoal-back': '/mockups/crewneck/charcoal-back.png',
+    'offwhite-front': '/mockups/crewneck/offwhite-front.png',
+    'offwhite-back': '/mockups/crewneck/offwhite-back.png',
+    'lightgray-front': '/mockups/crewneck/lightgray-front.png',
+    'navy-front': '/mockups/crewneck/navy-front.png',
+    'navy-back': '/mockups/crewneck/navy-back.png',
+    'olive-front': '/mockups/crewneck/olive-front.png',
+    'olive-back': '/mockups/crewneck/olive-back.png',
+    'plum-back': '/mockups/crewneck/plum-back.png',
+  },
+  oversize: {
+    'black-front': '/mockups/oversize/black-front.png',
+    'black-back': '/mockups/oversize/black-back.png',
+    'brown-front': '/mockups/oversize/brown-front.png',
+    'brown-back': '/mockups/oversize/brown-back.png',
+    'charcoal-front': '/mockups/oversize/charcoal-front.png',
+    'charcoal-back': '/mockups/oversize/charcoal-back.png',
+    'offwhite-front': '/mockups/oversize/offwhite-front.png',
+    'offwhite-back': '/mockups/oversize/offwhite-back.png',
+    'lightgray-front': '/mockups/oversize/lightgray-front.png',
+    'lightgray-back': '/mockups/oversize/lightgray-back.png',
+    'navy-front': '/mockups/oversize/navy-front.png',
+    'navy-back': '/mockups/oversize/navy-back.png',
+    'olive-front': '/mockups/oversize/olive-front.png',
+    'olive-back': '/mockups/oversize/olive-back.png',
+    'plum-front': '/mockups/oversize/plum-front.png',
+    'plum-back': '/mockups/oversize/plum-back.png',
+  },
+  regular: {
+    'black-front': '/mockups/regular/black-front.png',
+    'black-back': '/mockups/regular/black-back.png',
+    'brown-front': '/mockups/regular/brown-front.png',
+    'brown-back': '/mockups/regular/brown-back.png',
+    'charcoal-front': '/mockups/regular/charcoal-front.png',
+    'charcoal-back': '/mockups/regular/charcoal-back.png',
+    'offwhite-front': '/mockups/regular/offwhite-front.png',
+    'offwhite-back': '/mockups/regular/offwhite-back.png',
+    'lightgray-front': '/mockups/regular/lightgray-front.png',
+    'lightgray-back': '/mockups/regular/lightgray-back.png',
+    'navy-front': '/mockups/regular/navy-front.png',
+    'navy-back': '/mockups/regular/navy-back.png',
+    'olive-front': '/mockups/regular/olive-front.png',
+    'olive-back': '/mockups/regular/olive-back.png',
+    'plum-front': '/mockups/regular/plum-front.png',
+    'plum-back': '/mockups/regular/plum-back.png',
+  },
+};
+
+function resolvePhotoUrl(garmentId, garmentType, colorId, view) {
+  if (!colorId) return null;
+  let folder = 'regular';
+  if (garmentId === 'crewneck' || garmentType === 'crewneck') folder = 'crewneck';
+  else if (garmentId === 'oversize' || garmentId === 'stonewashed' || garmentType === 'stonewashed') folder = 'oversize';
+  else if (garmentId === 'classic') folder = 'regular';
+  return MOCKUP_PHOTOS[folder]?.[`${colorId}-${view}`] || null;
+}
+
 /**
  * محرك موك أب تفاعلي بدقة استوديو للملابس (هودي أوفر سايز / محجّر / كرونيك)
  * يدعم الوجه الأمامي والخلفي، تغيير الألوان الفوري، نسيج المحجّر، ومنطقة معاينة التصميم
  */
 export default function GarmentMockup({
   garmentType = 'hoodie', // 'hoodie' | 'stonewashed' | 'crewneck'
+  garmentId = null,
+  colorId = null,
   colorHex = '#181818',
   view = 'front', // 'front' | 'back'
   placement = 'center-chest', // 'left-chest' | 'center-chest' | 'full-back' | 'front-back'
@@ -61,6 +126,74 @@ export default function GarmentMockup({
   const artH = zone.h * scaleFactor;
   const artX = zone.x + (zone.w - artW) / 2 + artworkOffsetX;
   const artY = zone.y + (zone.h - artH) / 2 + artworkOffsetY;
+
+  const photoUrl = resolvePhotoUrl(garmentId, garmentType, colorId, view);
+
+  if (photoUrl) {
+    const pct = (val, total) => `${(val / total) * 100}%`;
+    return (
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: compact ? '250px' : '370px',
+          margin: '0 auto',
+          userSelect: 'none',
+          filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',
+        }}
+      >
+        <img
+          src={photoUrl}
+          alt="معاينة موك أب Kodi"
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            borderRadius: '12px',
+          }}
+        />
+        {showArtworkOnCurrentView && (
+          <div
+            style={{
+              position: 'absolute',
+              left: pct(artX, 400),
+              top: pct(artY, 460),
+              width: pct(artW, 400),
+              height: pct(artH, 460),
+              border: showGuide ? `1.5px dashed ${guideStroke}` : 'none',
+              borderRadius: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              overflow: 'hidden',
+              pointerEvents: 'none',
+            }}
+          >
+            {uploadedImage ? (
+              <img
+                src={uploadedImage}
+                alt="Artwork preview"
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
+            ) : ideaText ? (
+              <span
+                style={{
+                  color: textOnGarment,
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  textAlign: 'center',
+                  padding: '4px',
+                  textShadow: '0 1px 4px rgba(0,0,0,0.45)',
+                }}
+              >
+                {ideaText}
+              </span>
+            ) : null}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <svg
