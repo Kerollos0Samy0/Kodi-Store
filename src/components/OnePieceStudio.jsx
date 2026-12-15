@@ -69,7 +69,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
   const buildOrderItem = () => ({
     key: `onepiece-${garment.id}-${activeColorId}-${size}-${placement.id}-${Date.now()}`,
     id: `onepiece-${garment.id}`,
-    title: `OnePiece [1/1] — ${pick(garment.label)}`,
+    title: `OnePiece — ${pick(garment.label)}`,
     unitPrice: totalPrice,
     colorId: activeColorId,
     colorName: pick(activeColor),
@@ -104,7 +104,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
             </span>
             <h2 className="section-title" style={{ color: '#ffffff' }}>
               {t.studio.titlePrefix ? `${t.studio.titlePrefix} ` : ''}
-              <span className="ltr">Kodi OnePiece [1/1]</span>{' '}
+              <span className="ltr">Kodi OnePiece</span>{' '}
               {lang === 'ar' ? t.studio.titleSuffix : ''}
             </h2>
             <p className="section-subtitle" style={{ color: '#b8afa7' }}>

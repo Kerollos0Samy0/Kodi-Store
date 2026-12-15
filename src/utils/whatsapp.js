@@ -37,7 +37,7 @@ export function buildWhatsAppOrderMessage({
     if (item.isOnePiece) {
       if (item.vibe) lines.push(`   • ${isEn ? 'Style' : 'الستايل'}: ${item.vibe}`);
       if (item.idea) lines.push(`   • ${isEn ? 'Idea' : 'الفكرة'}: ${item.idea}`);
-      if (item.certName) lines.push(`   • ${isEn ? '1/1 Cert Name' : 'شهادة 1/1'}: ${item.certName}`);
+      if (item.certName) lines.push(`   • ${isEn ? 'Certificate Name' : 'شهادة القطعة'}: ${item.certName}`);
       if (item.hasUploadedImage) {
         lines.push(
           isEn
@@ -61,8 +61,8 @@ export function buildWhatsAppOrderMessage({
     const deposit = Math.round(total * 0.5);
     lines.push(
       isEn
-        ? `• OnePiece [1/1]: 50% deposit (${deposit} ${cur}) via ${paymentMethod}`
-        : `• نظام OnePiece [1/1]: عربون 50% (${deposit} ${cur}) عبر ${paymentMethod}`
+        ? `• OnePiece Custom: 50% deposit (${deposit} ${cur}) via ${paymentMethod}`
+        : `• نظام OnePiece: عربون 50% (${deposit} ${cur}) عبر ${paymentMethod}`
     );
   } else {
     lines.push(isEn ? `• Payment: ${paymentMethod}` : `• الدفع: ${paymentMethod}`);

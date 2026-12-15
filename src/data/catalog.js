@@ -239,7 +239,7 @@ export const ONEPIECE_CONFIG = {
   baseGarments: [
     {
       id: 'classic',
-      label: { ar: 'هودي عادي برايفت', en: 'Classic Hoodie 1/1' },
+      label: { ar: 'هودي عادي برايفت', en: 'Classic Hoodie Private' },
       price: 800,
       chartId: 'regularHoodie',
       mockupType: 'hoodie',
@@ -248,7 +248,7 @@ export const ONEPIECE_CONFIG = {
     },
     {
       id: 'oversize',
-      label: { ar: 'هودي أوفر سايز برايفت', en: 'Oversized Hoodie 1/1' },
+      label: { ar: 'هودي أوفر سايز برايفت', en: 'Oversized Hoodie Private' },
       price: 850,
       chartId: 'oversizeHoodie',
       mockupType: 'hoodie',
@@ -257,7 +257,7 @@ export const ONEPIECE_CONFIG = {
     },
     {
       id: 'stonewashed',
-      label: { ar: 'هودي محجّر برايفت', en: 'Stonewashed Hoodie 1/1' },
+      label: { ar: 'هودي محجّر برايفت', en: 'Stonewashed Hoodie Private' },
       price: 900,
       chartId: 'stonewashedHoodie',
       mockupType: 'stonewashed',
@@ -266,7 +266,7 @@ export const ONEPIECE_CONFIG = {
     },
     {
       id: 'crewneck',
-      label: { ar: 'كرونيك برايفت', en: 'Crewneck 1/1' },
+      label: { ar: 'كرونيك برايفت', en: 'Crewneck Private' },
       price: 750,
       chartId: 'crewneck',
       mockupType: 'crewneck',

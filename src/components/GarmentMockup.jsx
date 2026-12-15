@@ -163,7 +163,7 @@ export default function GarmentMockup({
     const pY = photoZone.y + (photoZone.h - pH) / 2 + (artworkOffsetY / 460) * 100;
     const displayIdea = ideaText?.trim()
       ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
-      : vibe || 'ONEPIECE EDITION';
+      : vibe || 'CUSTOM STUDIO';
 
     // Brand logo positions: 7 cm center chest vs 4 cm on sleeve
     let brandLogoStyle = null;
@@ -282,7 +282,7 @@ export default function GarmentMockup({
                     lineHeight: 1.15,
                   }}
                 >
-                  KODI [1/1]
+                  KODI
                 </span>
                 {placement !== 'left-chest' && (
                   <>
@@ -585,7 +585,7 @@ export default function GarmentMockup({
             />
           ) : (
             <g>
-              {/* معاينة تيبوجرافي افتراضية تعبر عن OnePiece 1/1 */}
+              {/* معاينة تيبوجرافي افتراضية تعبر عن OnePiece */}
               <rect
                 x={zone.x + 6}
                 y={zone.y + 8}
@@ -603,7 +603,7 @@ export default function GarmentMockup({
                 fontSize={placement === 'left-chest' ? '9' : '14'}
                 fontFamily="Space Grotesk, Cairo, sans-serif"
               >
-                KODI [1/1]
+                KODI
               </text>
               {placement !== 'left-chest' && (
                 <>
@@ -618,7 +618,7 @@ export default function GarmentMockup({
                   >
                     {ideaText?.trim()
                       ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
-                      : vibe || 'ONEPIECE EDITION'}
+                      : vibe || 'CUSTOM STUDIO'}
                   </text>
                   <text
                     x={zone.x + zone.w / 2}
