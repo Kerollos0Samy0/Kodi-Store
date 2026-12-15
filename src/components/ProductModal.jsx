@@ -72,7 +72,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
           <div className={`product-modal-stage ${product.mockupGarment === 'stonewashed' ? '' : 'has-photo'}`}>
             <GarmentMockup
               garmentType={product.mockupGarment}
-              garmentId={selectedFit || product.mockupGarment}
+              garmentId={selectedFit || product.mockupId || product.mockupGarment}
               colorId={selectedColor}
               colorHex={activeColorObj.hex}
               view="front"

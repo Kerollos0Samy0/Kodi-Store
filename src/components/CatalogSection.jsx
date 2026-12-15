@@ -30,7 +30,7 @@ function ProductCard({ product, onOpenQuickShop }) {
       >
         <GarmentMockup
           garmentType={product.mockupGarment}
-          garmentId={product.fitOptions ? 'regular' : product.mockupGarment}
+          garmentId={product.mockupId || product.mockupGarment}
           colorId={previewColor}
           colorHex={activeColorObj.hex}
           view="front"
