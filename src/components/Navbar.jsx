@@ -5,14 +5,8 @@ import { useLanguage } from '../context/LanguageContext';
 export default function Navbar({ cartCount, onOpenCart }) {
   const { t, toggleLang } = useLanguage();
 
-  const announcement = t.announcement
-    .replace('{remaining}', STORE_CONFIG.onePieceSlots.remaining)
-    .replace('{month}', t.months[STORE_CONFIG.onePieceSlots.month] || STORE_CONFIG.onePieceSlots.month);
-
   return (
-    <>
-      <div className="top-strip">{announcement}</div>
-      <header className="navbar">
+    <header className="navbar">
         <div className="container navbar-inner">
           <a href="#top" className="brand-mark ltr">
             <img src="/kodi-logo.png" alt={STORE_CONFIG.brandName} className="brand-logo-img" />
@@ -45,6 +39,5 @@ export default function Navbar({ cartCount, onOpenCart }) {
           </div>
         </div>
       </header>
-    </>
   );
 }
