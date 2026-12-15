@@ -72,7 +72,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
         </div>
 
         <div className="product-modal-grid">
-          <div className={`product-modal-stage ${product.mockupGarment === 'stonewashed' ? '' : 'has-photo'}`}>
+          <div className="product-modal-stage has-photo">
             <GarmentMockup
               garmentType={product.mockupGarment}
               garmentId={selectedFit || product.mockupId || product.mockupGarment}
@@ -82,7 +82,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
               placement={logoObj ? logoObj.id : product.category === 'printed' ? 'center-chest' : 'none'}
               ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
               showGuide={false}
-              flatSurface={product.mockupGarment !== 'stonewashed'}
+              flatSurface
             />
           </div>
 

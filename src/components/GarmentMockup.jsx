@@ -70,13 +70,19 @@ const MOCKUP_PHOTOS = {
     'plum-front': '/mockups/regular/plum-front.webp',
     'plum-back': '/mockups/regular/plum-back.webp',
   },
+  stonewashed: {
+    'charcoal-front': '/mockups/stonewashed/charcoal-front.webp',
+    'charcoal-back': '/mockups/stonewashed/charcoal-back.webp',
+    'lightgray-front': '/mockups/stonewashed/lightgray-front.webp',
+    'lightgray-back': '/mockups/stonewashed/lightgray-back.webp',
+  },
 };
 
 function resolvePhotoUrl(garmentId, garmentType, colorId, view) {
   if (!colorId) return null;
-  if (garmentId === 'stonewashed' || garmentType === 'stonewashed') return null;
   let folder = 'regular';
-  if (garmentId === 'crewneck' || garmentType === 'crewneck') folder = 'crewneck';
+  if (garmentId === 'stonewashed' || garmentType === 'stonewashed') folder = 'stonewashed';
+  else if (garmentId === 'crewneck' || garmentType === 'crewneck') folder = 'crewneck';
   else if (garmentId === 'oversize') folder = 'oversize';
   else if (garmentId === 'classic' || garmentId === 'regular') folder = 'regular';
   return MOCKUP_PHOTOS[folder]?.[`${colorId}-${view}`] || null;
@@ -168,13 +174,13 @@ export default function GarmentMockup({
     // Brand logo positions: 7 cm center chest vs 4 cm on sleeve
     let brandLogoStyle = null;
     if (isBrandLogoPlacement && view === 'front') {
+      const isWideHoodieCut = garmentId === 'oversize' || garmentId === 'stonewashed' || garmentType === 'stonewashed';
       if (placement === 'logo-sleeve-4cm') {
-        const sleeveCoords =
-          garmentId === 'oversize'
-            ? { left: '78.6%', top: '80.0%', rot: '-5deg' }
-            : garmentId === 'crewneck' || garmentType === 'crewneck'
-              ? { left: '78.8%', top: '80.5%', rot: '-6deg' }
-              : { left: '76.0%', top: '79.5%', rot: '-6deg' };
+        const sleeveCoords = isWideHoodieCut
+          ? { left: '78.6%', top: '80.0%', rot: '-5deg' }
+          : garmentId === 'crewneck' || garmentType === 'crewneck'
+            ? { left: '78.8%', top: '80.5%', rot: '-6deg' }
+            : { left: '76.0%', top: '79.5%', rot: '-6deg' };
         brandLogoStyle = {
           position: 'absolute',
           left: sleeveCoords.left,
@@ -189,7 +195,7 @@ export default function GarmentMockup({
         const chestTop =
           garmentId === 'crewneck' || garmentType === 'crewneck'
             ? '34.5%'
-            : garmentId === 'oversize'
+            : isWideHoodieCut
               ? '47.0%'
               : '48.5%';
         brandLogoStyle = {

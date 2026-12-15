@@ -38,10 +38,11 @@ export default function Hero() {
             <div className="showcase-card">
               <GarmentMockup
                 garmentType="stonewashed"
+                garmentId="stonewashed"
+                colorId="charcoal"
                 colorHex="#46494E"
                 view="front"
-                placement="center-chest"
-                ideaText="KODI"
+                placement="logo-chest-7cm"
                 showGuide={false}
               />
               <span className="photo-tag">{t.hero.showcasePrimaryTag}</span>
