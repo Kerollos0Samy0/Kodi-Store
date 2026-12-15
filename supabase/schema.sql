@@ -172,3 +172,10 @@ create policy "Admins can delete OnePiece artworks"
   for delete
   to authenticated
   using (bucket_id = 'onepiece-artworks' and public.is_kodi_admin());
+
+-- 5. Explicit table & schema grants (required when auto-grant is disabled)
+grant usage on schema public to anon, authenticated;
+grant select on table public.admin_users to authenticated;
+grant insert on table public.orders to anon;
+grant select, insert, update, delete on table public.orders to authenticated;
+grant select, insert, update, delete on table public.expenses to authenticated;
