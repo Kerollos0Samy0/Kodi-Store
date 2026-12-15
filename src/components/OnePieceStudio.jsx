@@ -1,7 +1,24 @@
 import { useState, useRef } from 'react';
-import { Upload, Trash2, Ruler, ShoppingBag, MessageCircle } from 'lucide-react';
+import {
+  Upload,
+  Trash2,
+  Ruler,
+  ShoppingBag,
+  MessageCircle,
+  Sparkles,
+  Eraser,
+  RotateCcw,
+  Download,
+} from 'lucide-react';
 import { COLORS, ONEPIECE_CONFIG, STORE_CONFIG } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  DEFAULT_IMAGE_ADJUSTMENTS,
+  buildImageFilterCss,
+  removeSolidBackgroundQuick,
+  removeBackgroundWithAI,
+  renderEditedArtworkPng,
+} from '../utils/imageEditor';
 import GarmentMockup from './GarmentMockup';
 
 export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, onOpenSizeGuide }) {
@@ -14,8 +31,14 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
   const [vibeIdx, setVibeIdx] = useState(0);
   const [idea, setIdea] = useState('');
   const [certName, setCertName] = useState('');
+  const [rawUploadedImage, setRawUploadedImage] = useState(null);
   const [uploadedImage, setUploadedImage] = useState(null);
   const [uploadedFileName, setUploadedFileName] = useState('');
+  const [bgMode, setBgMode] = useState(null); // null | 'quick' | 'ai'
+  const [bgTolerance, setBgTolerance] = useState(36);
+  const [aiProgress, setAiProgress] = useState(null);
+  const [bgError, setBgError] = useState('');
+  const [adjustments, setAdjustments] = useState(DEFAULT_IMAGE_ADJUSTMENTS);
   const [scale, setScale] = useState(100);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
@@ -60,11 +83,84 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
+      setRawUploadedImage(reader.result);
       setUploadedImage(reader.result);
       setUploadedFileName(file.name);
+      setBgMode(null);
+      setBgError('');
+      setAdjustments(DEFAULT_IMAGE_ADJUSTMENTS);
     };
     reader.readAsDataURL(file);
   };
+
+  const handleQuickRemoveBg = async (nextTolerance = bgTolerance) => {
+    const src = rawUploadedImage || uploadedImage;
+    if (!src) return;
+    setBgError('');
+    try {
+      const cleaned = await removeSolidBackgroundQuick(src, nextTolerance);
+      setUploadedImage(cleaned);
+      setBgMode('quick');
+    } catch {
+      setBgError(t.studio.aiBgError);
+    }
+  };
+
+  const handleAIRemoveBg = async () => {
+    const src = rawUploadedImage || uploadedImage;
+    if (!src || aiProgress !== null) return;
+    setBgError('');
+    setAiProgress(0);
+    try {
+      const cleaned = await removeBackgroundWithAI(src, (pct) => setAiProgress(pct));
+      setUploadedImage(cleaned);
+      setBgMode('ai');
+    } catch {
+      setBgError(t.studio.aiBgError);
+    } finally {
+      setAiProgress(null);
+    }
+  };
+
+  const handleRestoreOriginal = () => {
+    if (!rawUploadedImage) return;
+    setUploadedImage(rawUploadedImage);
+    setBgMode(null);
+    setBgError('');
+  };
+
+  const handleDownloadEdited = async () => {
+    if (!uploadedImage) return;
+    try {
+      const editedUrl = await renderEditedArtworkPng(uploadedImage, adjustments);
+      const link = document.createElement('a');
+      const baseName = uploadedFileName ? uploadedFileName.replace(/\.[^.]+$/, '') : 'kodi-design';
+      link.download = `${baseName}-edited.png`;
+      link.href = editedUrl;
+      link.click();
+    } catch {
+      // ignore export errors
+    }
+  };
+
+  const filterCss = buildImageFilterCss(adjustments);
+  const hasColorEdits =
+    adjustments.brightness !== 100 ||
+    adjustments.contrast !== 100 ||
+    adjustments.saturation !== 100 ||
+    adjustments.hue !== 0;
+
+  const artworkEditsSummary = (() => {
+    const parts = [];
+    if (bgMode === 'ai') parts.push(t.studio.bgAiTag);
+    if (bgMode === 'quick') parts.push(t.studio.bgQuickTag);
+    if (hasColorEdits) {
+      parts.push(
+        `B:${adjustments.brightness}% C:${adjustments.contrast}% S:${adjustments.saturation}% H:${adjustments.hue}°`
+      );
+    }
+    return parts.join(' | ');
+  })();
 
   const buildOrderItem = () => ({
     key: `onepiece-${garment.id}-${activeColorId}-${size}-${placement.id}-${Date.now()}`,
@@ -81,6 +177,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
     certName: certName.trim() || t.studio.defaultCert,
     hasUploadedImage: Boolean(uploadedImage),
     uploadedFileName,
+    artworkEdits: artworkEditsSummary,
     quantity: 1,
     isOnePiece: true,
   });
@@ -148,6 +245,7 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                 view={view}
                 placement={placement.id}
                 uploadedImage={uploadedImage}
+                artworkFilter={filterCss}
                 artworkScale={scale}
                 artworkOffsetX={offsetX}
                 artworkOffsetY={offsetY}
@@ -274,8 +372,12 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                       className="btn btn-sm"
                       style={{ background: '#3d1f1f', color: '#f7baba' }}
                       onClick={() => {
+                        setRawUploadedImage(null);
                         setUploadedImage(null);
                         setUploadedFileName('');
+                        setBgMode(null);
+                        setBgError('');
+                        setAdjustments(DEFAULT_IMAGE_ADJUSTMENTS);
                       }}
                     >
                       <Trash2 size={14} />
@@ -292,40 +394,186 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
                 </div>
 
                 {uploadedImage && (
-                  <div className="sliders-grid">
-                    <div className="slider-item">
-                      <label>
-                        {t.studio.scaleLabel} ({scale}%)
-                      </label>
-                      <input
-                        type="range"
-                        min="45"
-                        max="130"
-                        value={scale}
-                        onChange={(e) => setScale(Number(e.target.value))}
-                      />
+                  <>
+                    <div className="sliders-grid">
+                      <div className="slider-item">
+                        <label>
+                          {t.studio.scaleLabel} ({scale}%)
+                        </label>
+                        <input
+                          type="range"
+                          min="45"
+                          max="130"
+                          value={scale}
+                          onChange={(e) => setScale(Number(e.target.value))}
+                        />
+                      </div>
+                      <div className="slider-item">
+                        <label>{t.studio.offsetXLabel}</label>
+                        <input
+                          type="range"
+                          min="-30"
+                          max="30"
+                          value={offsetX}
+                          onChange={(e) => setOffsetX(Number(e.target.value))}
+                        />
+                      </div>
+                      <div className="slider-item">
+                        <label>{t.studio.offsetYLabel}</label>
+                        <input
+                          type="range"
+                          min="-30"
+                          max="30"
+                          value={offsetY}
+                          onChange={(e) => setOffsetY(Number(e.target.value))}
+                        />
+                      </div>
                     </div>
-                    <div className="slider-item">
-                      <label>{t.studio.offsetXLabel}</label>
-                      <input
-                        type="range"
-                        min="-30"
-                        max="30"
-                        value={offsetX}
-                        onChange={(e) => setOffsetX(Number(e.target.value))}
-                      />
+
+                    <div className="artwork-tools-box">
+                      <div className="artwork-action-row">
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${bgMode === 'ai' ? 'btn-accent' : 'btn-outline-light'}`}
+                          disabled={aiProgress !== null}
+                          onClick={handleAIRemoveBg}
+                        >
+                          <Sparkles size={14} />
+                          <span>
+                            {aiProgress !== null
+                              ? t.studio.aiBgWorking.replace('{pct}', aiProgress)
+                              : t.studio.aiBgBtn}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${bgMode === 'quick' ? 'btn-accent' : 'btn-outline-light'}`}
+                          disabled={aiProgress !== null}
+                          onClick={() => handleQuickRemoveBg(bgTolerance)}
+                        >
+                          <Eraser size={14} />
+                          <span>{t.studio.quickBgBtn}</span>
+                        </button>
+
+                        {bgMode && (
+                          <button
+                            type="button"
+                            className="btn btn-outline-light btn-sm"
+                            onClick={handleRestoreOriginal}
+                          >
+                            <RotateCcw size={13} />
+                            <span>{t.studio.restoreBgBtn}</span>
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          className="btn btn-outline-light btn-sm"
+                          onClick={handleDownloadEdited}
+                        >
+                          <Download size={13} />
+                          <span>{t.studio.downloadEditedBtn}</span>
+                        </button>
+                      </div>
+
+                      {bgMode === 'quick' && (
+                        <div className="slider-item" style={{ marginTop: 6 }}>
+                          <label>
+                            {t.studio.quickTolLabel} ({bgTolerance})
+                          </label>
+                          <input
+                            type="range"
+                            min="12"
+                            max="75"
+                            value={bgTolerance}
+                            onChange={(e) => {
+                              const nextVal = Number(e.target.value);
+                              setBgTolerance(nextVal);
+                              handleQuickRemoveBg(nextVal);
+                            }}
+                          />
+                        </div>
+                      )}
+
+                      {bgError && (
+                        <div style={{ fontSize: '0.75rem', color: '#f7baba', marginTop: 4 }}>{bgError}</div>
+                      )}
+
+                      <div className="color-tools-head">
+                        <span>{t.studio.colorToolsTitle}</span>
+                        {hasColorEdits && (
+                          <button
+                            type="button"
+                            className="link-btn"
+                            style={{ color: '#e8b49a', fontSize: '0.74rem' }}
+                            onClick={() => setAdjustments(DEFAULT_IMAGE_ADJUSTMENTS)}
+                          >
+                            {t.studio.resetColorsBtn}
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="color-sliders-grid">
+                        <div className="slider-item">
+                          <label>
+                            {t.studio.brightnessLabel} ({adjustments.brightness}%)
+                          </label>
+                          <input
+                            type="range"
+                            min="50"
+                            max="150"
+                            value={adjustments.brightness}
+                            onChange={(e) =>
+                              setAdjustments((prev) => ({ ...prev, brightness: Number(e.target.value) }))
+                            }
+                          />
+                        </div>
+                        <div className="slider-item">
+                          <label>
+                            {t.studio.contrastLabel} ({adjustments.contrast}%)
+                          </label>
+                          <input
+                            type="range"
+                            min="50"
+                            max="150"
+                            value={adjustments.contrast}
+                            onChange={(e) =>
+                              setAdjustments((prev) => ({ ...prev, contrast: Number(e.target.value) }))
+                            }
+                          />
+                        </div>
+                        <div className="slider-item">
+                          <label>
+                            {t.studio.saturationLabel} ({adjustments.saturation}%)
+                          </label>
+                          <input
+                            type="range"
+                            min="0"
+                            max="200"
+                            value={adjustments.saturation}
+                            onChange={(e) =>
+                              setAdjustments((prev) => ({ ...prev, saturation: Number(e.target.value) }))
+                            }
+                          />
+                        </div>
+                        <div className="slider-item">
+                          <label>
+                            {t.studio.hueLabel} ({adjustments.hue}°)
+                          </label>
+                          <input
+                            type="range"
+                            min="-180"
+                            max="180"
+                            value={adjustments.hue}
+                            onChange={(e) =>
+                              setAdjustments((prev) => ({ ...prev, hue: Number(e.target.value) }))
+                            }
+                          />
+                        </div>
+                      </div>
                     </div>
-                    <div className="slider-item">
-                      <label>{t.studio.offsetYLabel}</label>
-                      <input
-                        type="range"
-                        min="-30"
-                        max="30"
-                        value={offsetY}
-                        onChange={(e) => setOffsetY(Number(e.target.value))}
-                      />
-                    </div>
-                  </div>
+                  </>
                 )}
 
                 <div className="studio-meta-grid">

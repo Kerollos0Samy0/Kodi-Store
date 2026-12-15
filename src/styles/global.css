@@ -798,6 +798,36 @@ textarea {
   accent-color: #d89a7e;
 }
 
+.artwork-tools-box {
+  border-top: 1px solid var(--dark-border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.artwork-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.color-tools-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e6ded5;
+  margin-top: 4px;
+}
+
+.color-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
 /* Size Guide */
 .size-grid {
   display: grid;
@@ -1138,6 +1168,9 @@ textarea {
   .studio-meta-grid,
   .studio-garment-grid {
     grid-template-columns: 1fr;
+  }
+  .artwork-action-row .btn {
+    flex: 1 1 auto;
   }
   .size-card {
     padding: 14px;

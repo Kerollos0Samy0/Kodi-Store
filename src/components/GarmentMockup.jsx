@@ -100,6 +100,7 @@ export default function GarmentMockup({
   view = 'front', // 'front' | 'back'
   placement = 'center-chest', // 'left-chest' | 'center-chest' | 'full-back' | 'front-back'
   uploadedImage = null,
+  artworkFilter = 'none',
   artworkScale = 100,
   artworkOffsetX = 0,
   artworkOffsetY = 0,
@@ -258,7 +259,12 @@ export default function GarmentMockup({
               <img
                 src={uploadedImage}
                 alt="Artwork preview"
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  filter: artworkFilter !== 'none' ? artworkFilter : undefined,
+                }}
               />
             ) : (
               <div
@@ -586,6 +592,7 @@ export default function GarmentMockup({
               width={artW}
               height={artH}
               preserveAspectRatio="xMidYMid meet"
+              style={artworkFilter !== 'none' ? { filter: artworkFilter } : undefined}
             />
           ) : (
             <g>

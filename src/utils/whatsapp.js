@@ -44,6 +44,9 @@ export function buildWhatsAppOrderMessage({
             ? `   • I will attach my artwork image in this chat`
             : `   • سأقوم بإرفاق صورة التصميم في هذه المحادثة`
         );
+        if (item.artworkEdits) {
+          lines.push(`   • ${isEn ? 'Image Edits' : 'تعديلات الصورة'}: ${item.artworkEdits}`);
+        }
       }
     }
   });
