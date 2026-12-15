@@ -18,7 +18,9 @@ import {
   removeSolidBackgroundQuick,
   removeBackgroundWithAI,
   renderEditedArtworkPng,
+  renderCompressedArtworkBlob,
 } from '../utils/imageEditor';
+import { setCartArtwork } from '../utils/artworkCache';
 import GarmentMockup from './GarmentMockup';
 
 export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, onOpenSizeGuide }) {
@@ -162,25 +164,31 @@ export default function OnePieceStudio({ onAddToCart, onOpenCheckoutWithItem, on
     return parts.join(' | ');
   })();
 
-  const buildOrderItem = () => ({
-    key: `onepiece-${garment.id}-${activeColorId}-${size}-${placement.id}-${Date.now()}`,
-    id: `onepiece-${garment.id}`,
-    title: `OnePiece — ${pick(garment.label)}`,
-    unitPrice: totalPrice,
-    colorId: activeColorId,
-    colorName: pick(activeColor),
-    size,
-    fitLabel: pick(garment.label),
-    placementLabel: pick(placement.label),
-    vibe: pick(vibeObj),
-    idea: idea.trim() || t.studio.defaultIdea,
-    certName: certName.trim() || t.studio.defaultCert,
-    hasUploadedImage: Boolean(uploadedImage),
-    uploadedFileName,
-    artworkEdits: artworkEditsSummary,
-    quantity: 1,
-    isOnePiece: true,
-  });
+  const buildOrderItem = () => {
+    const key = `onepiece-${garment.id}-${activeColorId}-${size}-${placement.id}-${Date.now()}`;
+    if (uploadedImage) {
+      setCartArtwork(key, renderCompressedArtworkBlob(uploadedImage, adjustments));
+    }
+    return {
+      key,
+      id: `onepiece-${garment.id}`,
+      title: `OnePiece — ${pick(garment.label)}`,
+      unitPrice: totalPrice,
+      colorId: activeColorId,
+      colorName: pick(activeColor),
+      size,
+      fitLabel: pick(garment.label),
+      placementLabel: pick(placement.label),
+      vibe: pick(vibeObj),
+      idea: idea.trim() || t.studio.defaultIdea,
+      certName: certName.trim() || t.studio.defaultCert,
+      hasUploadedImage: Boolean(uploadedImage),
+      uploadedFileName,
+      artworkEdits: artworkEditsSummary,
+      quantity: 1,
+      isOnePiece: true,
+    };
+  };
 
   return (
     <section id="onepiece-studio" className="studio-section">

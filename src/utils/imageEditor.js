@@ -178,3 +178,33 @@ export async function renderEditedArtworkPng(dataUrl, adjustments = DEFAULT_IMAG
   ctx.drawImage(img, 0, 0);
   return canvas.toDataURL('image/png');
 }
+
+/**
+ * Compresses edited artwork to a lightweight WebP blob (<= 1000px) for Supabase Storage.
+ * Preserves alpha transparency cleanly while keeping file sizes small (~60-180 KB).
+ */
+export async function renderCompressedArtworkBlob(dataUrl, adjustments = DEFAULT_IMAGE_ADJUSTMENTS) {
+  const img = await loadImage(dataUrl);
+  const maxDim = 1000;
+  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+  const width = Math.max(1, Math.round(img.width * scale));
+  const height = Math.max(1, Math.round(img.height * scale));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.filter = buildImageFilterCss(adjustments);
+  ctx.drawImage(img, 0, 0, width, height);
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('Failed to compress artwork'));
+      },
+      'image/webp',
+      0.86
+    );
+  });
+}

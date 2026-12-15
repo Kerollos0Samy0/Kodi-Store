@@ -1,9 +1,10 @@
 -- ============================================================================
 -- Kodi Store + Kodi Admin — Supabase Schema & Strict Security (RLS)
 -- ============================================================================
--- 1) Public storefront (anon key) can ONLY INSERT new orders (cannot read/edit/delete).
+-- 1) Public storefront (anon / publishable key) can ONLY INSERT new orders
+--    and upload compressed OnePiece artwork files (cannot read/edit/delete).
 -- 2) Only authenticated users listed in public.admin_users can read/manage
---    orders, costs, and business expenses.
+--    orders, costs, business expenses, and view/download/delete artworks.
 -- ============================================================================
 
 create extension if not exists pgcrypto;
@@ -39,7 +40,7 @@ as $$
   );
 $$;
 
--- 2. Orders table (text-only lightweight JSON items — zero image bloat)
+-- 2. Orders table (text-only lightweight JSON items — zero image bloat in DB)
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),
   order_number text not null unique,
@@ -136,3 +137,38 @@ create policy "Admins can manage expenses"
   to authenticated
   using (public.is_kodi_admin())
   with check (public.is_kodi_admin());
+
+-- 4. Private Storage Bucket for compressed OnePiece custom artworks (2 MB limit)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'onepiece-artworks',
+  'onepiece-artworks',
+  false,
+  2097152,
+  array['image/png', 'image/webp', 'image/jpeg']
+)
+on conflict (id) do update set
+  public = false,
+  file_size_limit = 2097152,
+  allowed_mime_types = array['image/png', 'image/webp', 'image/jpeg'];
+
+drop policy if exists "Public can upload OnePiece artworks only" on storage.objects;
+create policy "Public can upload OnePiece artworks only"
+  on storage.objects
+  for insert
+  to anon, authenticated
+  with check (bucket_id = 'onepiece-artworks');
+
+drop policy if exists "Admins can view OnePiece artworks" on storage.objects;
+create policy "Admins can view OnePiece artworks"
+  on storage.objects
+  for select
+  to authenticated
+  using (bucket_id = 'onepiece-artworks' and public.is_kodi_admin());
+
+drop policy if exists "Admins can delete OnePiece artworks" on storage.objects;
+create policy "Admins can delete OnePiece artworks"
+  on storage.objects
+  for delete
+  to authenticated
+  using (bucket_id = 'onepiece-artworks' and public.is_kodi_admin());
