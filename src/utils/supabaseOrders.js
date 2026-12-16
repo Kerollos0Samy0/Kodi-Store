@@ -27,6 +27,107 @@ export function isSupabaseOrdersEnabled() {
   return isConfigured;
 }
 
+const VISITOR_ID_KEY = 'kodi_visitor_id_v1';
+const SESSION_ID_KEY = 'kodi_session_id_v1';
+const VISIT_LOGGED_KEY = 'kodi_visit_logged_v1';
+
+function makeToken() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `kodi-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function getOrCreateStorageId(storage, key) {
+  try {
+    const existing = storage.getItem(key);
+    if (existing && existing.length >= 8) return existing.slice(0, 64);
+    const created = makeToken().slice(0, 64);
+    storage.setItem(key, created);
+    return created;
+  } catch {
+    return makeToken().slice(0, 64);
+  }
+}
+
+function detectVisitSource() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utm = (params.get('utm_source') || '').trim().toLowerCase();
+    if (utm) {
+      if (utm === 'ig' || utm.includes('insta')) return 'instagram';
+      if (utm === 'fb' || utm.includes('face')) return 'facebook';
+      if (utm === 'tt' || utm.includes('tik')) return 'tiktok';
+      if (utm === 'wa' || utm.includes('whats')) return 'whatsapp';
+      return utm.slice(0, 40);
+    }
+    if (params.has('ttclid')) return 'tiktok';
+    if (params.has('fbclid')) return 'facebook';
+    if (params.has('gclid')) return 'google';
+
+    const ref = document.referrer?.trim();
+    if (!ref) return 'direct';
+    const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, '');
+    if (!host || host === window.location.hostname.toLowerCase()) return 'direct';
+    if (host.includes('instagram')) return 'instagram';
+    if (host.includes('tiktok')) return 'tiktok';
+    if (host.includes('facebook') || host === 'fb.com') return 'facebook';
+    if (host.includes('whatsapp') || host === 'wa.me') return 'whatsapp';
+    if (host.includes('google.')) return 'google';
+    return host.slice(0, 40);
+  } catch {
+    return 'direct';
+  }
+}
+
+function detectDeviceType() {
+  if (typeof window === 'undefined') return 'mobile';
+  const w = window.innerWidth;
+  if (w <= 640) return 'mobile';
+  if (w <= 1024) return 'tablet';
+  return 'desktop';
+}
+
+/**
+ * Logs one lightweight anonymous visit per browser session into Supabase (best-effort).
+ */
+export async function trackStoreVisit() {
+  if (!isConfigured || typeof window === 'undefined') return;
+  try {
+    if (window.sessionStorage.getItem(VISIT_LOGGED_KEY) === '1') return;
+  } catch {
+    // proceed cleanly if sessionStorage is unavailable
+  }
+
+  const supabase = await getSupabaseClient();
+  if (!supabase) return;
+
+  const sessionId = getOrCreateStorageId(window.sessionStorage, SESSION_ID_KEY);
+  const visitorId = getOrCreateStorageId(window.localStorage, VISITOR_ID_KEY);
+  const source = detectVisitSource();
+  const device = detectDeviceType();
+  const landingPath = (window.location.pathname || '/').slice(0, 120);
+
+  try {
+    const { error } = await supabase.from('store_visits').insert({
+      session_id: sessionId,
+      visitor_id: visitorId,
+      source,
+      device,
+      landing_path: landingPath,
+    });
+    if (!error || error.code === '23505') {
+      try {
+        window.sessionStorage.setItem(VISIT_LOGGED_KEY, '1');
+      } catch {
+        // ignore storage restrictions
+      }
+    }
+  } catch {
+    // silently ignore visit tracking failures so storefront UX is never affected
+  }
+}
+
 /**
  * Converts Eastern Arabic digits to Western digits and validates Egyptian mobile numbers.
  */

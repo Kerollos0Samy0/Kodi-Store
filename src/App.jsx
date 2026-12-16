@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 import { STORE_CONFIG } from './data/catalog';
 import { deleteCartArtwork, clearCartArtworks } from './utils/artworkCache';
-import { fetchOnePieceMonthlySlots } from './utils/supabaseOrders';
+import { fetchOnePieceMonthlySlots, trackStoreVisit } from './utils/supabaseOrders';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CatalogSection from './components/CatalogSection';
@@ -35,6 +35,7 @@ export default function App() {
     fetchOnePieceMonthlySlots(STORE_CONFIG.onePieceSlots.total).then((res) => {
       if (res) setLiveSlots(res);
     });
+    trackStoreVisit();
   }, []);
 
   useEffect(() => {
