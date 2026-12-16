@@ -30,6 +30,11 @@ export function isSupabaseOrdersEnabled() {
 const VISITOR_ID_KEY = 'kodi_visitor_id_v1';
 const SESSION_ID_KEY = 'kodi_session_id_v1';
 const VISIT_LOGGED_KEY = 'kodi_visit_logged_v1';
+const VISIT_ACTIVE_MS_KEY = 'kodi_visit_active_ms_v1';
+const VISIT_FLUSHED_SEC_KEY = 'kodi_visit_flushed_sec_v1';
+const MAX_VISIT_SECONDS = 14400;
+
+let activeVisitInsertPromise = null;
 
 function makeToken() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -66,15 +71,31 @@ function detectVisitSource() {
     if (params.has('gclid')) return 'google';
 
     const ref = document.referrer?.trim();
-    if (!ref) return 'direct';
-    const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, '');
-    if (!host || host === window.location.hostname.toLowerCase()) return 'direct';
-    if (host.includes('instagram')) return 'instagram';
-    if (host.includes('tiktok')) return 'tiktok';
-    if (host.includes('facebook') || host === 'fb.com') return 'facebook';
-    if (host.includes('whatsapp') || host === 'wa.me') return 'whatsapp';
-    if (host.includes('google.')) return 'google';
-    return host.slice(0, 40);
+    if (ref) {
+      const refLower = ref.toLowerCase();
+      if (refLower.includes('whatsapp') || refLower.includes('wa.me')) return 'whatsapp';
+      if (refLower.includes('instagram')) return 'instagram';
+      if (refLower.includes('tiktok')) return 'tiktok';
+
+      const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, '');
+      if (host && host !== window.location.hostname.toLowerCase()) {
+        if (host.includes('facebook') || host === 'fb.com') return 'facebook';
+        if (host.includes('google.')) return 'google';
+        return host.slice(0, 40);
+      }
+    }
+
+    const ua = (navigator.userAgent || '').toLowerCase();
+    if (ua.includes('whatsapp')) return 'whatsapp';
+    if (ua.includes('instagram')) return 'instagram';
+    if (ua.includes('tiktok') || ua.includes('bytedancewebview') || ua.includes('musical_ly')) {
+      return 'tiktok';
+    }
+    if (ua.includes('fban') || ua.includes('fbav') || ua.includes('fb_iab') || ua.includes('fb4a')) {
+      return 'facebook';
+    }
+
+    return 'direct';
   } catch {
     return 'direct';
   }
@@ -82,50 +103,168 @@ function detectVisitSource() {
 
 function detectDeviceType() {
   if (typeof window === 'undefined') return 'mobile';
-  const w = window.innerWidth;
-  if (w <= 640) return 'mobile';
-  if (w <= 1024) return 'tablet';
+  const ua = (navigator.userAgent || '').toLowerCase();
+  const w = window.innerWidth || 0;
+  if (/ipad|tablet|(android(?!.*mobile))/i.test(ua)) return 'tablet';
+  if (/mobi|iphone|ipod|android|iemobile|opera mini|blackberry/i.test(ua)) return 'mobile';
+  if (w > 0 && w <= 640) return 'mobile';
+  if (w > 0 && w <= 1024) return 'tablet';
   return 'desktop';
 }
 
-/**
- * Logs one lightweight anonymous visit per browser session into Supabase (best-effort).
- */
-export async function trackStoreVisit() {
-  if (!isConfigured || typeof window === 'undefined') return;
+function readSessionNumber(key) {
   try {
-    if (window.sessionStorage.getItem(VISIT_LOGGED_KEY) === '1') return;
+    const raw = Number(window.sessionStorage.getItem(key));
+    return Number.isFinite(raw) && raw > 0 ? raw : 0;
   } catch {
-    // proceed cleanly if sessionStorage is unavailable
+    return 0;
   }
+}
 
-  const supabase = await getSupabaseClient();
-  if (!supabase) return;
+function writeSessionNumber(key, value) {
+  try {
+    window.sessionStorage.setItem(key, String(value));
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
+function isVisitAlreadyLogged() {
+  try {
+    return window.sessionStorage.getItem(VISIT_LOGGED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function postVisitDurationKeepalive(sessionId, seconds) {
+  if (!isConfigured || !sessionId || seconds < 1) return;
+  try {
+    fetch(`${supabaseUrl}/rest/v1/rpc/update_store_visit_duration`, {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        p_session_id: sessionId,
+        p_seconds: seconds,
+      }),
+    }).catch(() => {
+      // ignore unload network abort
+    });
+  } catch {
+    // ignore background telemetry failures
+  }
+}
+
+/**
+ * Logs one lightweight anonymous visit per browser session into Supabase and
+ * tracks active time on site cleanly with keepalive flushes.
+ * Returns a synchronous cleanup callback for React useEffect unmount.
+ */
+export function trackStoreVisit() {
+  if (!isConfigured || typeof window === 'undefined') return undefined;
 
   const sessionId = getOrCreateStorageId(window.sessionStorage, SESSION_ID_KEY);
   const visitorId = getOrCreateStorageId(window.localStorage, VISITOR_ID_KEY);
-  const source = detectVisitSource();
-  const device = detectDeviceType();
-  const landingPath = (window.location.pathname || '/').slice(0, 120);
 
-  try {
-    const { error } = await supabase.from('store_visits').insert({
-      session_id: sessionId,
-      visitor_id: visitorId,
-      source,
-      device,
-      landing_path: landingPath,
-    });
-    if (!error || error.code === '23505') {
+  if (!isVisitAlreadyLogged() && !activeVisitInsertPromise) {
+    const source = detectVisitSource();
+    const device = detectDeviceType();
+    const landingPath = (window.location.pathname || '/').slice(0, 120);
+
+    activeVisitInsertPromise = (async () => {
       try {
-        window.sessionStorage.setItem(VISIT_LOGGED_KEY, '1');
+        const supabase = await getSupabaseClient();
+        if (!supabase) return;
+        const { error } = await supabase.from('store_visits').insert({
+          session_id: sessionId,
+          visitor_id: visitorId,
+          source,
+          device,
+          landing_path: landingPath,
+        });
+        if (!error || error.code === '23505') {
+          try {
+            window.sessionStorage.setItem(VISIT_LOGGED_KEY, '1');
+          } catch {
+            // ignore storage restrictions
+          }
+        }
       } catch {
-        // ignore storage restrictions
+        // silently ignore visit tracking failures so storefront UX is never affected
+      } finally {
+        activeVisitInsertPromise = null;
       }
-    }
-  } catch {
-    // silently ignore visit tracking failures so storefront UX is never affected
+    })();
   }
+
+  let accumulatedMs = Math.min(MAX_VISIT_SECONDS * 1000, readSessionNumber(VISIT_ACTIVE_MS_KEY));
+  let lastFlushedSec = readSessionNumber(VISIT_FLUSHED_SEC_KEY);
+  let visibleSince = document.visibilityState !== 'hidden' ? Date.now() : null;
+
+  const commitElapsed = () => {
+    if (visibleSince !== null) {
+      const now = Date.now();
+      accumulatedMs = Math.min(
+        MAX_VISIT_SECONDS * 1000,
+        accumulatedMs + Math.max(0, now - visibleSince)
+      );
+      visibleSince = document.visibilityState !== 'hidden' ? now : null;
+      writeSessionNumber(VISIT_ACTIVE_MS_KEY, accumulatedMs);
+    }
+  };
+
+  const flushDuration = (force = false) => {
+    commitElapsed();
+    const seconds = Math.min(MAX_VISIT_SECONDS, Math.floor(accumulatedMs / 1000));
+    if (seconds < 1) return;
+    if (!force && seconds - lastFlushedSec < 5) return;
+    if (force && seconds <= lastFlushedSec) return;
+
+    const send = () => {
+      lastFlushedSec = seconds;
+      writeSessionNumber(VISIT_FLUSHED_SEC_KEY, lastFlushedSec);
+      postVisitDurationKeepalive(sessionId, seconds);
+    };
+
+    if (!isVisitAlreadyLogged() && activeVisitInsertPromise) {
+      activeVisitInsertPromise.then(() => {
+        if (isVisitAlreadyLogged()) send();
+      });
+      return;
+    }
+
+    if (isVisitAlreadyLogged()) {
+      send();
+    }
+  };
+
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === 'hidden') {
+      flushDuration(true);
+    } else {
+      visibleSince = Date.now();
+    }
+  };
+
+  const handlePageHide = () => {
+    flushDuration(true);
+  };
+
+  const intervalId = window.setInterval(() => flushDuration(false), 15000);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('pagehide', handlePageHide);
+
+  return () => {
+    commitElapsed();
+    window.clearInterval(intervalId);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    window.removeEventListener('pagehide', handlePageHide);
+  };
 }
 
 /**

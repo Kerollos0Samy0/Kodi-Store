@@ -35,7 +35,7 @@ export default function App() {
     fetchOnePieceMonthlySlots(STORE_CONFIG.onePieceSlots.total).then((res) => {
       if (res) setLiveSlots(res);
     });
-    trackStoreVisit();
+    return trackStoreVisit();
   }, []);
 
   useEffect(() => {

@@ -15,8 +15,26 @@ create table if not exists public.store_visits (
   device text not null default 'mobile'
     check (device in ('mobile', 'tablet', 'desktop')),
   landing_path text not null default '/'
-    check (char_length(landing_path) <= 120)
+    check (char_length(landing_path) <= 120),
+  duration_seconds integer not null default 0
+    check (duration_seconds >= 0 and duration_seconds <= 14400)
 );
+
+-- Safe column add if table was already created before adding duration_seconds
+alter table public.store_visits
+  add column if not exists duration_seconds integer not null default 0;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'store_visits_duration_seconds_check'
+  ) then
+    alter table public.store_visits
+      add constraint store_visits_duration_seconds_check
+      check (duration_seconds >= 0 and duration_seconds <= 14400);
+  end if;
+end $$;
 
 create unique index if not exists store_visits_session_unique_idx on public.store_visits (session_id);
 create index if not exists store_visits_created_at_idx on public.store_visits (created_at desc);
@@ -46,6 +64,29 @@ create policy "Admins can delete store visits"
 
 grant insert on table public.store_visits to anon;
 grant select, insert, delete on table public.store_visits to authenticated;
+
+-- Safe RPC for updating active time on site without exposing table SELECT/UPDATE to anon
+create or replace function public.update_store_visit_duration(p_session_id text, p_seconds integer)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  clamped int := greatest(0, least(coalesce(p_seconds, 0), 14400));
+begin
+  if char_length(trim(coalesce(p_session_id, ''))) < 8 then
+    return;
+  end if;
+
+  update public.store_visits
+  set duration_seconds = greatest(duration_seconds, clamped)
+  where session_id = p_session_id
+    and created_at >= now() - interval '24 hours';
+end;
+$$;
+
+grant execute on function public.update_store_visit_duration(text, integer) to anon, authenticated;
 
 do $$
 begin
