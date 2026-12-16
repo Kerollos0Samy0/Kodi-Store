@@ -94,9 +94,16 @@ function ProductCard({ product, onOpenQuickShop }) {
       <div className="product-body">
         <div className="product-top-row">
           <h3 className="product-title">{pick(product.name)}</h3>
-          <span className="product-price">
-            {maxPrice > product.price ? `${product.price}–${maxPrice}` : product.price} {currency}
-          </span>
+          <div className="product-price-wrap">
+            <span className="product-price">
+              {maxPrice > product.price ? `${product.price}–${maxPrice}` : product.price} {currency}
+            </span>
+            {product.comparePrice > product.price && (
+              <del className="product-compare-price">
+                {product.comparePrice} {currency}
+              </del>
+            )}
+          </div>
         </div>
 
         <p className="product-sub">{pick(product.subtitle)}</p>

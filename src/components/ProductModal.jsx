@@ -195,9 +195,21 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
               <h2 style={{ fontSize: '1.3rem', fontWeight: 900 }}>{pick(product.name)}</h2>
-              <strong style={{ fontSize: '1.22rem', fontWeight: 900, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
-                {finalPrice} {currency}
-              </strong>
+              <div className="modal-price-wrap">
+                {product.comparePrice > finalPrice && (
+                  <del className="modal-compare-price">
+                    {product.comparePrice} {currency}
+                  </del>
+                )}
+                <strong className="modal-current-price">
+                  {finalPrice} {currency}
+                </strong>
+                {product.comparePrice > finalPrice && (
+                  <span className="modal-save-pill ltr">
+                    -{Math.round(((product.comparePrice - finalPrice) / product.comparePrice) * 100)}%
+                  </span>
+                )}
+              </div>
             </div>
 
             <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)' }}>{pick(product.description)}</p>
