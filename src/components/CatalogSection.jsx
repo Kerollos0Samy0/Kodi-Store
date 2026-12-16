@@ -36,7 +36,7 @@ function ProductCard({ product, onOpenQuickShop }) {
           view="front"
           placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'center-chest' : 'none'}
           printImage={defaultPrint?.image || null}
-          ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
+          ideaText=""
           showGuide={false}
           compact
           flatSurface

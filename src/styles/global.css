@@ -663,14 +663,18 @@ textarea {
   border-color: var(--ink);
 }
 
-.print-album-card.active .print-album-thumb {
-  filter: invert(1);
+.print-album-card.is-custom {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  padding: 9px 12px;
+  gap: 8px;
 }
 
 .print-album-thumb {
-  width: 36px;
-  height: 36px;
+  width: 52px;
+  height: 52px;
   object-fit: contain;
+  border-radius: 6px;
 }
 
 /* OnePiece Dark Studio */

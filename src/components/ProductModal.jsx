@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import GarmentMockup from './GarmentMockup';
 
 export default function ProductModal({ product, initialColor, onClose, onAddToCart, onOpenSizeGuide }) {
-  const { t, pick, currency } = useLanguage();
+  const { lang, t, pick, currency } = useLanguage();
   const initialPrintIdx = Math.max(
     0,
     product.printThemes?.findIndex((pt) => pt.id === product.defaultPrintId) ?? 0
@@ -114,7 +114,13 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
               view={view}
               placement={activePlacement}
               printImage={themeObj?.image || null}
-              ideaText={product.category === 'printed' ? 'KODI STUDIO' : ''}
+              ideaText={
+                product.category === 'printed' && themeObj?.id === 'custom'
+                  ? lang === 'ar'
+                    ? 'صورتك الخاصة'
+                    : 'YOUR ARTWORK'
+                  : ''
+              }
               showGuide={false}
               flatSurface
             />
@@ -204,7 +210,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                     <button
                       key={theme.id}
                       type="button"
-                      className={`print-album-card ${selectedThemeIdx === idx ? 'active' : ''}`}
+                      className={`print-album-card ${selectedThemeIdx === idx ? 'active' : ''} ${!theme.image ? 'is-custom' : ''}`}
                       onClick={() => setSelectedThemeIdx(idx)}
                     >
                       {theme.image ? (
