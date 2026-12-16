@@ -256,9 +256,9 @@ export default function GarmentMockup({
       if (placement === 'logo-left-chest') {
         brandLogoStyle = {
           position: 'absolute',
-          left: '58.0%',
-          top: '28.5%',
-          width: '6.8%',
+          left: '57.2%',
+          top: '29.2%',
+          width: '4.6%',
           filter: logoFilter,
           opacity: 0.94,
           pointerEvents: 'none',
@@ -266,9 +266,9 @@ export default function GarmentMockup({
       } else if (placement === 'logo-leg-left') {
         brandLogoStyle = {
           position: 'absolute',
-          left: '57.2%',
-          top: '29.0%',
-          width: '7.2%',
+          left: '56.4%',
+          top: '29.5%',
+          width: '4.4%',
           filter: logoFilter,
           opacity: 0.94,
           pointerEvents: 'none',

@@ -54,31 +54,33 @@ function ProductCard({ product, onOpenQuickShop }) {
 
         <p className="product-sub">{pick(product.subtitle)}</p>
 
-        <div className="swatch-row">
-          {product.colors.map((cId) => {
-            const c = COLORS[cId];
-            if (!c) return null;
-            return (
-              <button
-                key={cId}
-                type="button"
-                title={pick(c)}
-                className={`swatch ${previewColor === cId ? 'active' : ''}`}
-                style={{ backgroundColor: c.hex }}
-                onClick={() => setPreviewColor(cId)}
-              />
-            );
-          })}
-        </div>
+        <div className="product-card-footer">
+          <div className="swatch-row">
+            {product.colors.map((cId) => {
+              const c = COLORS[cId];
+              if (!c) return null;
+              return (
+                <button
+                  key={cId}
+                  type="button"
+                  title={pick(c)}
+                  className={`swatch ${previewColor === cId ? 'active' : ''}`}
+                  style={{ backgroundColor: c.hex }}
+                  onClick={() => setPreviewColor(cId)}
+                />
+              );
+            })}
+          </div>
 
-        <button
-          type="button"
-          className="btn btn-light btn-sm"
-          style={{ width: '100%', marginTop: 'auto' }}
-          onClick={() => onOpenQuickShop(product, previewColor)}
-        >
-          {t.catalog.selectOptions}
-        </button>
+          <button
+            type="button"
+            className="btn btn-light btn-sm"
+            style={{ width: '100%' }}
+            onClick={() => onOpenQuickShop(product, previewColor)}
+          >
+            {t.catalog.selectOptions}
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -91,15 +93,23 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
 
   const filters = [
     { id: 'all', label: t.catalog.filters.all },
-    { id: 'stonewashed', label: t.catalog.filters.stonewashed },
     { id: 'basics', label: t.catalog.filters.basics },
     { id: 'printed', label: t.catalog.filters.printed },
+    { id: 'stonewashed', label: t.catalog.filters.stonewashed },
+    { id: 'sets', label: t.catalog.filters.sets },
   ];
 
-  const visibleProducts =
-    filter === 'all'
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => (p.categories || [p.category]).includes(filter));
+  const basicsProducts = PRODUCTS.filter((p) => (p.categories || [p.category]).includes('basics'));
+  const printedProducts = PRODUCTS.filter((p) => p.category === 'printed');
+  const visibleProducts = PRODUCTS.filter((p) => (p.categories || [p.category]).includes(filter));
+  const filteredGridClass =
+    visibleProducts.length <= 2
+      ? 'products-grid products-grid-2'
+      : visibleProducts.length === 6 || visibleProducts.length === 3
+        ? 'products-grid products-grid-3'
+        : 'products-grid';
+
+  const openModal = (prod, color) => setActiveProductModal({ product: prod, color });
 
   return (
     <section id="catalog" className="section">
@@ -124,15 +134,39 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
           </div>
         </div>
 
-        <div className="products-grid">
-          {visibleProducts.map((p) => (
-            <ProductCard
-              key={p.id}
-              product={p}
-              onOpenQuickShop={(prod, color) => setActiveProductModal({ product: prod, color })}
-            />
-          ))}
-        </div>
+        {filter === 'all' ? (
+          <div className="catalog-groups">
+            <div className="catalog-group">
+              <div className="catalog-group-head">
+                <h3>{t.catalog.groups.basicsTitle}</h3>
+                <p>{t.catalog.groups.basicsSub}</p>
+              </div>
+              <div className="products-grid products-grid-3">
+                {basicsProducts.map((p) => (
+                  <ProductCard key={p.id} product={p} onOpenQuickShop={openModal} />
+                ))}
+              </div>
+            </div>
+
+            <div className="catalog-group">
+              <div className="catalog-group-head">
+                <h3>{t.catalog.groups.printedTitle}</h3>
+                <p>{t.catalog.groups.printedSub}</p>
+              </div>
+              <div className="products-grid">
+                {printedProducts.map((p) => (
+                  <ProductCard key={p.id} product={p} onOpenQuickShop={openModal} />
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className={filteredGridClass}>
+            {visibleProducts.map((p) => (
+              <ProductCard key={p.id} product={p} onOpenQuickShop={openModal} />
+            ))}
+          </div>
+        )}
       </div>
 
       {activeProductModal && (
