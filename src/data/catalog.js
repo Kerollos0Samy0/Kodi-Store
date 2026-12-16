@@ -555,7 +555,7 @@ export const ONEPIECE_CONFIG = {
     { id: 'left-chest', label: { ar: 'صدر صغير', en: 'Left Chest' }, view: 'front', addPrice: 0 },
     { id: 'center-chest', label: { ar: 'وسط الصدر', en: 'Center Front' }, view: 'front', addPrice: 0 },
     { id: 'full-back', label: { ar: 'ظهر كامل', en: 'Full Back' }, view: 'back', addPrice: 0 },
-    { id: 'front-back', label: { ar: 'صدر + ظهر', en: 'Front + Back' }, view: 'back', addPrice: 100 },
+    { id: 'front-back', label: { ar: 'صدر + ظهر', en: 'Front + Back' }, view: 'back', addPrice: 0 },
   ],
   vibes: [
     { ar: 'Streetwear / جريء', en: 'Bold Streetwear' },
