@@ -8,6 +8,7 @@ function ProductCard({ product, onOpenQuickShop }) {
   const { lang, t, pick, currency } = useLanguage();
   const [previewColor, setPreviewColor] = useState(product.defaultColor);
   const [cardView, setCardView] = useState(product.category === 'printed' ? 'back' : 'front');
+  const isComingSoon = product.category === 'printed';
 
   const activeColorObj = COLORS[previewColor] || COLORS.black;
   const defaultPrint = product.printThemes?.find((pt) => pt.id === product.defaultPrintId) || product.printThemes?.[0];
@@ -16,18 +17,25 @@ function ProductCard({ product, onOpenQuickShop }) {
     : product.price;
 
   return (
-    <article className="product-card">
+    <article
+      className={`product-card ${isComingSoon ? 'is-coming-soon' : ''}`}
+      aria-disabled={isComingSoon || undefined}
+    >
       <div
         className="product-media has-photo"
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpenQuickShop(product, previewColor)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onOpenQuickShop(product, previewColor);
-          }
-        }}
+        role={isComingSoon ? undefined : 'button'}
+        tabIndex={isComingSoon ? undefined : 0}
+        onClick={isComingSoon ? undefined : () => onOpenQuickShop(product, previewColor)}
+        onKeyDown={
+          isComingSoon
+            ? undefined
+            : (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onOpenQuickShop(product, previewColor);
+                }
+              }
+        }
       >
         <GarmentMockup
           garmentType={product.mockupGarment}
@@ -46,48 +54,31 @@ function ProductCard({ product, onOpenQuickShop }) {
           flatSurface
         />
         <span className="product-badge">{pick(product.badge)}</span>
-        {(product.category === 'printed' || product.mockupGarment === 'wideleg') && (
-          <div
-            className="card-view-toggle"
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            {product.category === 'printed' ? (
-              <>
-                <button
-                  type="button"
-                  className={`card-view-btn ${cardView === 'back' ? 'active' : ''}`}
-                  onClick={() => setCardView('back')}
-                >
-                  {lang === 'ar' ? 'ضهر' : 'Back'}
-                </button>
-                <button
-                  type="button"
-                  className={`card-view-btn ${cardView === 'front' ? 'active' : ''}`}
-                  onClick={() => setCardView('front')}
-                >
-                  {lang === 'ar' ? 'وش' : 'Front'}
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className={`card-view-btn ${cardView === 'front' ? 'active' : ''}`}
-                  onClick={() => setCardView('front')}
-                >
-                  {lang === 'ar' ? 'رجالي' : 'Men'}
-                </button>
-                <button
-                  type="button"
-                  className={`card-view-btn ${cardView === 'back' ? 'active' : ''}`}
-                  onClick={() => setCardView('back')}
-                >
-                  {lang === 'ar' ? 'حريمي' : 'Women'}
-                </button>
-              </>
-            )}
-          </div>
+        {isComingSoon ? (
+          <span className="coming-soon-card-tag">{t.catalog.comingSoonBadge}</span>
+        ) : (
+          product.mockupGarment === 'wideleg' && (
+            <div
+              className="card-view-toggle"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className={`card-view-btn ${cardView === 'front' ? 'active' : ''}`}
+                onClick={() => setCardView('front')}
+              >
+                {lang === 'ar' ? 'رجالي' : 'Men'}
+              </button>
+              <button
+                type="button"
+                className={`card-view-btn ${cardView === 'back' ? 'active' : ''}`}
+                onClick={() => setCardView('back')}
+              >
+                {lang === 'ar' ? 'حريمي' : 'Women'}
+              </button>
+            </div>
+          )
         )}
       </div>
 
@@ -118,9 +109,11 @@ function ProductCard({ product, onOpenQuickShop }) {
                   key={cId}
                   type="button"
                   title={pick(c)}
+                  disabled={isComingSoon}
+                  tabIndex={isComingSoon ? -1 : undefined}
                   className={`swatch ${previewColor === cId ? 'active' : ''}`}
                   style={{ backgroundColor: c.hex }}
-                  onClick={() => setPreviewColor(cId)}
+                  onClick={isComingSoon ? undefined : () => setPreviewColor(cId)}
                 />
               );
             })}
@@ -128,11 +121,13 @@ function ProductCard({ product, onOpenQuickShop }) {
 
           <button
             type="button"
+            disabled={isComingSoon}
+            tabIndex={isComingSoon ? -1 : undefined}
             className="btn btn-light btn-sm"
             style={{ width: '100%' }}
-            onClick={() => onOpenQuickShop(product, previewColor)}
+            onClick={isComingSoon ? undefined : () => onOpenQuickShop(product, previewColor)}
           >
-            {t.catalog.selectOptions}
+            {isComingSoon ? t.catalog.comingSoonBtn : t.catalog.selectOptions}
           </button>
         </div>
       </div>
@@ -163,7 +158,26 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
         ? 'products-grid products-grid-3'
         : 'products-grid';
 
-  const openModal = (prod, color) => setActiveProductModal({ product: prod, color });
+  const openModal = (prod, color) => {
+    if (prod?.category === 'printed') return;
+    setActiveProductModal({ product: prod, color });
+  };
+
+  const renderComingSoonShowcase = (items, gridClass = 'products-grid') => (
+    <div className="coming-soon-showcase">
+      <div className={`${gridClass} coming-soon-grid`} inert={true} aria-hidden="true">
+        {items.map((p) => (
+          <ProductCard key={p.id} product={p} onOpenQuickShop={openModal} />
+        ))}
+      </div>
+      <div className="coming-soon-overlay">
+        <div className="coming-soon-banner">
+          <span className="coming-soon-kicker">{t.catalog.comingSoonTitle}</span>
+          <p>{t.catalog.comingSoonSub}</p>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <section id="catalog" className="section">
@@ -204,16 +218,17 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
 
             <div className="catalog-group">
               <div className="catalog-group-head">
-                <h3>{t.catalog.groups.printedTitle}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <h3>{t.catalog.groups.printedTitle}</h3>
+                  <span className="coming-soon-head-pill">{t.catalog.comingSoonBadge}</span>
+                </div>
                 <p>{t.catalog.groups.printedSub}</p>
               </div>
-              <div className="products-grid">
-                {printedProducts.map((p) => (
-                  <ProductCard key={p.id} product={p} onOpenQuickShop={openModal} />
-                ))}
-              </div>
+              {renderComingSoonShowcase(printedProducts, 'products-grid')}
             </div>
           </div>
+        ) : filter === 'printed' ? (
+          renderComingSoonShowcase(visibleProducts, filteredGridClass)
         ) : (
           <div className={filteredGridClass}>
             {visibleProducts.map((p) => (
