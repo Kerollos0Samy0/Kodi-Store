@@ -665,11 +665,19 @@ html[data-theme='dark'] .navbar .brand-logo-img {
   align-items: center;
 }
 
+.product-card .swatch-row.swatch-row-3 {
+  grid-template-columns: repeat(3, 22px);
+}
+
 .product-modal-grid .swatch-row {
   display: grid;
   grid-template-columns: repeat(5, 26px);
   gap: 9px;
   align-items: center;
+}
+
+.product-modal-grid .swatch-row.swatch-row-3 {
+  grid-template-columns: repeat(3, 26px);
 }
 
 .swatch {
@@ -1446,6 +1454,9 @@ html[data-theme='dark'] .navbar .brand-logo-img {
   .product-card .swatch-row {
     grid-template-columns: repeat(5, 26px);
     gap: 10px;
+  }
+  .product-card .swatch-row.swatch-row-3 {
+    grid-template-columns: repeat(3, 26px);
   }
   .product-card .swatch {
     width: 26px;

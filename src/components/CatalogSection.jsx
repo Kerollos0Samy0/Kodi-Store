@@ -81,7 +81,7 @@ function ProductCard({ product, onOpenQuickShop }) {
         <p className="product-sub">{pick(product.subtitle)}</p>
 
         <div className="product-card-footer">
-          <div className="swatch-row">
+          <div className={`swatch-row ${product.colors.length === 6 ? 'swatch-row-3' : ''}`}>
             {product.colors.map((cId) => {
               const c = COLORS[cId];
               if (!c) return null;

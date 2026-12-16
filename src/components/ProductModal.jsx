@@ -234,7 +234,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   {t.catalog.colorLabel}: {pick(activeColorObj)}
                 </span>
               </div>
-              <div className="swatch-row">
+              <div className={`swatch-row ${product.colors.length === 6 ? 'swatch-row-3' : ''}`}>
                 {product.colors.map((cId) => {
                   const c = COLORS[cId];
                   if (!c) return null;

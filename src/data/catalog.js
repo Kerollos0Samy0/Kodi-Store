@@ -69,12 +69,6 @@ const CREWNECK_COLORS = [
   'offwhite',
   'lightgray',
   'plum',
-  'emerald',
-  'slate',
-  'petrol',
-  'pink',
-  'purple',
-  'mocha',
 ];
 
 const HOODIE_ALL_COLORS = [
@@ -88,13 +82,6 @@ const HOODIE_ALL_COLORS = [
   'offwhite',
   'white',
   'lightgray',
-  'petrol',
-  'royal',
-  'purple',
-  'fuchsia',
-  'pink',
-  'sage',
-  'mocha',
 ];
 
 const STONEWASHED_COLORS = ['wash-black', 'wash-blue', 'wash-green'];
