@@ -76,14 +76,14 @@ function ProductCard({ product, onOpenQuickShop }) {
                   className={`card-view-btn ${cardView === 'front' ? 'active' : ''}`}
                   onClick={() => setCardView('front')}
                 >
-                  {lang === 'ar' ? 'شكل 1' : 'Look 1'}
+                  {lang === 'ar' ? 'رجالي' : 'Men'}
                 </button>
                 <button
                   type="button"
                   className={`card-view-btn ${cardView === 'back' ? 'active' : ''}`}
                   onClick={() => setCardView('back')}
                 >
-                  {lang === 'ar' ? 'شكل 2' : 'Look 2'}
+                  {lang === 'ar' ? 'حريمي' : 'Women'}
                 </button>
               </>
             )}

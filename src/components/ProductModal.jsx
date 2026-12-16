@@ -119,8 +119,8 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                 >
                   {product.mockupGarment === 'wideleg'
                     ? lang === 'ar'
-                      ? 'شكل 1'
-                      : 'Look 1'
+                      ? 'رجالي'
+                      : 'Men'
                     : t.studio.frontBtn}
                 </button>
                 <button
@@ -131,8 +131,8 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                 >
                   {product.mockupGarment === 'wideleg'
                     ? lang === 'ar'
-                      ? 'شكل 2'
-                      : 'Look 2'
+                      ? 'حريمي'
+                      : 'Women'
                     : t.studio.backBtn}
                 </button>
               </div>
