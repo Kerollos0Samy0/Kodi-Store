@@ -210,7 +210,7 @@ export default function GarmentMockup({
     (view === 'front' && (placement === 'left-chest' || placement === 'center-chest' || placement === 'front-back')) ||
     (view === 'back' && (placement === 'full-back' || placement === 'front-back'));
 
-  // إحداثيات منطقة الطباعة في الـ ViewBox (400 x 460)
+  // Zone coordinates in SVG fallback (400 x 460)
   let zone = { x: 145, y: 145, w: 110, h: 120 };
   if (view === 'front') {
     if (placement === 'left-chest') {
@@ -219,7 +219,9 @@ export default function GarmentMockup({
       zone = { x: 144, y: 145, w: 112, h: 115 };
     }
   } else {
-    zone = { x: 132, y: 130, w: 136, h: 175 };
+    zone = isHoodie
+      ? { x: 136, y: 148, w: 128, h: 168 }
+      : { x: 132, y: 126, w: 136, h: 175 };
   }
 
   const scaleFactor = artworkScale / 100;
@@ -242,23 +244,34 @@ export default function GarmentMockup({
       placement === 'front-back';
 
     // 1:1 studio photo print zones
+    const isCrew = garmentType === 'crewneck' || garmentId === 'crewneck';
+    const isStonewashedCut = garmentType === 'stonewashed' || garmentId === 'stonewashed';
+    const isOversizeCut = garmentId === 'oversize';
+    const isBackHoodie = view === 'back' && !isCrew && garmentType !== 'halfzip' && garmentType !== 'wideleg';
+
     let photoZone = { x: 33.5, y: 29, w: 33, h: 27 };
     if (view === 'front') {
       if (placement === 'left-chest' || isCoordinatedFrontChestBadge) {
         if (frontPrintIsBrandLogo) {
           photoZone = { x: 54.5, y: 28, w: 9, h: 7 };
-        } else if (garmentType === 'crewneck' || garmentId === 'crewneck') {
+        } else if (isCrew) {
           photoZone = { x: 52.5, y: 22.5, w: 15.5, h: 14 };
         } else {
           photoZone = { x: 55.5, y: 27.5, w: 15, h: 13 };
         }
-      } else if (garmentType === 'crewneck' || garmentId === 'crewneck') {
+      } else if (isCrew) {
         photoZone = { x: 33, y: 21, w: 34, h: 29 };
       } else {
         photoZone = { x: 33.5, y: 29, w: 33, h: 27 };
       }
+    } else if (isCrew) {
+      photoZone = { x: 29.5, y: 20, w: 41, h: 42 };
+    } else if (isStonewashedCut) {
+      photoZone = { x: 31.5, y: 31.5, w: 37, h: 39 };
+    } else if (isOversizeCut) {
+      photoZone = { x: 31.5, y: 35.5, w: 37, h: 38.5 };
     } else {
-      photoZone = { x: 29.5, y: 21, w: 41, h: 41 };
+      photoZone = { x: 32, y: 33.2, w: 36, h: 37.5 };
     }
 
     const pW = photoZone.w * scaleFactor;
@@ -380,6 +393,7 @@ export default function GarmentMockup({
                   width: '100%',
                   height: '100%',
                   objectFit: 'contain',
+                  objectPosition: isBackHoodie ? 'center top' : 'center',
                   filter: artworkFilter !== 'none' ? artworkFilter : undefined,
                 }}
               />
@@ -391,6 +405,7 @@ export default function GarmentMockup({
                   width: '100%',
                   height: '100%',
                   objectFit: 'contain',
+                  objectPosition: isBackHoodie ? 'center top' : 'center',
                   opacity: 0.96,
                   filter:
                     view === 'front' && frontPrintIsBrandLogo
