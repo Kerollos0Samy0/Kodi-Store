@@ -66,7 +66,8 @@ export default function Hero({ onOpenQuickShop }) {
                   view="front"
                   placement="logo-chest-7cm"
                   showGuide={false}
-                  maxWidth={340}
+                  flatSurface
+                  maxWidth={300}
                 />
                 <span className="photo-tag">{t.hero.showcasePrimaryTag}</span>
               </button>
@@ -87,7 +88,7 @@ export default function Hero({ onOpenQuickShop }) {
                   showGuide={false}
                   compact
                   flatSurface
-                  maxWidth={180}
+                  maxWidth={300}
                 />
                 <span className="photo-tag">{t.hero.showcasePantsTag}</span>
               </button>
@@ -108,7 +109,7 @@ export default function Hero({ onOpenQuickShop }) {
                   showGuide={false}
                   compact
                   flatSurface
-                  maxWidth={180}
+                  maxWidth={300}
                 />
                 <span className="photo-tag">{t.hero.showcaseSecondaryTag}</span>
               </button>
