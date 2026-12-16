@@ -1,9 +1,13 @@
-import { ShoppingBag, Globe } from 'lucide-react';
+import { ShoppingBag, Globe, Moon, Sun } from 'lucide-react';
 import { STORE_CONFIG } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/themeStore';
 
 export default function Navbar({ cartCount, onOpenCart }) {
   const { t, toggleLang } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
+  const themeText = isDark ? t.nav.themeToLight : t.nav.themeToDark;
+  const themeAria = isDark ? t.nav.themeToLightLabel : t.nav.themeToDarkLabel;
 
   return (
     <header className="navbar">
@@ -20,6 +24,18 @@ export default function Navbar({ cartCount, onOpenCart }) {
           </nav>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              aria-label={themeAria}
+              aria-pressed={isDark}
+              title={themeAria}
+            >
+              {isDark ? <Sun size={14} /> : <Moon size={14} />}
+              <span>{themeText}</span>
+            </button>
+
             <button
               type="button"
               className="lang-toggle-btn"

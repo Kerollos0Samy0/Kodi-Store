@@ -9,6 +9,10 @@ export const UI_STRINGS = {
       bag: 'السلة',
       langSwitch: 'EN',
       langSwitchLabel: 'Switch to English',
+      themeToDark: 'داكن',
+      themeToLight: 'فاتح',
+      themeToDarkLabel: 'تفعيل الوضع الداكن',
+      themeToLightLabel: 'تفعيل الوضع الفاتح',
     },
     hero: {
       eyebrow: 'كولكشن شتاء 26',
@@ -177,6 +181,10 @@ export const UI_STRINGS = {
       bag: 'Bag',
       langSwitch: 'عربي',
       langSwitchLabel: 'التبديل إلى العربية',
+      themeToDark: 'Dark',
+      themeToLight: 'Light',
+      themeToDarkLabel: 'Switch to Dark Theme',
+      themeToLightLabel: 'Switch to Light Theme',
     },
     hero: {
       eyebrow: 'WINTER 26 COLLECTION',

@@ -159,30 +159,23 @@ export default function CartDrawer({
         <div className="drawer-body">
           {submittedOrder ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div
-                style={{
-                  background: '#e9f7ee',
-                  border: '1px solid #9fd7b4',
-                  borderRadius: 12,
-                  padding: 14,
-                }}
-              >
-                <div style={{ fontWeight: 900, color: '#146635', fontSize: '1rem' }}>
+              <div className="order-success-card">
+                <div className="order-success-title">
                   {t.cart.submittedTitle.replace('{id}', submittedOrder.orderId)}
                 </div>
                 {submittedOrder.savedToDb && (
-                  <div style={{ fontSize: '0.78rem', color: '#146635', fontWeight: 700, marginTop: 4 }}>
+                  <div className="order-success-badge">
                     ✓ {t.cart.savedDbBadge}
                   </div>
                 )}
                 {submittedOrder.saveFailed && (
-                  <div style={{ fontSize: '0.78rem', color: '#a32626', fontWeight: 700, marginTop: 4 }}>
+                  <div className="order-error-msg" style={{ marginTop: 4 }}>
                     {t.cart.saveFailedError}
                   </div>
                 )}
-                <p style={{ fontSize: '0.82rem', color: '#1d4d30', marginTop: 4 }}>{t.cart.submittedSub}</p>
+                <p className="order-success-sub">{t.cart.submittedSub}</p>
                 {submittedOrder.hadUploadedImage && (
-                  <p style={{ fontSize: '0.8rem', color: '#7A2E2E', fontWeight: 700, marginTop: 6 }}>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--accent)', fontWeight: 700, marginTop: 6 }}>
                     {t.cart.uploadReminder}
                   </p>
                 )}
@@ -198,18 +191,7 @@ export default function CartDrawer({
                 <span>{copied ? t.cart.copiedBtn : t.cart.copyBtn}</span>
               </button>
 
-              <pre
-                style={{
-                  background: '#fff',
-                  border: '1px solid var(--border)',
-                  borderRadius: 10,
-                  padding: 12,
-                  fontSize: '0.76rem',
-                  whiteSpace: 'pre-wrap',
-                  fontFamily: 'inherit',
-                  lineHeight: 1.55,
-                }}
-              >
+              <pre className="order-summary-pre">
                 {submittedOrder.message}
               </pre>
 
@@ -255,7 +237,7 @@ export default function CartDrawer({
                         </div>
                       )}
                       {item.isOnePiece && (
-                        <div style={{ fontSize: '0.75rem', color: '#5e2b2b', marginTop: 3 }}>
+                        <div className="onepiece-cart-meta">
                           {item.placementLabel} | {t.cart.certPrefix}: {item.certName}
                           <div>
                             {t.cart.ideaPrefix}: {item.idea}
@@ -272,7 +254,7 @@ export default function CartDrawer({
                     <button
                       type="button"
                       onClick={() => onRemoveItem(item.key)}
-                      style={{ background: 'none', border: 'none', color: '#8f3030', cursor: 'pointer' }}
+                      className="cart-remove-btn"
                       aria-label="Remove item"
                     >
                       <Trash2 size={16} />
@@ -300,16 +282,7 @@ export default function CartDrawer({
                 <h3 style={{ fontSize: '0.92rem', fontWeight: 800, marginTop: 4 }}>{t.cart.checkoutHeading}</h3>
 
                 {hasOnePiece && (
-                  <div
-                    style={{
-                      background: '#f7ece6',
-                      border: '1px solid #dfc1b1',
-                      borderRadius: 8,
-                      padding: '8px 10px',
-                      fontSize: '0.76rem',
-                      color: '#5e2b2b',
-                    }}
-                  >
+                  <div className="onepiece-cart-notice">
                     <ShieldCheck size={14} style={{ display: 'inline', verticalAlign: 'middle', marginInlineEnd: 4 }} />
                     {t.cart.onePieceNotice.replace('{deposit}', depositAmount)}
                   </div>
@@ -376,7 +349,7 @@ export default function CartDrawer({
                 />
 
                 {error && (
-                  <div style={{ color: '#a32626', fontSize: '0.8rem', fontWeight: 700, display: 'flex', gap: 5 }}>
+                  <div className="order-error-msg">
                     <AlertCircle size={15} />
                     <span>{error}</span>
                   </div>

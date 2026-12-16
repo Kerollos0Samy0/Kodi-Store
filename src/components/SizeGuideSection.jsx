@@ -99,7 +99,7 @@ export default function SizeGuideSection({ initialChartId = 'oversizeHoodie', in
           </div>
         </div>
 
-        <div className="size-card" style={{ background: '#FAF8F5' }}>
+        <div className="size-card size-calc-card">
           <h3 style={{ fontSize: '1rem', fontWeight: 800, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
             <Calculator size={16} color="var(--accent)" />
             <span>{t.sizes.calcTitle}</span>
@@ -170,16 +170,16 @@ export default function SizeGuideSection({ initialChartId = 'oversizeHoodie', in
               <svg viewBox="0 0 120 110" width="76" height="70" aria-hidden="true">
                 <path
                   d="M32,18 L46,14 Q60,18 74,14 L88,18 L108,42 L112,85 L97,87 L91,52 L89,98 L31,98 L29,52 L23,87 L8,85 L12,42 Z"
-                  fill="#EFE8DF"
-                  stroke="#181818"
+                  fill="var(--surface-warm)"
+                  stroke="var(--ink)"
                   strokeWidth="2"
                 />
-                <line x1="31" y1="58" x2="89" y2="58" stroke="#822e24" strokeWidth="2" strokeDasharray="3 2" />
-                <text x="60" y="54" textAnchor="middle" fontSize="8" fontWeight="700" fill="#822e24">
+                <line x1="31" y1="58" x2="89" y2="58" stroke="var(--accent)" strokeWidth="2" strokeDasharray="3 2" />
+                <text x="60" y="54" textAnchor="middle" fontSize="8" fontWeight="700" fill="var(--accent)">
                   {t.sizes.diagramWidth}
                 </text>
-                <line x1="72" y1="16" x2="72" y2="97" stroke="#181818" strokeWidth="1.6" strokeDasharray="3 2" />
-                <text x="80" y="84" fontSize="8" fontWeight="700" fill="#181818">
+                <line x1="72" y1="16" x2="72" y2="97" stroke="var(--ink)" strokeWidth="1.6" strokeDasharray="3 2" />
+                <text x="80" y="84" fontSize="8" fontWeight="700" fill="var(--ink)">
                   {t.sizes.diagramLength}
                 </text>
               </svg>
@@ -194,7 +194,7 @@ export default function SizeGuideSection({ initialChartId = 'oversizeHoodie', in
   if (inModal) return content;
 
   return (
-    <section id="size-guide" className="section" style={{ background: '#F2EDE6' }}>
+    <section id="size-guide" className="section size-guide-section">
       <div className="container">{content}</div>
     </section>
   );
