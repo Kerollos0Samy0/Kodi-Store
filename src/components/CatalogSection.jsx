@@ -203,10 +203,6 @@ export default function CatalogSection({ onOpenQuickShop }) {
         {filter === 'all' ? (
           <div className="catalog-groups">
             <div className="catalog-group">
-              <div className="catalog-group-head">
-                <h3>{t.catalog.groups.basicsTitle}</h3>
-                <p>{t.catalog.groups.basicsSub}</p>
-              </div>
               <div className="products-grid products-grid-3">
                 {basicsProducts.map((p) => (
                   <ProductCard key={p.id} product={p} onOpenQuickShop={openModal} />

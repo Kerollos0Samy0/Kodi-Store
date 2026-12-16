@@ -38,9 +38,7 @@ export const UI_STRINGS = {
         sets: 'نص سوستة ووايد ليج',
       },
       groups: {
-        basicsTitle: '01 · أساسيات Kodi — بلوجو البراند',
-        basicsSub: 'كل القطع ميلتون اسفنجي 100% قطن تقيل — مرتبة من 550 إلى 700 ج.م',
-        printedTitle: '02 · إصدارات الجرافيك — طباعة DTF ألوان',
+        printedTitle: 'إصدارات الجرافيك — طباعة DTF ألوان',
         printedSub: 'تشكيلة الجرافيك تُطرح قريباً — المتاح حالياً قطع لوجو Kodi واستوديو OnePiece',
       },
       comingSoonBadge: 'Coming Soon',
@@ -217,9 +215,7 @@ export const UI_STRINGS = {
         sets: 'Half-Zip & Pants',
       },
       groups: {
-        basicsTitle: '01 · Kodi Basics — Brand Logo Lineup',
-        basicsSub: 'All pieces crafted in 100% cotton heavyweight spongy melton — 550 to 700 EGP',
-        printedTitle: '02 · Graphic Edition — Full-Color DTF Prints',
+        printedTitle: 'Graphic Edition — Full-Color DTF Prints',
         printedSub: 'Dropping soon — shop Kodi Logo Basics or custom OnePiece Studio now',
       },
       comingSoonBadge: 'Coming Soon',
