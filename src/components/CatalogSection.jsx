@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PRODUCTS, COLORS } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import GarmentMockup from './GarmentMockup';
-import ProductModal from './ProductModal';
 
 function ProductCard({ product, onOpenQuickShop }) {
   const { lang, t, pick, currency } = useLanguage();
@@ -135,10 +134,9 @@ function ProductCard({ product, onOpenQuickShop }) {
   );
 }
 
-export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
+export default function CatalogSection({ onOpenQuickShop }) {
   const { t } = useLanguage();
   const [filter, setFilter] = useState('all');
-  const [activeProductModal, setActiveProductModal] = useState(null);
 
   const filters = [
     { id: 'all', label: t.catalog.filters.all },
@@ -160,7 +158,7 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
 
   const openModal = (prod, color) => {
     if (prod?.category === 'printed') return;
-    setActiveProductModal({ product: prod, color });
+    onOpenQuickShop?.(prod, color);
   };
 
   const renderComingSoonShowcase = (items, gridClass = 'products-grid') => (
@@ -237,16 +235,6 @@ export default function CatalogSection({ onAddToCart, onOpenSizeGuide }) {
           </div>
         )}
       </div>
-
-      {activeProductModal && (
-        <ProductModal
-          product={activeProductModal.product}
-          initialColor={activeProductModal.color}
-          onClose={() => setActiveProductModal(null)}
-          onAddToCart={onAddToCart}
-          onOpenSizeGuide={onOpenSizeGuide}
-        />
-      )}
     </section>
   );
 }

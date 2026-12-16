@@ -7,6 +7,7 @@ import { fetchOnePieceMonthlySlots } from './utils/supabaseOrders';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CatalogSection from './components/CatalogSection';
+import ProductModal from './components/ProductModal';
 import OnePieceStudio from './components/OnePieceStudio';
 import SizeGuideSection from './components/SizeGuideSection';
 import CartDrawer from './components/CartDrawer';
@@ -25,6 +26,7 @@ export default function App() {
     }
   });
   const [cartOpen, setCartOpen] = useState(false);
+  const [activeProductModal, setActiveProductModal] = useState(null);
   const [sizeModalChart, setSizeModalChart] = useState(null);
   const [toast, setToast] = useState('');
   const [liveSlots, setLiveSlots] = useState(null);
@@ -87,6 +89,11 @@ export default function App() {
     setCart([]);
   };
 
+  const handleOpenQuickShop = (product, color) => {
+    if (!product || product.category === 'printed') return;
+    setActiveProductModal({ product, color: color || product.defaultColor });
+  };
+
   const cartCount = cart.reduce((sum, it) => sum + it.quantity, 0);
 
   return (
@@ -94,11 +101,8 @@ export default function App() {
       <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
 
       <main>
-        <Hero />
-        <CatalogSection
-          onAddToCart={handleAddToCart}
-          onOpenSizeGuide={(chartId) => setSizeModalChart(chartId || 'oversizeHoodie')}
-        />
+        <Hero onOpenQuickShop={handleOpenQuickShop} />
+        <CatalogSection onOpenQuickShop={handleOpenQuickShop} />
         <OnePieceStudio
           onAddToCart={handleAddToCart}
           onOpenCheckoutWithItem={handleOpenCheckoutWithItem}
@@ -123,6 +127,16 @@ export default function App() {
           });
         }}
       />
+
+      {activeProductModal && (
+        <ProductModal
+          product={activeProductModal.product}
+          initialColor={activeProductModal.color}
+          onClose={() => setActiveProductModal(null)}
+          onAddToCart={handleAddToCart}
+          onOpenSizeGuide={(chartId) => setSizeModalChart(chartId || 'oversizeHoodie')}
+        />
+      )}
 
       {sizeModalChart && (
         <div

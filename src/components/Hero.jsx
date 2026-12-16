@@ -1,9 +1,17 @@
-import { Sparkles, Check } from 'lucide-react';
+import { Sparkles, Check, Flame } from 'lucide-react';
+import { PRODUCTS, COLORS } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import GarmentMockup from './GarmentMockup';
 
-export default function Hero() {
+export default function Hero({ onOpenQuickShop }) {
   const { t } = useLanguage();
+
+  const openBestSeller = (productId, colorId) => {
+    const product = PRODUCTS.find((p) => p.id === productId);
+    if (product && onOpenQuickShop) {
+      onOpenQuickShop(product, colorId);
+    }
+  };
 
   return (
     <section id="top" className="hero-section">
@@ -34,32 +42,76 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-showcase">
-            <div className="showcase-card">
-              <GarmentMockup
-                garmentType="stonewashed"
-                garmentId="stonewashed"
-                colorId="wash-black"
-                colorHex="#45484E"
-                view="front"
-                placement="logo-chest-7cm"
-                showGuide={false}
-              />
-              <span className="photo-tag">{t.hero.showcasePrimaryTag}</span>
+          <div className="hero-bestsellers-wrap">
+            <div className="hero-bestsellers-head">
+              <span className="hero-bestsellers-pill">
+                <Flame size={13} />
+                <span>{t.hero.bestSellersTitle}</span>
+              </span>
+              <span className="hero-bestsellers-hint">{t.hero.bestSellersHint}</span>
             </div>
-            <div className="showcase-card-light has-photo">
-              <GarmentMockup
-                garmentType="hoodie"
-                garmentId="oversize"
-                colorId="olive"
-                colorHex="#46532D"
-                view="front"
-                placement="logo-chest-7cm"
-                showGuide={false}
-                compact
-                flatSurface
-              />
-              <span className="photo-tag">{t.hero.showcaseSecondaryTag}</span>
+
+            <div className="hero-showcase">
+              <button
+                type="button"
+                className="showcase-card showcase-btn"
+                onClick={() => openBestSeller('stonewashed-hoodie', 'wash-black')}
+                aria-label={t.hero.showcasePrimaryTag}
+              >
+                <GarmentMockup
+                  garmentType="stonewashed"
+                  garmentId="stonewashed"
+                  colorId="wash-black"
+                  colorHex={COLORS['wash-black'].hex}
+                  view="front"
+                  placement="logo-chest-7cm"
+                  showGuide={false}
+                  maxWidth={340}
+                />
+                <span className="photo-tag">{t.hero.showcasePrimaryTag}</span>
+              </button>
+
+              <button
+                type="button"
+                className="showcase-card-light has-photo showcase-btn"
+                onClick={() => openBestSeller('wideleg-pants', 'black')}
+                aria-label={t.hero.showcasePantsTag}
+              >
+                <GarmentMockup
+                  garmentType="wideleg"
+                  garmentId="wideleg"
+                  colorId="black"
+                  colorHex={COLORS.black.hex}
+                  view="front"
+                  placement="logo-leg-left"
+                  showGuide={false}
+                  compact
+                  flatSurface
+                  maxWidth={180}
+                />
+                <span className="photo-tag">{t.hero.showcasePantsTag}</span>
+              </button>
+
+              <button
+                type="button"
+                className="showcase-card-light has-photo showcase-btn"
+                onClick={() => openBestSeller('oversize-plain-hoodie', 'plum')}
+                aria-label={t.hero.showcaseSecondaryTag}
+              >
+                <GarmentMockup
+                  garmentType="hoodie"
+                  garmentId="oversize"
+                  colorId="plum"
+                  colorHex={COLORS.plum.hex}
+                  view="front"
+                  placement="logo-chest-7cm"
+                  showGuide={false}
+                  compact
+                  flatSurface
+                  maxWidth={180}
+                />
+                <span className="photo-tag">{t.hero.showcaseSecondaryTag}</span>
+              </button>
             </div>
           </div>
         </div>

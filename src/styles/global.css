@@ -409,15 +409,64 @@ html[data-theme='dark'] .navbar .brand-logo-img {
   gap: 6px;
 }
 
+.hero-bestsellers-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-bestsellers-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-bestsellers-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-soft-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.hero-bestsellers-hint {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
 .hero-showcase {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 14px;
+  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   align-items: stretch;
+}
+
+.showcase-btn {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.showcase-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
 }
 
 .showcase-card {
   position: relative;
+  grid-row: 1 / span 2;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -425,8 +474,8 @@ html[data-theme='dark'] .navbar .brand-logo-img {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
-  aspect-ratio: 4 / 4.7;
+  padding: 20px;
+  min-height: 380px;
   box-shadow: var(--shadow-md);
 }
 
@@ -439,13 +488,19 @@ html[data-theme='dark'] .navbar .brand-logo-img {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
+  min-height: 190px;
   box-shadow: var(--shadow-sm);
 }
 
 .showcase-card-light.has-photo {
   background: var(--photo-stage-bg);
-  padding: 10px;
+  padding: 10px 10px 38px;
+}
+
+.showcase-card-light .photo-tag {
+  bottom: 9px;
+  inset-inline-start: 10px;
 }
 
 .photo-tag {
@@ -1592,18 +1647,24 @@ html[data-theme='dark'] .navbar .brand-logo-img {
     padding-top: 12px;
   }
   .hero-showcase {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 10px;
+    grid-template-columns: 1.08fr 0.92fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
-  .showcase-card,
-  .showcase-card-light {
-    padding: 10px;
+  .showcase-card {
+    padding: 10px 10px 26px;
+    min-height: 240px;
+  }
+  .showcase-card-light,
+  .showcase-card-light.has-photo {
+    padding: 6px 6px 28px;
+    min-height: 130px;
   }
   .photo-tag {
-    font-size: 0.64rem;
-    padding: 3px 8px;
-    bottom: 8px;
-    inset-inline-start: 8px;
+    font-size: 0.6rem;
+    padding: 2px 7px;
+    bottom: 6px;
+    inset-inline-start: 6px;
   }
   .section {
     padding: 38px 0;
