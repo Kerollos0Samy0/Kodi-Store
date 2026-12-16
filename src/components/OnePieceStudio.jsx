@@ -64,6 +64,7 @@ export default function OnePieceStudio({
   const vibeObj = ONEPIECE_CONFIG.vibes[vibeIdx] || ONEPIECE_CONFIG.vibes[0];
 
   const totalPrice = garment.price + placement.addPrice;
+  const totalComparePrice = (garment.comparePrice || 0) + placement.addPrice;
   const depositAmount = Math.round(totalPrice * 0.5);
 
   const remainingSlots = liveSlots?.remaining ?? STORE_CONFIG.onePieceSlots.remaining;
@@ -281,8 +282,15 @@ export default function OnePieceStudio({
             <div>
               <div className="studio-step-title">
                 <span>{t.studio.stepGarment}</span>
-                <span style={{ color: '#d89a7e', fontSize: '0.82rem' }}>
-                  {garment.price} {currency}
+                <span style={{ color: '#d89a7e', fontSize: '0.82rem', display: 'inline-flex', gap: 6, alignItems: 'baseline' }}>
+                  {garment.comparePrice > garment.price && (
+                    <del className="studio-compare-price">
+                      {garment.comparePrice} {currency}
+                    </del>
+                  )}
+                  <span>
+                    {garment.price} {currency}
+                  </span>
                 </span>
               </div>
               <div className="studio-garment-grid">
@@ -294,8 +302,15 @@ export default function OnePieceStudio({
                     onClick={() => handleGarmentChange(g.id)}
                   >
                     <div style={{ fontWeight: 800 }}>{pick(g.label)}</div>
-                    <div style={{ fontSize: '0.72rem', opacity: 0.78 }}>
-                      {g.price} {currency}
+                    <div style={{ fontSize: '0.72rem', opacity: 0.85, display: 'inline-flex', gap: 6, alignItems: 'baseline' }}>
+                      {g.comparePrice > g.price && (
+                        <del style={{ opacity: 0.65, textDecoration: 'line-through' }}>
+                          {g.comparePrice}
+                        </del>
+                      )}
+                      <span>
+                        {g.price} {currency}
+                      </span>
                     </div>
                   </button>
                 ))}
@@ -649,8 +664,15 @@ export default function OnePieceStudio({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                 <div>
                   <div style={{ fontSize: '0.76rem', color: '#b8afa7' }}>{t.studio.totalLabel}</div>
-                  <div style={{ fontSize: '1.36rem', fontWeight: 900, color: '#ffffff' }}>
-                    {totalPrice} {currency}
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 9, flexWrap: 'wrap' }}>
+                    {totalComparePrice > totalPrice && (
+                      <del className="studio-compare-price" style={{ fontSize: '0.96rem' }}>
+                        {totalComparePrice} {currency}
+                      </del>
+                    )}
+                    <div style={{ fontSize: '1.36rem', fontWeight: 900, color: '#ffffff' }}>
+                      {totalPrice} {currency}
+                    </div>
                   </div>
                 </div>
                 <div style={{ fontSize: '0.76rem', color: '#e8b49a', textAlign: 'end' }}>

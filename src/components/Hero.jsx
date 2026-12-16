@@ -3,8 +3,27 @@ import { PRODUCTS, COLORS } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import GarmentMockup from './GarmentMockup';
 
+function ShowcasePriceTag({ title, productId, currency }) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return <span className="photo-tag">{title}</span>;
+
+  return (
+    <span className="photo-tag hero-photo-tag">
+      <span className="photo-tag-name">{title}</span>
+      <span className="photo-tag-prices">
+        {product.comparePrice > product.price && (
+          <del className="photo-tag-old">{product.comparePrice}</del>
+        )}
+        <strong className="photo-tag-now">
+          {product.price} {currency}
+        </strong>
+      </span>
+    </span>
+  );
+}
+
 export default function Hero({ onOpenQuickShop }) {
-  const { t } = useLanguage();
+  const { t, currency } = useLanguage();
 
   const openBestSeller = (productId, colorId) => {
     const product = PRODUCTS.find((p) => p.id === productId);
@@ -69,7 +88,11 @@ export default function Hero({ onOpenQuickShop }) {
                   flatSurface
                   maxWidth={300}
                 />
-                <span className="photo-tag">{t.hero.showcasePrimaryTag}</span>
+                <ShowcasePriceTag
+                  title={t.hero.showcasePrimaryTag}
+                  productId="stonewashed-hoodie"
+                  currency={currency}
+                />
               </button>
 
               <button
@@ -90,7 +113,11 @@ export default function Hero({ onOpenQuickShop }) {
                   flatSurface
                   maxWidth={300}
                 />
-                <span className="photo-tag">{t.hero.showcasePantsTag}</span>
+                <ShowcasePriceTag
+                  title={t.hero.showcasePantsTag}
+                  productId="wideleg-pants"
+                  currency={currency}
+                />
               </button>
 
               <button
@@ -111,7 +138,11 @@ export default function Hero({ onOpenQuickShop }) {
                   flatSurface
                   maxWidth={300}
                 />
-                <span className="photo-tag">{t.hero.showcaseSecondaryTag}</span>
+                <ShowcasePriceTag
+                  title={t.hero.showcaseSecondaryTag}
+                  productId="oversize-plain-hoodie"
+                  currency={currency}
+                />
               </button>
             </div>
           </div>

@@ -503,20 +503,67 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 .showcase-card .photo-tag,
 .showcase-card-light .photo-tag {
-  bottom: 9px;
-  inset-inline-start: 10px;
+  bottom: 8px;
+  inset-inline: 8px;
 }
 
 .photo-tag {
   position: absolute;
   bottom: 12px;
   inset-inline-start: 12px;
-  background: rgba(17, 17, 16, 0.84);
+  background: rgba(17, 17, 16, 0.88);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+.hero-photo-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 0.69rem;
+  line-height: 1.25;
+  padding: 5px 9px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+.photo-tag-name {
+  font-weight: 700;
+}
+
+.photo-tag-prices {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.photo-tag-old {
+  opacity: 0.7;
+  font-weight: 500;
+  font-size: 0.9em;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.photo-tag-now {
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.studio-compare-price {
+  color: #9e958d;
+  opacity: 0.82;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  white-space: nowrap;
 }
 
 /* Sections */
@@ -1664,14 +1711,19 @@ html[data-theme='dark'] .navbar .brand-logo-img {
   .showcase-card-light,
   .showcase-card-light.has-photo {
     aspect-ratio: auto;
-    padding: 6px 6px 28px;
-    min-height: 130px;
+    padding: 6px 6px 38px;
+    min-height: 136px;
   }
   .photo-tag {
-    font-size: 0.6rem;
-    padding: 2px 7px;
+    font-size: 0.62rem;
+    padding: 3px 7px;
     bottom: 6px;
-    inset-inline-start: 6px;
+    inset-inline: 6px;
+  }
+  .hero-photo-tag {
+    flex-wrap: wrap;
+    row-gap: 1px;
+    padding: 4px 7px;
   }
   .section {
     padding: 38px 0;
