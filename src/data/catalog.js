@@ -20,7 +20,7 @@ export const COLORS = {
   charcoal: { id: 'charcoal', ar: 'رمادي غامق', en: 'Charcoal', hex: '#46494E' },
   slate: { id: 'slate', ar: 'رمادي مزرق', en: 'Slate Gray', hex: '#4E5A6C' },
   lightgray: { id: 'lightgray', ar: 'رمادي فاتح', en: 'Light Gray', hex: '#C8C9CB' },
-  chanieh: { id: 'chanieh', ar: 'رمادي شانيه', en: 'Chamois Gray', hex: '#A8ACB2' },
+  chanieh: { id: 'chanieh', ar: 'رمادي شانيه', en: 'Heather Gray', hex: '#C0C2C5' },
   navy: { id: 'navy', ar: 'كحلي', en: 'Navy Blue', hex: '#212B46' },
   royal: { id: 'royal', ar: 'أزرق رويال', en: 'Royal Blue', hex: '#244C9E' },
   petrol: { id: 'petrol', ar: 'أزرق بترولي', en: 'Petrol Blue', hex: '#165E7D' },
