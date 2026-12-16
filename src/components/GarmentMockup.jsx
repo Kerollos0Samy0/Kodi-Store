@@ -344,7 +344,7 @@ export default function GarmentMockup({
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: maxWidth ? `${maxWidth}px` : compact ? '270px' : '370px',
+          maxWidth: maxWidth ? `${maxWidth}px` : compact ? '380px' : '480px',
           margin: '0 auto',
           userSelect: 'none',
           filter: flatSurface ? 'none' : 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',
@@ -479,7 +479,7 @@ export default function GarmentMockup({
       viewBox="0 0 400 460"
       style={{
         width: '100%',
-        maxWidth: compact ? '250px' : '370px',
+        maxWidth: maxWidth ? `${maxWidth}px` : compact ? '320px' : '460px',
         height: 'auto',
         filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',
         userSelect: 'none',

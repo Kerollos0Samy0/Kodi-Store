@@ -174,7 +174,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   }
                   showGuide={false}
                   flatSurface
-                  maxWidth={470}
+                  maxWidth={540}
                 />
               </div>
             </div>

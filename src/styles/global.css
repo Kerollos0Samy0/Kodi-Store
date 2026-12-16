@@ -87,6 +87,19 @@ html[data-theme='dark'] {
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  font-size: 16px;
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 18.5px;
+  }
 }
 
 body {
@@ -122,9 +135,15 @@ textarea {
 
 .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1680px;
   margin: 0 auto;
-  padding: 0 clamp(14px, 3vw, 34px);
+  padding: 0 clamp(14px, 2.5vw, 40px);
+}
+
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1760px;
+  }
 }
 
 /* Buttons */
@@ -222,8 +241,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: 64px;
+  gap: 18px;
+  height: 70px;
 }
 
 .brand-mark {
@@ -235,7 +254,7 @@ textarea {
 }
 
 .brand-logo-img {
-  height: 29px;
+  height: 32px;
   width: auto;
   display: block;
   transition: filter 0.2s ease;
@@ -331,13 +350,13 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 /* Hero */
 .hero-section {
-  padding: 46px 0 38px;
+  padding: 54px 0 44px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px;
+  gap: 44px;
   align-items: center;
 }
 
@@ -352,7 +371,7 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 }
 
 .hero-title {
-  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+  font-size: clamp(1.95rem, 3.5vw, 3rem);
   font-weight: 900;
   line-height: 1.18;
   margin-bottom: 14px;
@@ -360,10 +379,10 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 }
 
 .hero-desc {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--ink-muted);
   margin-bottom: 24px;
-  max-width: 480px;
+  max-width: 560px;
 }
 
 .hero-ctas {
@@ -496,7 +515,7 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 22px;
 }
 
 .products-grid-3 {
@@ -505,7 +524,7 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 .products-grid-2 {
   grid-template-columns: repeat(2, 1fr);
-  max-width: 780px;
+  max-width: 920px;
 }
 
 .catalog-groups {
@@ -660,29 +679,29 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 .product-card .swatch-row {
   display: grid;
-  grid-template-columns: repeat(5, 22px);
-  gap: 8px;
-  align-items: center;
-}
-
-.product-card .swatch-row.swatch-row-3 {
-  grid-template-columns: repeat(3, 22px);
-}
-
-.product-modal-grid .swatch-row {
-  display: grid;
-  grid-template-columns: repeat(5, 26px);
+  grid-template-columns: repeat(5, 24px);
   gap: 9px;
   align-items: center;
 }
 
+.product-card .swatch-row.swatch-row-3 {
+  grid-template-columns: repeat(3, 24px);
+}
+
+.product-modal-grid .swatch-row {
+  display: grid;
+  grid-template-columns: repeat(5, 27px);
+  gap: 10px;
+  align-items: center;
+}
+
 .product-modal-grid .swatch-row.swatch-row-3 {
-  grid-template-columns: repeat(3, 26px);
+  grid-template-columns: repeat(3, 27px);
 }
 
 .swatch {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   border: 2px solid var(--surface);
   outline: 1.5px solid var(--swatch-ring);
@@ -880,8 +899,8 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 .studio-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 24px;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 28px;
   align-items: start;
 }
 
@@ -1155,7 +1174,7 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 .drawer {
   width: 100%;
-  max-width: 450px;
+  max-width: 500px;
   background: var(--bg);
   height: 100dvh;
   display: flex;
@@ -1165,20 +1184,20 @@ html[data-theme='dark'] .navbar .brand-logo-img {
 
 .modal-box {
   width: 100%;
-  max-width: 780px;
+  max-width: 840px;
   max-height: 90dvh;
   overflow-y: auto;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 24px;
   box-shadow: var(--shadow-md);
 }
 
 .modal-box.modal-box-product {
-  max-width: 1040px;
-  padding: 26px;
+  max-width: 1160px;
+  padding: 28px;
 }
 
 .drawer-head {
