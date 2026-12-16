@@ -5,8 +5,9 @@ import GarmentMockup from './GarmentMockup';
 import ProductModal from './ProductModal';
 
 function ProductCard({ product, onOpenQuickShop }) {
-  const { t, pick, currency } = useLanguage();
+  const { lang, t, pick, currency } = useLanguage();
   const [previewColor, setPreviewColor] = useState(product.defaultColor);
+  const [cardView, setCardView] = useState(product.category === 'printed' ? 'back' : 'front');
 
   const activeColorObj = COLORS[previewColor] || COLORS.black;
   const defaultPrint = product.printThemes?.find((pt) => pt.id === product.defaultPrintId) || product.printThemes?.[0];
@@ -33,15 +34,40 @@ function ProductCard({ product, onOpenQuickShop }) {
           garmentId={product.mockupId || product.mockupGarment}
           colorId={previewColor}
           colorHex={activeColorObj.hex}
-          view="front"
-          placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'center-chest' : 'none'}
+          view={product.category === 'printed' ? cardView : 'front'}
+          placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'front-back' : 'none'}
           printImage={defaultPrint?.image || null}
+          frontPrintImage={defaultPrint?.frontImage || null}
+          frontPrintIsBrandLogo={Boolean(defaultPrint?.frontIsBrand)}
+          backPrintImage={defaultPrint?.backImage || defaultPrint?.image || null}
           ideaText=""
           showGuide={false}
           compact
           flatSurface
         />
         <span className="product-badge">{pick(product.badge)}</span>
+        {product.category === 'printed' && (
+          <div
+            className="card-view-toggle"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className={`card-view-btn ${cardView === 'back' ? 'active' : ''}`}
+              onClick={() => setCardView('back')}
+            >
+              {lang === 'ar' ? 'ضهر' : 'Back'}
+            </button>
+            <button
+              type="button"
+              className={`card-view-btn ${cardView === 'front' ? 'active' : ''}`}
+              onClick={() => setCardView('front')}
+            >
+              {lang === 'ar' ? 'وش' : 'Front'}
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="product-body">

@@ -173,6 +173,9 @@ export default function GarmentMockup({
   placement = 'center-chest', // 'left-chest' | 'center-chest' | 'full-back' | 'front-back'
   uploadedImage = null,
   printImage = null,
+  frontPrintImage = null,
+  frontPrintIsBrandLogo = false,
+  backPrintImage = null,
   artworkFilter = 'none',
   artworkScale = 100,
   artworkOffsetX = 0,
@@ -228,18 +231,34 @@ export default function GarmentMockup({
   const photoUrl = resolvePhotoUrl(garmentId, garmentType, colorId, view);
 
   if (photoUrl) {
-    // 1:1 studio photo print zones (percentage of square image, 7 cm collar drop)
+    const resolvedPrint =
+      view === 'back'
+        ? backPrintImage || printImage
+        : frontPrintImage || printImage;
+    const isCoordinatedFrontChestBadge =
+      view === 'front' &&
+      !uploadedImage &&
+      frontPrintImage &&
+      placement === 'front-back';
+
+    // 1:1 studio photo print zones
     let photoZone = { x: 33.5, y: 29, w: 33, h: 27 };
     if (view === 'front') {
-      if (placement === 'left-chest') {
-        photoZone = { x: 54, y: 31, w: 14, h: 14 };
+      if (placement === 'left-chest' || isCoordinatedFrontChestBadge) {
+        if (frontPrintIsBrandLogo) {
+          photoZone = { x: 54.5, y: 28, w: 9, h: 7 };
+        } else if (garmentType === 'crewneck' || garmentId === 'crewneck') {
+          photoZone = { x: 52.5, y: 22.5, w: 15.5, h: 14 };
+        } else {
+          photoZone = { x: 55.5, y: 27.5, w: 15, h: 13 };
+        }
       } else if (garmentType === 'crewneck' || garmentId === 'crewneck') {
         photoZone = { x: 33, y: 21, w: 34, h: 29 };
       } else {
         photoZone = { x: 33.5, y: 29, w: 33, h: 27 };
       }
     } else {
-      photoZone = { x: 31, y: 23, w: 38, h: 38 };
+      photoZone = { x: 29.5, y: 21, w: 41, h: 41 };
     }
 
     const pW = photoZone.w * scaleFactor;
@@ -364,16 +383,19 @@ export default function GarmentMockup({
                   filter: artworkFilter !== 'none' ? artworkFilter : undefined,
                 }}
               />
-            ) : printImage ? (
+            ) : resolvedPrint ? (
               <img
-                src={printImage}
+                src={resolvedPrint}
                 alt="Studio Print"
                 style={{
                   width: '100%',
                   height: '100%',
                   objectFit: 'contain',
                   opacity: 0.96,
-                  filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.22))',
+                  filter:
+                    view === 'front' && frontPrintIsBrandLogo
+                      ? logoFilter
+                      : 'drop-shadow(0 1px 3px rgba(0,0,0,0.22))',
                 }}
               />
             ) : (

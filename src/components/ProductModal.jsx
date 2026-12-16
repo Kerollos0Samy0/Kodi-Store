@@ -16,7 +16,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
   const [selectedSize, setSelectedSize] = useState('L');
   const [selectedThemeIdx, setSelectedThemeIdx] = useState(initialPrintIdx);
   const [selectedPrintPlaceIdx, setSelectedPrintPlaceIdx] = useState(0);
-  const [view, setView] = useState('front');
+  const [view, setView] = useState(product.category === 'printed' ? 'back' : 'front');
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 40 });
 
@@ -162,6 +162,9 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   view={view}
                   placement={activePlacement}
                   printImage={themeObj?.image || null}
+                  frontPrintImage={themeObj?.frontImage || null}
+                  frontPrintIsBrandLogo={Boolean(themeObj?.frontIsBrand)}
+                  backPrintImage={themeObj?.backImage || themeObj?.image || null}
                   ideaText={
                     product.category === 'printed' && themeObj?.id === 'custom'
                       ? lang === 'ar'
