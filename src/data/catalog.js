@@ -37,7 +37,7 @@ export const COLORS = {
   beige: { id: 'beige', ar: 'بيج', en: 'Beige', hex: '#D2BC9C' },
   offwhite: { id: 'offwhite', ar: 'أوف وايت', en: 'Off-White', hex: '#EAE4DA' },
   white: { id: 'white', ar: 'أبيض', en: 'White', hex: '#F5F5F3' },
-  'wash-black': { id: 'wash-black', ar: 'محجر مسود', en: 'Stonewashed Black', hex: '#26272B' },
+  'wash-black': { id: 'wash-black', ar: 'محجر رمادي غامق', en: 'Dark Gray Wash', hex: '#45484E' },
   'wash-blue': { id: 'wash-blue', ar: 'محجر مزرق', en: 'Stonewashed Blue', hex: '#455D77' },
   'wash-green': { id: 'wash-green', ar: 'محجر مخضر', en: 'Stonewashed Green', hex: '#455B4A' },
 };
@@ -263,10 +263,10 @@ export const PRODUCTS = [
     categories: ['stonewashed', 'basics'],
     badge: { ar: 'محجّر', en: 'Stonewashed' },
     name: { ar: 'هودي محجّر — لوجو Kodi', en: 'Stonewashed Hoodie — Kodi Logo' },
-    subtitle: { ar: '3 درجات: مسود • مزرق • مخضر', en: '3 Washes: Black • Blue • Green' },
+    subtitle: { ar: '3 درجات: رمادي غامق • مزرق • مخضر', en: '3 Washes: Dark Gray • Blue • Green' },
     description: {
-      ar: 'هودي شتوي بتأثير حجري بثلاث درجات مميزة (محجر مسود، مزرق، مخضر) وخامة قطن تقيلة مبطنة مع لوجو Kodi الرسمي.',
-      en: 'Heavyweight winter fleece hoodie in 3 stonewashed finishes (Black, Blue, Green wash) with the Kodi logo.',
+      ar: 'هودي شتوي بتأثير حجري بثلاث درجات مميزة (رمادي غامق، مزرق، مخضر) وخامة قطن تقيلة مبطنة مع لوجو Kodi الرسمي.',
+      en: 'Heavyweight winter fleece hoodie in 3 stonewashed finishes (Dark Gray, Blue, Green wash) with the Kodi logo.',
     },
     price: 700,
     fitLabel: { ar: 'محجّر (Stonewashed)', en: 'Stonewashed Fit' },
@@ -355,8 +355,8 @@ export const PRODUCTS = [
     name: { ar: 'هودي محجّر بطبعة جرافيك', en: 'Stonewashed Graphic Art Hoodie' },
     subtitle: { ar: '3 درجات محجر + صور ألبوم ملونة', en: '3 Washes + Full-Color Album Art' },
     description: {
-      ar: 'هودي شتوي محجّر (مسود، مزرق، مخضر) مع رسومات جرافيك ملونة مختارة من الألبوم أو صورتك الخاصة بطباعة DTF.',
-      en: 'Vintage stonewashed fleece (Black, Blue, Green wash) paired with bold full-color album artworks or your own image.',
+      ar: 'هودي شتوي محجّر (رمادي غامق، مزرق، مخضر) مع رسومات جرافيك ملونة مختارة من الألبوم أو صورتك الخاصة بطباعة DTF.',
+      en: 'Vintage stonewashed fleece (Dark Gray, Blue, Green wash) paired with bold full-color album artworks or your own image.',
     },
     price: 800,
     fitLabel: { ar: 'محجّر مطبوع', en: 'Stonewashed Printed' },

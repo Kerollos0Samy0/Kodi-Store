@@ -40,7 +40,7 @@ export default function Hero() {
                 garmentType="stonewashed"
                 garmentId="stonewashed"
                 colorId="wash-black"
-                colorHex="#26272B"
+                colorHex="#45484E"
                 view="front"
                 placement="logo-chest-7cm"
                 showGuide={false}
