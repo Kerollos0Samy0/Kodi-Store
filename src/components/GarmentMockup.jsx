@@ -182,6 +182,7 @@ export default function GarmentMockup({
   showGuide = true,
   compact = false,
   flatSurface = false,
+  maxWidth = null,
 }) {
   const uid = useId().replace(/:/g, '');
   const light = isLightHex(colorHex);
@@ -266,9 +267,9 @@ export default function GarmentMockup({
       } else if (placement === 'logo-leg-left') {
         brandLogoStyle = {
           position: 'absolute',
-          left: '56.4%',
-          top: '29.5%',
-          width: '4.4%',
+          left: '60.2%',
+          top: '32.2%',
+          width: '3.9%',
           filter: logoFilter,
           opacity: 0.94,
           pointerEvents: 'none',
@@ -311,7 +312,7 @@ export default function GarmentMockup({
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: compact ? '270px' : '370px',
+          maxWidth: maxWidth ? `${maxWidth}px` : compact ? '270px' : '370px',
           margin: '0 auto',
           userSelect: 'none',
           filter: flatSurface ? 'none' : 'drop-shadow(0 18px 28px rgba(0,0,0,0.28))',

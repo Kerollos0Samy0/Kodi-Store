@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, ShoppingBag, Ruler, Sparkles } from 'lucide-react';
+import { X, ShoppingBag, Ruler, Sparkles, ZoomIn, ZoomOut } from 'lucide-react';
 import { COLORS } from '../data/catalog';
 import { useLanguage } from '../context/LanguageContext';
 import GarmentMockup from './GarmentMockup';
@@ -17,6 +17,27 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
   const [selectedThemeIdx, setSelectedThemeIdx] = useState(initialPrintIdx);
   const [selectedPrintPlaceIdx, setSelectedPrintPlaceIdx] = useState(0);
   const [view, setView] = useState('front');
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 40 });
+
+  const handleStagePointerMove = (e) => {
+    if (!isZoomed) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(5, Math.min(95, ((e.clientY - rect.top) / rect.height) * 100));
+    setZoomOrigin({ x, y });
+  };
+
+  const handleToggleZoom = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width && rect.height && e.clientX) {
+      const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+      setZoomOrigin({ x, y });
+    }
+    setIsZoomed((prev) => !prev);
+  };
 
   const activeColorObj = COLORS[selectedColor] || COLORS.black;
   const activeFitObj = product.fitOptions?.find((f) => f.id === selectedFit);
@@ -66,7 +87,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-box" style={{ maxWidth: 740 }}>
+      <div className="modal-box modal-box-product">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <span
             style={{
@@ -87,43 +108,77 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
         </div>
 
         <div className="product-modal-grid">
-          <div className="product-modal-stage has-photo" style={{ flexDirection: 'column', gap: 8 }}>
-            <div className="modal-view-switch">
+          <div className="product-modal-stage has-photo" style={{ flexDirection: 'column', gap: 10 }}>
+            <div className="modal-stage-toolbar">
+              <div className="modal-view-switch">
+                <button
+                  type="button"
+                  className={`pill-btn ${view === 'front' ? 'active' : ''}`}
+                  style={{ padding: '5px 14px', fontSize: '0.78rem' }}
+                  onClick={() => setView('front')}
+                >
+                  {t.studio.frontBtn}
+                </button>
+                <button
+                  type="button"
+                  className={`pill-btn ${view === 'back' ? 'active' : ''}`}
+                  style={{ padding: '5px 14px', fontSize: '0.78rem' }}
+                  onClick={() => setView('back')}
+                >
+                  {t.studio.backBtn}
+                </button>
+              </div>
+
               <button
                 type="button"
-                className={`pill-btn ${view === 'front' ? 'active' : ''}`}
-                style={{ padding: '4px 12px', fontSize: '0.74rem' }}
-                onClick={() => setView('front')}
+                className={`pill-btn ${isZoomed ? 'active' : ''}`}
+                style={{ padding: '5px 12px', fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                onClick={() => setIsZoomed((prev) => !prev)}
+                aria-pressed={isZoomed}
               >
-                {t.studio.frontBtn}
-              </button>
-              <button
-                type="button"
-                className={`pill-btn ${view === 'back' ? 'active' : ''}`}
-                style={{ padding: '4px 12px', fontSize: '0.74rem' }}
-                onClick={() => setView('back')}
-              >
-                {t.studio.backBtn}
+                {isZoomed ? <ZoomOut size={14} /> : <ZoomIn size={14} />}
+                <span>{isZoomed ? t.catalog.zoomOut : t.catalog.zoomIn}</span>
               </button>
             </div>
-            <GarmentMockup
-              garmentType={product.mockupGarment}
-              garmentId={selectedFit || product.mockupId || product.mockupGarment}
-              colorId={selectedColor}
-              colorHex={activeColorObj.hex}
-              view={view}
-              placement={activePlacement}
-              printImage={themeObj?.image || null}
-              ideaText={
-                product.category === 'printed' && themeObj?.id === 'custom'
-                  ? lang === 'ar'
-                    ? 'صورتك الخاصة'
-                    : 'YOUR ARTWORK'
-                  : ''
-              }
-              showGuide={false}
-              flatSurface
-            />
+
+            <div
+              className={`modal-zoom-viewport ${isZoomed ? 'is-zoomed' : ''}`}
+              onClick={handleToggleZoom}
+              onPointerMove={handleStagePointerMove}
+              title={t.catalog.zoomHint}
+            >
+              <div
+                className="modal-zoom-canvas"
+                style={{
+                  transform: isZoomed ? 'scale(2.4)' : 'scale(1)',
+                  transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                }}
+              >
+                <GarmentMockup
+                  garmentType={product.mockupGarment}
+                  garmentId={selectedFit || product.mockupId || product.mockupGarment}
+                  colorId={selectedColor}
+                  colorHex={activeColorObj.hex}
+                  view={view}
+                  placement={activePlacement}
+                  printImage={themeObj?.image || null}
+                  ideaText={
+                    product.category === 'printed' && themeObj?.id === 'custom'
+                      ? lang === 'ar'
+                        ? 'صورتك الخاصة'
+                        : 'YOUR ARTWORK'
+                      : ''
+                  }
+                  showGuide={false}
+                  flatSurface
+                  maxWidth={470}
+                />
+              </div>
+            </div>
+
+            <p style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', textAlign: 'center' }}>
+              {t.catalog.zoomHint}
+            </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

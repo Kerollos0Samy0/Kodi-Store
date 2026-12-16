@@ -652,8 +652,8 @@ textarea {
 /* Quick-Shop Product Modal */
 .product-modal-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 24px;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 28px;
   align-items: start;
 }
 
@@ -661,16 +661,47 @@ textarea {
   background: radial-gradient(circle, #f5f1eb 0%, #e7dfd4 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1.06;
 }
 
 .product-modal-stage.has-photo {
   background: #ffffff;
-  padding: 12px;
+  padding: 14px;
+}
+
+.modal-stage-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-zoom-viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.modal-zoom-viewport.is-zoomed {
+  cursor: zoom-out;
+  touch-action: none;
+}
+
+.modal-zoom-canvas {
+  width: 100%;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
 }
 
 .modal-view-switch {
@@ -1017,6 +1048,11 @@ textarea {
   box-shadow: var(--shadow-md);
 }
 
+.modal-box.modal-box-product {
+  max-width: 1040px;
+  padding: 26px;
+}
+
 .drawer-head {
   padding: 16px 18px;
   background: var(--surface);
@@ -1237,16 +1273,18 @@ textarea {
     padding: 14px;
     border-radius: 16px;
   }
+  .modal-box-product {
+    padding: 14px;
+  }
   .product-modal-grid {
     gap: 14px;
   }
   .product-modal-stage {
-    aspect-ratio: auto;
-    padding: 8px;
+    padding: 10px;
   }
-  .product-modal-stage > div:not(.modal-view-switch),
+  .product-modal-stage .modal-zoom-canvas > div,
   .product-modal-stage > svg {
-    max-width: 220px !important;
+    max-width: 300px !important;
   }
   .print-album-grid {
     grid-template-columns: repeat(2, 1fr);

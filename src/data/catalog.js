@@ -56,7 +56,7 @@ export const HALFZIP_LOGO_PLACEMENTS = [
 ];
 
 export const WIDELEG_LOGO_PLACEMENTS = [
-  { id: 'logo-leg-left', label: { ar: 'لوجو Kodi صغير 4 سم على الرجل', en: 'Minimal 4 cm Kodi Logo on Leg' } },
+  { id: 'logo-leg-left', label: { ar: 'لوجو Kodi صغير 4 سم على اليمين تحت الجيب', en: 'Minimal 4 cm Kodi Logo Below Right Pocket' } },
 ];
 
 const CREWNECK_COLORS = [
@@ -223,7 +223,7 @@ export const PRODUCTS = [
     name: { ar: 'بنطلون وايد ليج — لوجو Kodi', en: 'Wide-Leg Sweatpants — Kodi Logo' },
     subtitle: { ar: 'ميلتون اسفنجي 100% قطن تقيل • لوجو 4 سم', en: '100% Cotton Heavy Melton • 4 cm Leg Logo' },
     description: {
-      ar: 'بنطلون وايد ليج واسع ومريح من خامة ميلتون اسفنجي 100% قطن تقيل ناعمة ومبطنة مع لوجو Kodi صغير 4 سم على الرجل (أسود وشانيه).',
+      ar: 'بنطلون وايد ليج واسع ومريح من خامة ميلتون اسفنجي 100% قطن تقيل ناعمة ومبطنة مع لوجو Kodi صغير 4 سم على اليمين تحت الجيب (أسود وشانيه).',
       en: 'Relaxed open-hem wide-leg sweatpants crafted from heavyweight 100% cotton spongy melton with a minimal 4 cm Kodi logo print (Black & Chanieh).',
     },
     price: 600,
