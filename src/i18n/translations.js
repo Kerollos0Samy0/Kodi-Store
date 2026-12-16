@@ -13,7 +13,7 @@ export const UI_STRINGS = {
     hero: {
       eyebrow: 'كولكشن شتاء 26',
       title: 'خامة ثقيلة. قَصّة مظبوطة. أو قطعة خاصة ليك لوحدك.',
-      subtitle: 'هوديز وكرونيك من القطن المصري — بلوجو Kodi، محجّر، مطبوع، وتصميم خاص عبر واتساب.',
+      subtitle: 'هوديز وكرونيك ونص سوستة ووايد ليج من القطن المصري — بلوجو Kodi، محجّر، مطبوع جرافيك، أو تصميم خاص.',
       ctaShop: 'تسوّق الكولكشن',
       ctaStudio: 'صمّم قطعتك الخاصة',
       highlights: ['قطن 100% تقيل', 'دفع عند الاستلام / InstaPay', 'جدول مقاسات دقيق'],
@@ -170,7 +170,7 @@ export const UI_STRINGS = {
     hero: {
       eyebrow: 'WINTER 26 COLLECTION',
       title: 'Heavyweight Fleece. Tailored Fit. Or a Custom Piece Drawn Just for You.',
-      subtitle: 'Egyptian cotton hoodies & crewnecks — Kodi Logo edition, stonewashed, printed, or bespoke custom design via WhatsApp.',
+      subtitle: 'Egyptian cotton hoodies, crewnecks, half-zips & wide-leg pants — Kodi Logo, stonewashed, graphic prints, or custom.',
       ctaShop: 'Shop Collection',
       ctaStudio: 'Design Your Piece',
       highlights: ['Heavyweight 100% Cotton', 'COD & InstaPay', 'Precision Fit Guide'],

@@ -39,8 +39,8 @@ export default function Hero() {
               <GarmentMockup
                 garmentType="stonewashed"
                 garmentId="stonewashed"
-                colorId="charcoal"
-                colorHex="#46494E"
+                colorId="wash-black"
+                colorHex="#26272B"
                 view="front"
                 placement="logo-chest-7cm"
                 showGuide={false}

@@ -45,6 +45,28 @@ export const SIZE_CHARTS = {
       { size: '2XL', length: 79, width: 60, weightHint: { ar: '96 - 110 كجم', en: '96 - 110 kg' } },
     ],
   },
+  halfZip: {
+    id: 'halfZip',
+    label: { ar: 'نص سوستة', en: 'Half-Zip' },
+    sublabel: { ar: 'كول عالي وقَصّة مريحة', en: 'Relaxed Mock-Neck Cut' },
+    rows: [
+      { size: 'M', length: 73, width: 53, weightHint: { ar: '58 - 72 كجم', en: '58 - 72 kg' } },
+      { size: 'L', length: 75, width: 55.5, weightHint: { ar: '72 - 84 كجم', en: '72 - 84 kg' } },
+      { size: 'XL', length: 77, width: 58, weightHint: { ar: '84 - 96 كجم', en: '84 - 96 kg' } },
+      { size: '2XL', length: 79, width: 61, weightHint: { ar: '96 - 110 كجم', en: '96 - 110 kg' } },
+    ],
+  },
+  wideLegPants: {
+    id: 'wideLegPants',
+    label: { ar: 'بنطلون وايد ليج', en: 'Wide-Leg Pants' },
+    sublabel: { ar: 'الطول × عرض الوسط مفرود (سم)', en: 'Outseam Length × Waist Width (cm)' },
+    rows: [
+      { size: 'M', length: 101, width: 37, weightHint: { ar: '58 - 72 كجم', en: '58 - 72 kg' } },
+      { size: 'L', length: 103, width: 39.5, weightHint: { ar: '72 - 84 كجم', en: '72 - 84 kg' } },
+      { size: 'XL', length: 105, width: 42, weightHint: { ar: '84 - 96 كجم', en: '84 - 96 kg' } },
+      { size: '2XL', length: 107, width: 45, weightHint: { ar: '96 - 110 كجم', en: '96 - 110 kg' } },
+    ],
+  },
 };
 
 export function recommendSize({ heightCm, weightKg, chartId = 'oversizeHoodie', stylePref = 'balanced' }) {

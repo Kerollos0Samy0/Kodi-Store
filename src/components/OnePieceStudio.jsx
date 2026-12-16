@@ -34,7 +34,7 @@ export default function OnePieceStudio({
 }) {
   const { t, lang, pick, currency } = useLanguage();
   const [garmentId, setGarmentId] = useState('stonewashed');
-  const [colorId, setColorId] = useState('charcoal');
+  const [colorId, setColorId] = useState('wash-black');
   const [size, setSize] = useState('L');
   const [view, setView] = useState('front');
   const [placementId, setPlacementId] = useState('full-back');

@@ -12,19 +12,35 @@ function isLightHex(hex) {
 const MOCKUP_PHOTOS = {
   crewneck: {
     'black-front': '/mockups/crewneck/black-front.webp',
+    'black-back': '/mockups/crewneck/black-back.webp',
     'brown-front': '/mockups/crewneck/brown-front.webp',
     'brown-back': '/mockups/crewneck/brown-back.webp',
     'charcoal-front': '/mockups/crewneck/charcoal-front.webp',
     'charcoal-back': '/mockups/crewneck/charcoal-back.webp',
     'beige-front': '/mockups/crewneck/beige-front.webp',
+    'beige-back': '/mockups/crewneck/beige-back.webp',
     'offwhite-front': '/mockups/crewneck/offwhite-front.webp',
     'offwhite-back': '/mockups/crewneck/offwhite-back.webp',
     'lightgray-front': '/mockups/crewneck/lightgray-front.webp',
+    'lightgray-back': '/mockups/crewneck/lightgray-back.webp',
     'navy-front': '/mockups/crewneck/navy-front.webp',
     'navy-back': '/mockups/crewneck/navy-back.webp',
     'olive-front': '/mockups/crewneck/olive-front.webp',
     'olive-back': '/mockups/crewneck/olive-back.webp',
+    'plum-front': '/mockups/crewneck/plum-front.webp',
     'plum-back': '/mockups/crewneck/plum-back.webp',
+    'emerald-front': '/mockups/crewneck/emerald-front.webp',
+    'emerald-back': '/mockups/crewneck/emerald-back.webp',
+    'slate-front': '/mockups/crewneck/slate-front.webp',
+    'slate-back': '/mockups/crewneck/slate-back.webp',
+    'petrol-front': '/mockups/crewneck/petrol-front.webp',
+    'petrol-back': '/mockups/crewneck/petrol-back.webp',
+    'pink-front': '/mockups/crewneck/pink-front.webp',
+    'pink-back': '/mockups/crewneck/pink-back.webp',
+    'purple-front': '/mockups/crewneck/purple-front.webp',
+    'purple-back': '/mockups/crewneck/purple-back.webp',
+    'mocha-front': '/mockups/crewneck/mocha-front.webp',
+    'mocha-back': '/mockups/crewneck/mocha-back.webp',
   },
   oversize: {
     'black-front': '/mockups/oversize/black-front.webp',
@@ -47,6 +63,20 @@ const MOCKUP_PHOTOS = {
     'olive-back': '/mockups/oversize/olive-back.webp',
     'plum-front': '/mockups/oversize/plum-front.webp',
     'plum-back': '/mockups/oversize/plum-back.webp',
+    'petrol-front': '/mockups/oversize/petrol-front.webp',
+    'petrol-back': '/mockups/oversize/petrol-back.webp',
+    'royal-front': '/mockups/oversize/royal-front.webp',
+    'royal-back': '/mockups/oversize/royal-back.webp',
+    'purple-front': '/mockups/oversize/purple-front.webp',
+    'purple-back': '/mockups/oversize/purple-back.webp',
+    'fuchsia-front': '/mockups/oversize/fuchsia-front.webp',
+    'fuchsia-back': '/mockups/oversize/fuchsia-back.webp',
+    'pink-front': '/mockups/oversize/pink-front.webp',
+    'pink-back': '/mockups/oversize/pink-back.webp',
+    'sage-front': '/mockups/oversize/sage-front.webp',
+    'sage-back': '/mockups/oversize/sage-back.webp',
+    'mocha-front': '/mockups/oversize/mocha-front.webp',
+    'mocha-back': '/mockups/oversize/mocha-back.webp',
   },
   regular: {
     'black-front': '/mockups/regular/black-front.webp',
@@ -69,12 +99,52 @@ const MOCKUP_PHOTOS = {
     'olive-back': '/mockups/regular/olive-back.webp',
     'plum-front': '/mockups/regular/plum-front.webp',
     'plum-back': '/mockups/regular/plum-back.webp',
+    'petrol-front': '/mockups/regular/petrol-front.webp',
+    'petrol-back': '/mockups/regular/petrol-back.webp',
+    'royal-front': '/mockups/regular/royal-front.webp',
+    'royal-back': '/mockups/regular/royal-back.webp',
+    'purple-front': '/mockups/regular/purple-front.webp',
+    'purple-back': '/mockups/regular/purple-back.webp',
+    'fuchsia-front': '/mockups/regular/fuchsia-front.webp',
+    'fuchsia-back': '/mockups/regular/fuchsia-back.webp',
+    'pink-front': '/mockups/regular/pink-front.webp',
+    'pink-back': '/mockups/regular/pink-back.webp',
+    'sage-front': '/mockups/regular/sage-front.webp',
+    'sage-back': '/mockups/regular/sage-back.webp',
+    'mocha-front': '/mockups/regular/mocha-front.webp',
+    'mocha-back': '/mockups/regular/mocha-back.webp',
   },
   stonewashed: {
+    'wash-black-front': '/mockups/stonewashed/wash-black-front.webp',
+    'wash-black-back': '/mockups/stonewashed/wash-black-back.webp',
+    'wash-blue-front': '/mockups/stonewashed/wash-blue-front.webp',
+    'wash-blue-back': '/mockups/stonewashed/wash-blue-back.webp',
+    'wash-green-front': '/mockups/stonewashed/wash-green-front.webp',
+    'wash-green-back': '/mockups/stonewashed/wash-green-back.webp',
     'charcoal-front': '/mockups/stonewashed/charcoal-front.webp',
     'charcoal-back': '/mockups/stonewashed/charcoal-back.webp',
     'lightgray-front': '/mockups/stonewashed/lightgray-front.webp',
     'lightgray-back': '/mockups/stonewashed/lightgray-back.webp',
+  },
+  halfzip: {
+    'emerald-front': '/mockups/halfzip/emerald-front.webp',
+    'emerald-back': '/mockups/halfzip/emerald-back.webp',
+    'petrol-front': '/mockups/halfzip/petrol-front.webp',
+    'petrol-back': '/mockups/halfzip/petrol-back.webp',
+    'havana-front': '/mockups/halfzip/havana-front.webp',
+    'havana-back': '/mockups/halfzip/havana-back.webp',
+    'black-front': '/mockups/halfzip/black-front.webp',
+    'black-back': '/mockups/halfzip/black-back.webp',
+    'offwhite-front': '/mockups/halfzip/offwhite-front.webp',
+    'offwhite-back': '/mockups/halfzip/offwhite-back.webp',
+    'charcoal-front': '/mockups/halfzip/charcoal-front.webp',
+    'charcoal-back': '/mockups/halfzip/charcoal-back.webp',
+  },
+  wideleg: {
+    'black-front': '/mockups/wideleg/black-front.webp',
+    'black-back': '/mockups/wideleg/black-back.webp',
+    'chanieh-front': '/mockups/wideleg/chanieh-front.webp',
+    'chanieh-back': '/mockups/wideleg/chanieh-back.webp',
   },
 };
 
@@ -82,6 +152,8 @@ function resolvePhotoUrl(garmentId, garmentType, colorId, view) {
   if (!colorId) return null;
   let folder = 'regular';
   if (garmentId === 'stonewashed' || garmentType === 'stonewashed') folder = 'stonewashed';
+  else if (garmentId === 'halfzip' || garmentType === 'halfzip') folder = 'halfzip';
+  else if (garmentId === 'wideleg' || garmentType === 'wideleg') folder = 'wideleg';
   else if (garmentId === 'crewneck' || garmentType === 'crewneck') folder = 'crewneck';
   else if (garmentId === 'oversize') folder = 'oversize';
   else if (garmentId === 'classic' || garmentId === 'regular') folder = 'regular';
@@ -122,7 +194,11 @@ export default function GarmentMockup({
 
   const isHoodie = garmentType === 'hoodie' || garmentType === 'stonewashed';
   const isStonewashed = garmentType === 'stonewashed';
-  const isBrandLogoPlacement = placement === 'logo-chest-7cm' || placement === 'logo-sleeve-4cm';
+  const isBrandLogoPlacement =
+    placement === 'logo-chest-7cm' ||
+    placement === 'logo-sleeve-4cm' ||
+    placement === 'logo-left-chest' ||
+    placement === 'logo-leg-left';
   const logoFilter = light ? 'brightness(0.12)' : 'invert(1) brightness(0.95)';
 
   // هل يجب عرض منطقة الطباعة في الواجهة الحالية؟
@@ -173,11 +249,31 @@ export default function GarmentMockup({
       ? ideaText.trim().slice(0, 22) + (ideaText.trim().length > 22 ? '…' : '')
       : vibe || 'CUSTOM STUDIO';
 
-    // Brand logo positions: 7 cm collar drop center chest vs 4 cm on sleeve
+    // Brand logo positions: 7 cm chest, 4 cm sleeve, Half-Zip chest side, Wide-Leg front leg
     let brandLogoStyle = null;
     if (isBrandLogoPlacement && view === 'front') {
       const isWideHoodieCut = garmentId === 'oversize' || garmentId === 'stonewashed' || garmentType === 'stonewashed';
-      if (placement === 'logo-sleeve-4cm') {
+      if (placement === 'logo-left-chest') {
+        brandLogoStyle = {
+          position: 'absolute',
+          left: '58.0%',
+          top: '28.5%',
+          width: '6.8%',
+          filter: logoFilter,
+          opacity: 0.94,
+          pointerEvents: 'none',
+        };
+      } else if (placement === 'logo-leg-left') {
+        brandLogoStyle = {
+          position: 'absolute',
+          left: '57.2%',
+          top: '29.0%',
+          width: '7.2%',
+          filter: logoFilter,
+          opacity: 0.94,
+          pointerEvents: 'none',
+        };
+      } else if (placement === 'logo-sleeve-4cm') {
         const sleeveCoords = isWideHoodieCut
           ? { left: '78.6%', top: '80.0%', rot: '-5deg' }
           : garmentId === 'crewneck' || garmentType === 'crewneck'
