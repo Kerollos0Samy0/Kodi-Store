@@ -284,7 +284,7 @@ export default function GarmentMockup({
 
     // Brand logo positions: 7 cm chest, 4 cm sleeve, Half-Zip chest side, Wide-Leg front leg
     let brandLogoStyle = null;
-    if (isBrandLogoPlacement && view === 'front') {
+    if (isBrandLogoPlacement && (view === 'front' || placement === 'logo-leg-left')) {
       const isWideHoodieCut = garmentId === 'oversize' || garmentId === 'stonewashed' || garmentType === 'stonewashed';
       if (placement === 'logo-left-chest') {
         brandLogoStyle = {
@@ -297,11 +297,12 @@ export default function GarmentMockup({
           pointerEvents: 'none',
         };
       } else if (placement === 'logo-leg-left') {
+        const isSecondLook = view === 'back';
         brandLogoStyle = {
           position: 'absolute',
-          left: '60.2%',
-          top: '32.2%',
-          width: '3.9%',
+          left: isSecondLook ? '58.8%' : '60.0%',
+          top: isSecondLook ? '25.2%' : '24.2%',
+          width: isSecondLook ? '4.3%' : '4.6%',
           filter: logoFilter,
           opacity: 0.94,
           pointerEvents: 'none',

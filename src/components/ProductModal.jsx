@@ -117,7 +117,11 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   style={{ padding: '5px 14px', fontSize: '0.78rem' }}
                   onClick={() => setView('front')}
                 >
-                  {t.studio.frontBtn}
+                  {product.mockupGarment === 'wideleg'
+                    ? lang === 'ar'
+                      ? 'شكل 1'
+                      : 'Look 1'
+                    : t.studio.frontBtn}
                 </button>
                 <button
                   type="button"
@@ -125,7 +129,11 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   style={{ padding: '5px 14px', fontSize: '0.78rem' }}
                   onClick={() => setView('back')}
                 >
-                  {t.studio.backBtn}
+                  {product.mockupGarment === 'wideleg'
+                    ? lang === 'ar'
+                      ? 'شكل 2'
+                      : 'Look 2'
+                    : t.studio.backBtn}
                 </button>
               </div>
 
