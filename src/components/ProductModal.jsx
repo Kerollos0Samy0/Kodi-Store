@@ -136,6 +136,20 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
 
             <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)' }}>{pick(product.description)}</p>
 
+            <div
+              style={{
+                background: 'var(--surface-warm)',
+                color: 'var(--ink)',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                padding: '6px 10px',
+                borderRadius: 8,
+                border: '1px solid var(--border)',
+              }}
+            >
+              {t.catalog.fabricBadge}
+            </div>
+
             {product.fitOptions && (
               <div>
                 <div className="field-label">
