@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-export const LANG_STORAGE_KEY = 'kodi_store_lang_v1';
+export const LANG_STORAGE_KEY = 'kodi_store_lang_v2';
 
 export const LanguageContext = createContext(null);
 

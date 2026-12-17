@@ -339,7 +339,7 @@ export async function submitOrderToSupabase({
   shippingCost,
   total,
   hasOnePiece,
-  lang = 'ar',
+  lang = 'en',
 }) {
   const supabase = await getSupabaseClient();
   if (!supabase) {

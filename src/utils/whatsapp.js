@@ -15,7 +15,7 @@ export function buildWhatsAppOrderMessage({
   shippingCost,
   total,
   hasOnePiece,
-  lang = 'ar',
+  lang = 'en',
 }) {
   const isEn = lang === 'en';
   const cur = isEn ? 'EGP' : 'ج.م';

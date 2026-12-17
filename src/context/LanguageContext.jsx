@@ -6,9 +6,9 @@ export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      return saved === 'en' || saved === 'ar' ? saved : 'ar';
+      return saved === 'ar' || saved === 'en' ? saved : 'en';
     } catch {
-      return 'ar';
+      return 'en';
     }
   });
 
@@ -30,7 +30,7 @@ export function LanguageProvider({ children }) {
   const pick = (objOrStr) => {
     if (!objOrStr) return '';
     if (typeof objOrStr === 'string') return objOrStr;
-    return objOrStr[lang] ?? objOrStr.ar ?? objOrStr.en ?? '';
+    return objOrStr[lang] ?? objOrStr.en ?? objOrStr.ar ?? '';
   };
 
   return (
