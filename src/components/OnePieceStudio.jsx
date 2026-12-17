@@ -11,7 +11,7 @@ import {
   Download,
 } from 'lucide-react';
 import { COLORS, ONEPIECE_CONFIG, STORE_CONFIG } from '../data/catalog';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 import {
   DEFAULT_IMAGE_ADJUSTMENTS,
   buildImageFilterCss,

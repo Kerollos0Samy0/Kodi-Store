@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useLanguage } from '../context/languageStore';
 
 function isLightHex(hex) {
   const clean = (hex || '#181818').replace('#', '');
@@ -188,6 +189,7 @@ export default function GarmentMockup({
   maxWidth = null,
 }) {
   const uid = useId().replace(/:/g, '');
+  const { lang } = useLanguage();
   const light = isLightHex(colorHex);
   const strokeColor = light ? 'rgba(20, 18, 16, 0.24)' : 'rgba(255, 255, 255, 0.18)';
   const seamColor = light ? 'rgba(20, 18, 16, 0.16)' : 'rgba(255, 255, 255, 0.14)';
@@ -353,7 +355,7 @@ export default function GarmentMockup({
       >
         <img
           src={photoUrl}
-          alt="معاينة موك أب Kodi"
+          alt={lang === 'ar' ? 'معاينة موك أب Kodi' : 'Kodi Garment Mockup Preview'}
           loading="lazy"
           style={{
             width: '100%',

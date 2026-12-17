@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Calculator, Check } from 'lucide-react';
 import { SIZE_CHARTS, recommendSize } from '../data/sizeCharts';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 
 export default function SizeGuideSection({ initialChartId = 'oversizeHoodie', inModal = false }) {
   const { t, lang, pick } = useLanguage();

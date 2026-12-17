@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X, ShoppingBag, Ruler, Sparkles, ZoomIn, ZoomOut } from 'lucide-react';
 import { COLORS } from '../data/catalog';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 import GarmentMockup from './GarmentMockup';
 
 export default function ProductModal({ product, initialColor, onClose, onAddToCart, onOpenSizeGuide }) {

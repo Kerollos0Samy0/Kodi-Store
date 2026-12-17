@@ -1,6 +1,6 @@
 import { Sparkles, Check, Flame } from 'lucide-react';
 import { PRODUCTS, COLORS } from '../data/catalog';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 import GarmentMockup from './GarmentMockup';
 
 function ShowcasePriceTag({ title, productId, currency }) {

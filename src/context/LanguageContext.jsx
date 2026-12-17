@@ -1,9 +1,6 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { UI_STRINGS } from '../i18n/translations';
-
-const LANG_STORAGE_KEY = 'kodi_store_lang_v1';
-
-const LanguageContext = createContext(null);
+import { LanguageContext, LANG_STORAGE_KEY } from './languageStore';
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
@@ -41,10 +38,4 @@ export function LanguageProvider({ children }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error('useLanguage must be used within LanguageProvider');
-  return ctx;
 }

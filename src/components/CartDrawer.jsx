@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X, Trash2, MessageCircle, Copy, Check, AlertCircle, ShieldCheck } from 'lucide-react';
 import { GOVERNORATES, STORE_CONFIG } from '../data/catalog';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 import { buildWhatsAppOrderMessage, generateOrderId, getWhatsAppUrl } from '../utils/whatsapp';
 import { submitOrderToSupabase, normalizeEgyptPhone, isSupabaseOrdersEnabled } from '../utils/supabaseOrders';
 
@@ -255,7 +255,7 @@ export default function CartDrawer({
                       type="button"
                       onClick={() => onRemoveItem(item.key)}
                       className="cart-remove-btn"
-                      aria-label="Remove item"
+                      aria-label={lang === 'ar' ? 'حذف القطعة' : 'Remove item'}
                     >
                       <Trash2 size={16} />
                     </button>
@@ -293,7 +293,10 @@ export default function CartDrawer({
                   className="text-input"
                   placeholder={t.cart.namePlaceholder}
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (error) setError('');
+                  }}
                   required
                 />
                 <input
@@ -301,7 +304,10 @@ export default function CartDrawer({
                   className="text-input"
                   placeholder={t.cart.phonePlaceholder}
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (error) setError('');
+                  }}
                   required
                 />
 
@@ -321,7 +327,10 @@ export default function CartDrawer({
                   className="textarea-input"
                   placeholder={t.cart.addressPlaceholder}
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                    if (error) setError('');
+                  }}
                   required
                 />
 
@@ -347,13 +356,6 @@ export default function CartDrawer({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
-
-                {error && (
-                  <div className="order-error-msg">
-                    <AlertCircle size={15} />
-                    <span>{error}</span>
-                  </div>
-                )}
               </form>
             </>
           )}
@@ -391,6 +393,13 @@ export default function CartDrawer({
                 {total} {currency}
               </span>
             </div>
+
+            {error && (
+              <div className="order-error-msg" role="alert" style={{ marginBottom: 10 }}>
+                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <span>{error}</span>
+              </div>
+            )}
 
             <button
               type="submit"

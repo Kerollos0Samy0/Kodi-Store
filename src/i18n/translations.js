@@ -1,7 +1,5 @@
 export const UI_STRINGS = {
   ar: {
-    announcement: 'شتاء 26 • متاح {remaining} قطعة OnePiece لشهر {month} • توصيل لجميع المحافظات',
-    months: { ديسمبر: 'ديسمبر', يناير: 'يناير' },
     nav: {
       shop: 'المتجر',
       studio: 'استوديو التصميم',
@@ -177,8 +175,6 @@ export const UI_STRINGS = {
     },
   },
   en: {
-    announcement: 'WINTER 26 • {remaining} ONEPIECE SLOTS LEFT IN {month} • EGYPT-WIDE DELIVERY',
-    months: { ديسمبر: 'DECEMBER', يناير: 'JANUARY' },
     nav: {
       shop: 'Shop',
       studio: 'Custom Studio',

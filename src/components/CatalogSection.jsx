@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PRODUCTS, COLORS } from '../data/catalog';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 import GarmentMockup from './GarmentMockup';
 
 function ProductCard({ product, onOpenQuickShop }) {
@@ -20,48 +20,57 @@ function ProductCard({ product, onOpenQuickShop }) {
       className={`product-card ${isComingSoon ? 'is-coming-soon' : ''}`}
       aria-disabled={isComingSoon || undefined}
     >
-      <div
-        className="product-media has-photo"
-        role={isComingSoon ? undefined : 'button'}
-        tabIndex={isComingSoon ? undefined : 0}
-        onClick={isComingSoon ? undefined : () => onOpenQuickShop(product, previewColor)}
-        onKeyDown={
-          isComingSoon
-            ? undefined
-            : (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onOpenQuickShop(product, previewColor);
-                }
-              }
-        }
-      >
-        <GarmentMockup
-          garmentType={product.mockupGarment}
-          garmentId={product.mockupId || product.mockupGarment}
-          colorId={previewColor}
-          colorHex={activeColorObj.hex}
-          view={product.category === 'printed' || product.mockupGarment === 'wideleg' ? cardView : 'front'}
-          placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'front-back' : 'none'}
-          printImage={defaultPrint?.image || null}
-          frontPrintImage={defaultPrint?.frontImage || null}
-          frontPrintIsBrandLogo={Boolean(defaultPrint?.frontIsBrand)}
-          backPrintImage={defaultPrint?.backImage || defaultPrint?.image || null}
-          ideaText=""
-          showGuide={false}
-          compact
-          flatSurface
-        />
+      <div className="product-media has-photo">
+        {isComingSoon ? (
+          <div className="product-media-trigger">
+            <GarmentMockup
+              garmentType={product.mockupGarment}
+              garmentId={product.mockupId || product.mockupGarment}
+              colorId={previewColor}
+              colorHex={activeColorObj.hex}
+              view={product.category === 'printed' || product.mockupGarment === 'wideleg' ? cardView : 'front'}
+              placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'front-back' : 'none'}
+              printImage={defaultPrint?.image || null}
+              frontPrintImage={defaultPrint?.frontImage || null}
+              frontPrintIsBrandLogo={Boolean(defaultPrint?.frontIsBrand)}
+              backPrintImage={defaultPrint?.backImage || defaultPrint?.image || null}
+              ideaText=""
+              showGuide={false}
+              compact
+              flatSurface
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="product-media-trigger"
+            aria-label={pick(product.name)}
+            onClick={() => onOpenQuickShop(product, previewColor)}
+          >
+            <GarmentMockup
+              garmentType={product.mockupGarment}
+              garmentId={product.mockupId || product.mockupGarment}
+              colorId={previewColor}
+              colorHex={activeColorObj.hex}
+              view={product.category === 'printed' || product.mockupGarment === 'wideleg' ? cardView : 'front'}
+              placement={product.logoOptions ? product.logoOptions[0].id : product.category === 'printed' ? 'front-back' : 'none'}
+              printImage={defaultPrint?.image || null}
+              frontPrintImage={defaultPrint?.frontImage || null}
+              frontPrintIsBrandLogo={Boolean(defaultPrint?.frontIsBrand)}
+              backPrintImage={defaultPrint?.backImage || defaultPrint?.image || null}
+              ideaText=""
+              showGuide={false}
+              compact
+              flatSurface
+            />
+          </button>
+        )}
         <span className="product-badge">{pick(product.badge)}</span>
         {isComingSoon ? (
           <span className="coming-soon-card-tag">{t.catalog.comingSoonBadge}</span>
         ) : (
           product.mockupGarment === 'wideleg' && (
-            <div
-              className="card-view-toggle"
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-            >
+            <div className="card-view-toggle">
               <button
                 type="button"
                 className={`card-view-btn ${cardView === 'front' ? 'active' : ''}`}

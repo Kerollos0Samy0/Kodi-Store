@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
-import { useLanguage } from './context/LanguageContext';
+import { useLanguage } from './context/languageStore';
 import { STORE_CONFIG } from './data/catalog';
 import { deleteCartArtwork, clearCartArtworks } from './utils/artworkCache';
 import { fetchOnePieceMonthlySlots, trackStoreVisit } from './utils/supabaseOrders';
@@ -30,6 +30,7 @@ export default function App() {
   const [sizeModalChart, setSizeModalChart] = useState(null);
   const [toast, setToast] = useState('');
   const [liveSlots, setLiveSlots] = useState(null);
+  const toastTimerRef = useRef(null);
 
   useEffect(() => {
     fetchOnePieceMonthlySlots(STORE_CONFIG.onePieceSlots.total).then((res) => {
@@ -46,9 +47,12 @@ export default function App() {
     }
   }, [cart]);
 
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
+
   const showToast = (msg) => {
+    window.clearTimeout(toastTimerRef.current);
     setToast(msg);
-    setTimeout(() => setToast(''), 2600);
+    toastTimerRef.current = window.setTimeout(() => setToast(''), 2600);
   };
 
   const handleAddToCart = (newItem) => {

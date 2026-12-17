@@ -1,6 +1,6 @@
 import { ShoppingBag, Globe, Moon, Sun } from 'lucide-react';
 import { STORE_CONFIG } from '../data/catalog';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/languageStore';
 import { useTheme } from '../context/themeStore';
 
 export default function Navbar({ cartCount, onOpenCart }) {
