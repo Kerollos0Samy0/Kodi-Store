@@ -256,12 +256,12 @@ export default function GarmentMockup({
       if (frontPrintIsBrandLogo && !uploadedImage) {
         if (placement === 'center-chest') {
           photoZone = isCrew
-            ? { x: 44.5, y: 19.8, w: 11, h: 8 }
-            : { x: 45, y: 27.8, w: 10, h: 7.5 };
+            ? { x: 45.9, y: 19.8, w: 8.2, h: 6.2 }
+            : { x: 46.3, y: 27.8, w: 7.4, h: 5.6 };
         } else {
           photoZone = isCrew
-            ? { x: 54.5, y: 22.5, w: 9, h: 7 }
-            : { x: 54.5, y: 28, w: 9, h: 7 };
+            ? { x: 56.2, y: 22.8, w: 5.0, h: 4.0 }
+            : { x: 56.2, y: 28.6, w: 4.8, h: 3.8 };
         }
       } else if (placement === 'left-chest' || isCoordinatedFrontChestBadge) {
         if (isCrew) {
