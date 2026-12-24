@@ -256,8 +256,8 @@ export default function GarmentMockup({
       if (frontPrintIsBrandLogo && !uploadedImage) {
         if (placement === 'center-chest') {
           photoZone = isCrew
-            ? { x: 44.5, y: 21.5, w: 11, h: 8 }
-            : { x: 45, y: 29.5, w: 10, h: 7.5 };
+            ? { x: 44.5, y: 19.8, w: 11, h: 8 }
+            : { x: 45, y: 27.8, w: 10, h: 7.5 };
         } else {
           photoZone = isCrew
             ? { x: 54.5, y: 22.5, w: 9, h: 7 }
@@ -335,7 +335,7 @@ export default function GarmentMockup({
         };
       } else {
         const isCrew = garmentId === 'crewneck' || garmentType === 'crewneck';
-        const chestTop = isCrew ? '22.0%' : isWideHoodieCut ? '30.0%' : '31.0%';
+        const chestTop = isCrew ? '19.8%' : isWideHoodieCut ? '27.8%' : '28.8%';
         const chestWidth = isCrew ? '8.2%' : '7.4%';
         const chestLeft = isCrew ? '45.9%' : '46.3%';
         brandLogoStyle = {

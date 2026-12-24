@@ -47,7 +47,7 @@ export const SHOW_BUNDLES = false;
 export const BUNDLES = [];
 
 export const LOGO_PLACEMENTS = [
-  { id: 'logo-chest-7cm', label: { ar: 'لوجو نص الصدر (سقوط 7 سم)', en: 'Center Chest Logo (7 cm drop)' } },
+  { id: 'logo-chest-7cm', label: { ar: 'لوجو نص الصدر (7 سم — سقوط 5 سم)', en: 'Center Chest Logo (7 cm • 5 cm drop)' } },
   { id: 'logo-sleeve-4cm', label: { ar: 'لوجو 4 سم على الكم', en: '4 cm Logo on Sleeve' } },
 ];
 
@@ -303,8 +303,8 @@ export const PRODUCTS = [
     name: { ar: 'كرونيك — لوجو Kodi', en: 'Crewneck — Kodi Logo' },
     subtitle: { ar: 'ميلتون اسفنجي 100% قطن تقيل • لوجو صدر أو كم', en: '100% Cotton Heavy Melton • Chest/Sleeve Logo' },
     description: {
-      ar: 'سويت شيرت كرونيك من ميلتون اسفنجي 100% قطن تقيل مبطن مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
-      en: 'Heavyweight 100% cotton spongy melton crewneck finished with the Kodi logo (7 cm drop chest or 4 cm sleeve).',
+      ar: 'سويت شيرت كرونيك من ميلتون اسفنجي 100% قطن تقيل مبطن مع لوجو Kodi الرسمي (مقاس 7 سم سقوط 5 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Heavyweight 100% cotton spongy melton crewneck finished with the Kodi logo (7 cm wide, 5 cm drop chest or 4 cm sleeve).',
     },
     price: 550,
     comparePrice: 650,
@@ -347,8 +347,8 @@ export const PRODUCTS = [
     name: { ar: 'هودي ريجولار — لوجو Kodi', en: 'Regular Hoodie — Kodi Logo' },
     subtitle: { ar: 'ميلتون اسفنجي 100% قطن تقيل • لوجو صدر أو كم', en: '100% Cotton Heavy Melton • Chest/Sleeve Logo' },
     description: {
-      ar: 'هودي بتلبيس ريجولار مظبوط من ميلتون اسفنجي 100% قطن تقيل مبطن مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
-      en: 'Heavyweight 100% cotton spongy melton regular-fit hoodie finished with the Kodi logo (7 cm drop chest or 4 cm sleeve).',
+      ar: 'هودي بتلبيس ريجولار مظبوط من ميلتون اسفنجي 100% قطن تقيل مبطن مع لوجو Kodi الرسمي (مقاس 7 سم سقوط 5 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Heavyweight 100% cotton spongy melton regular-fit hoodie finished with the Kodi logo (7 cm wide, 5 cm drop chest or 4 cm sleeve).',
     },
     price: 600,
     comparePrice: 750,
@@ -391,8 +391,8 @@ export const PRODUCTS = [
     name: { ar: 'هودي أوفر سايز — لوجو Kodi', en: 'Oversized Hoodie — Kodi Logo' },
     subtitle: { ar: 'ميلتون اسفنجي 100% قطن تقيل • لوجو صدر أو كم', en: '100% Cotton Heavy Melton • Chest/Sleeve Logo' },
     description: {
-      ar: 'هودي أوفر سايز بكتف ساقط وقَصّة واسعة من ميلتون اسفنجي 100% قطن تقيل مبطن مع لوجو Kodi الرسمي (سقوط 7 سم بنص الصدر أو 4 سم على الكم).',
-      en: 'Drop-shoulder oversized heavyweight 100% cotton spongy melton hoodie finished with the Kodi logo (7 cm drop chest or 4 cm sleeve).',
+      ar: 'هودي أوفر سايز بكتف ساقط وقَصّة واسعة من ميلتون اسفنجي 100% قطن تقيل مبطن مع لوجو Kodi الرسمي (مقاس 7 سم سقوط 5 سم بنص الصدر أو 4 سم على الكم).',
+      en: 'Drop-shoulder oversized heavyweight 100% cotton spongy melton hoodie finished with the Kodi logo (7 cm wide, 5 cm drop chest or 4 cm sleeve).',
     },
     price: 650,
     comparePrice: 800,
