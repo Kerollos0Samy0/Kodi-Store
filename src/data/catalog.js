@@ -94,7 +94,8 @@ export const PRINT_ALBUM = [
     ar: 'بلا إشارة — NO SIGNAL (KODI)',
     en: 'No Signal — KODI Retro TV',
     image: '/prints/no-signal-back.png',
-    frontImage: '/prints/no-signal-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/no-signal-back.png',
   },
   {
@@ -102,7 +103,8 @@ export const PRINT_ALBUM = [
     ar: 'كاسيت العاصفة — AFTER THE STORM',
     en: 'After The Storm — Cassette',
     image: '/prints/after-storm-tape-back.png',
-    frontImage: '/prints/after-storm-tape-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/after-storm-tape-back.png',
   },
   {
@@ -110,7 +112,8 @@ export const PRINT_ALBUM = [
     ar: 'غارق في الأفكار — LOST IN THOUGHT',
     en: 'Lost In Thought',
     image: '/prints/lost-in-thought-back.png',
-    frontImage: '/prints/lost-in-thought-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/lost-in-thought-back.png',
   },
   {
@@ -118,7 +121,8 @@ export const PRINT_ALBUM = [
     ar: 'خارج الإطار — OUT OF PLACE',
     en: 'Out Of Place',
     image: '/prints/out-of-place-back.png',
-    frontImage: '/prints/out-of-place-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/out-of-place-back.png',
   },
   {
@@ -144,7 +148,8 @@ export const PRINT_ALBUM = [
     ar: 'ثقل الداخل — THE WEIGHT WITHIN',
     en: 'The Weight Within',
     image: '/prints/weight-within-back.png',
-    frontImage: '/prints/weight-within-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/weight-within-back.png',
   },
   {
@@ -152,7 +157,8 @@ export const PRINT_ALBUM = [
     ar: 'الحركة الصامتة — SILENT MOVEMENT',
     en: 'The Silent Movement',
     image: '/prints/silent-movement-back.png',
-    frontImage: '/prints/silent-movement-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/silent-movement-back.png',
   },
   {
@@ -160,7 +166,8 @@ export const PRINT_ALBUM = [
     ar: 'شظايا — FRAGMENTS',
     en: 'Fragments',
     image: '/prints/fragments-back.png',
-    frontImage: '/prints/fragments-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/fragments-back.png',
   },
   {
@@ -168,7 +175,8 @@ export const PRINT_ALBUM = [
     ar: 'استمر في الصعود — KEEP GOING',
     en: 'Keep Going',
     image: '/prints/keep-going-back.png',
-    frontImage: '/prints/keep-going-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/keep-going-back.png',
   },
   {
@@ -176,7 +184,8 @@ export const PRINT_ALBUM = [
     ar: 'في طور التشكّل — بنفسجي',
     en: 'Still Becoming — Floral',
     image: '/prints/still-becoming-floral-back.png',
-    frontImage: '/prints/still-becoming-floral-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/still-becoming-floral-back.png',
   },
   {
@@ -184,7 +193,8 @@ export const PRINT_ALBUM = [
     ar: 'في طور التشكّل — نباتي',
     en: 'Still Becoming — Botanical',
     image: '/prints/still-becoming-green-back.png',
-    frontImage: '/prints/still-becoming-green-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/still-becoming-green-back.png',
   },
   {
@@ -192,7 +202,8 @@ export const PRINT_ALBUM = [
     ar: 'الجانب الآخر — THE OTHER SIDE',
     en: 'The Other Side',
     image: '/prints/the-other-side-back.png',
-    frontImage: '/prints/the-other-side-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/the-other-side-back.png',
   },
   {
@@ -200,7 +211,8 @@ export const PRINT_ALBUM = [
     ar: 'طبيعة الإنسان — HUMAN NATURE',
     en: 'Human Nature — Vitruvian',
     image: '/prints/human-nature-tech-back.png',
-    frontImage: '/prints/human-nature-tech-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/human-nature-tech-back.png',
   },
   {
@@ -208,7 +220,8 @@ export const PRINT_ALBUM = [
     ar: 'طبيعة الإنسان #10 — نيون',
     en: 'Human Nature #10 — Neon',
     image: '/prints/human-nature-neon-back.png',
-    frontImage: '/prints/human-nature-neon-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/human-nature-neon-back.png',
   },
   {
@@ -216,7 +229,8 @@ export const PRINT_ALBUM = [
     ar: 'بعد العاصفة — جليد',
     en: 'After The Storm — Ice',
     image: '/prints/after-storm-ice-back.png',
-    frontImage: '/prints/after-storm-ice-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/after-storm-ice-back.png',
   },
   {
@@ -224,7 +238,8 @@ export const PRINT_ALBUM = [
     ar: 'اكتشف طريقك — FIND YOUR WAY',
     en: 'Find Your Way',
     image: '/prints/find-your-way-back.png',
-    frontImage: '/prints/find-your-way-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/find-your-way-back.png',
   },
   {
@@ -232,7 +247,8 @@ export const PRINT_ALBUM = [
     ar: 'البوصلة الداخلية — INNER COMPASS',
     en: 'Inner Compass',
     image: '/prints/inner-compass-back.png',
-    frontImage: '/prints/inner-compass-front.png',
+    frontImage: '/kodi-logo.png',
+    frontIsBrand: true,
     backImage: '/prints/inner-compass-back.png',
   },
   {

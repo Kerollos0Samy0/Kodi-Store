@@ -253,10 +253,18 @@ export default function GarmentMockup({
 
     let photoZone = { x: 33.5, y: 29, w: 33, h: 27 };
     if (view === 'front') {
-      if (placement === 'left-chest' || isCoordinatedFrontChestBadge) {
-        if (frontPrintIsBrandLogo) {
-          photoZone = { x: 54.5, y: 28, w: 9, h: 7 };
-        } else if (isCrew) {
+      if (frontPrintIsBrandLogo && !uploadedImage) {
+        if (placement === 'center-chest') {
+          photoZone = isCrew
+            ? { x: 44.5, y: 21.5, w: 11, h: 8 }
+            : { x: 45, y: 29.5, w: 10, h: 7.5 };
+        } else {
+          photoZone = isCrew
+            ? { x: 54.5, y: 22.5, w: 9, h: 7 }
+            : { x: 54.5, y: 28, w: 9, h: 7 };
+        }
+      } else if (placement === 'left-chest' || isCoordinatedFrontChestBadge) {
+        if (isCrew) {
           photoZone = { x: 52.5, y: 22.5, w: 15.5, h: 14 };
         } else {
           photoZone = { x: 55.5, y: 27.5, w: 15, h: 13 };
