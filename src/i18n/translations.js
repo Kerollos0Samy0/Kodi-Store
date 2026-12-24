@@ -31,13 +31,13 @@ export const UI_STRINGS = {
       filters: {
         all: 'الكل (10)',
         basics: 'بلوجو Kodi',
-        printed: 'مطبوع جرافيك (قريباً)',
+        printed: 'مطبوع جرافيك',
         stonewashed: 'محجّر',
         sets: 'نص سوستة ووايد ليج',
       },
       groups: {
         printedTitle: 'إصدارات الجرافيك — طباعة DTF ألوان',
-        printedSub: 'تشكيلة الجرافيك تُطرح قريباً — المتاح حالياً قطع لوجو Kodi واستوديو OnePiece',
+        printedSub: 'طباعة DTF ألوان كاملة على الوش والضهر — اختر التصميم واللون والمقاس الآن',
       },
       comingSoonBadge: 'Coming Soon',
       comingSoonTitle: 'قريباً — Coming Soon',
@@ -206,13 +206,13 @@ export const UI_STRINGS = {
       filters: {
         all: 'All (10)',
         basics: 'Kodi Logo',
-        printed: 'Graphic Prints (Soon)',
+        printed: 'Graphic Prints',
         stonewashed: 'Stonewashed',
         sets: 'Half-Zip & Pants',
       },
       groups: {
         printedTitle: 'Graphic Edition — Full-Color DTF Prints',
-        printedSub: 'Dropping soon — shop Kodi Logo Basics or custom OnePiece Studio now',
+        printedSub: 'Full-color DTF prints front & back — choose your artwork, color, and size now',
       },
       comingSoonBadge: 'Coming Soon',
       comingSoonTitle: 'Coming Soon',
