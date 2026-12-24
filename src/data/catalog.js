@@ -289,9 +289,9 @@ export const PRINT_ALBUM = [
 ];
 
 export const PRINT_PLACEMENTS = [
-  { id: 'front-back', view: 'back', label: { ar: 'وش (لوجو 4 سم على الجنب) + ضهر', en: 'Front (4 cm Side Logo) & Back' } },
+  { id: 'front-back', view: 'back', label: { ar: 'وش (لوجو Kodi) + ضهر', en: 'Front (Kodi Logo) & Back' } },
   { id: 'full-back', view: 'back', label: { ar: 'ضهر كامل فقط', en: 'Full Back Only' } },
-  { id: 'center-chest', view: 'front', label: { ar: 'أمامي فقط (لوجو 7 سم — سقوط 5 سم)', en: 'Front Only (7 cm • 5 cm drop)' } },
+  { id: 'center-chest', view: 'front', label: { ar: 'أمامي فقط (لوجو Kodi)', en: 'Front Only (Kodi Logo)' } },
 ];
 
 export const PRODUCTS = [

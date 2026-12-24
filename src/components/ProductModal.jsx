@@ -16,6 +16,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
   const [selectedSize, setSelectedSize] = useState('L');
   const [selectedThemeIdx, setSelectedThemeIdx] = useState(initialPrintIdx);
   const [selectedPrintPlaceIdx, setSelectedPrintPlaceIdx] = useState(0);
+  const [frontLogoPos, setFrontLogoPos] = useState('center');
   const [view, setView] = useState(product.category === 'printed' ? 'back' : 'front');
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 40 });
@@ -58,10 +59,31 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
         ? 'center-chest'
         : 'none';
 
+  const showFrontLogoPosOption =
+    product.category === 'printed' &&
+    Boolean(themeObj?.frontIsBrand) &&
+    printPlaceObj?.id !== 'full-back';
+
+  const frontLogoPosLabel =
+    frontLogoPos === 'side'
+      ? lang === 'ar'
+        ? 'لوجو Kodi على الجنب (4 سم)'
+        : 'Side Kodi Logo (4 cm)'
+      : lang === 'ar'
+        ? 'لوجو Kodi نص الصدر (7 سم — سقوط 5 سم)'
+        : 'Center Chest Kodi Logo (7 cm • 5 cm drop)';
+
   const handleConfirm = () => {
     const title = pick(product.name);
+    const resolvedPlacementLabel = logoObj
+      ? pick(logoObj.label)
+      : printPlaceObj
+        ? showFrontLogoPosOption
+          ? `${pick(printPlaceObj.label)} • ${frontLogoPosLabel}`
+          : pick(printPlaceObj.label)
+        : null;
     onAddToCart({
-      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${logoObj?.id || `${themeObj?.id || 'std'}-${printPlaceObj?.id || 'front'}`}`,
+      key: `${product.id}-${selectedColor}-${effectiveSize}-${selectedFit || 'std'}-${logoObj?.id || `${themeObj?.id || 'std'}-${printPlaceObj?.id || 'front'}-${showFrontLogoPosOption ? frontLogoPos : 'none'}`}`,
       id: product.id,
       title,
       unitPrice: finalPrice,
@@ -69,7 +91,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
       colorName: pick(activeColorObj),
       size: effectiveSize,
       fitLabel: activeFitObj ? pick(activeFitObj.label) : pick(product.fitLabel),
-      placementLabel: logoObj ? pick(logoObj.label) : printPlaceObj ? pick(printPlaceObj.label) : null,
+      placementLabel: resolvedPlacementLabel,
       printTheme: themeObj ? pick(themeObj) : null,
       quantity: 1,
       isOnePiece: false,
@@ -172,6 +194,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   printImage={themeObj?.image || null}
                   frontPrintImage={themeObj?.frontImage || null}
                   frontPrintIsBrandLogo={Boolean(themeObj?.frontIsBrand)}
+                  frontLogoPos={frontLogoPos}
                   backPrintImage={themeObj?.backImage || themeObj?.image || null}
                   ideaText={
                     product.category === 'printed' && themeObj?.id === 'custom'
@@ -336,6 +359,36 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                       {pick(p.label)}
                     </button>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {showFrontLogoPosOption && (
+              <div>
+                <div className="field-label">
+                  <span>{lang === 'ar' ? 'مكان لوجو Kodi على الصدر:' : 'Front Kodi Logo Position:'}</span>
+                </div>
+                <div className="chip-row">
+                  <button
+                    type="button"
+                    className={`chip-btn ${frontLogoPos === 'center' ? 'active' : ''}`}
+                    onClick={() => {
+                      setFrontLogoPos('center');
+                      setView('front');
+                    }}
+                  >
+                    {lang === 'ar' ? 'في النص (7 سم — سقوط 5 سم)' : 'Center (7 cm • 5 cm drop)'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip-btn ${frontLogoPos === 'side' ? 'active' : ''}`}
+                    onClick={() => {
+                      setFrontLogoPos('side');
+                      setView('front');
+                    }}
+                  >
+                    {lang === 'ar' ? 'على الجنب (4 سم)' : 'Side (4 cm)'}
+                  </button>
                 </div>
               </div>
             )}

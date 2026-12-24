@@ -176,6 +176,7 @@ export default function GarmentMockup({
   printImage = null,
   frontPrintImage = null,
   frontPrintIsBrandLogo = false,
+  frontLogoPos = 'center', // 'center' | 'side'
   backPrintImage = null,
   artworkFilter = 'none',
   artworkScale = 100,
@@ -254,14 +255,14 @@ export default function GarmentMockup({
     let photoZone = { x: 33.5, y: 29, w: 33, h: 27 };
     if (view === 'front') {
       if (frontPrintIsBrandLogo && !uploadedImage) {
-        if (placement === 'center-chest') {
-          photoZone = isCrew
-            ? { x: 45.9, y: 19.8, w: 8.2, h: 6.2 }
-            : { x: 46.3, y: 27.8, w: 7.4, h: 5.6 };
-        } else {
+        if (placement === 'left-chest' || frontLogoPos === 'side') {
           photoZone = isCrew
             ? { x: 56.2, y: 22.8, w: 5.0, h: 4.0 }
             : { x: 56.2, y: 28.6, w: 4.8, h: 3.8 };
+        } else {
+          photoZone = isCrew
+            ? { x: 45.9, y: 19.8, w: 8.2, h: 6.2 }
+            : { x: 46.3, y: 27.8, w: 7.4, h: 5.6 };
         }
       } else if (placement === 'left-chest' || isCoordinatedFrontChestBadge) {
         if (isCrew) {
