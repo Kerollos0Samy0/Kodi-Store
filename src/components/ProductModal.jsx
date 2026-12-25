@@ -61,6 +61,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
 
   const showFrontLogoPosOption =
     product.category === 'printed' &&
+    product.mockupGarment === 'crewneck' &&
     Boolean(themeObj?.frontIsBrand) &&
     printPlaceObj?.id !== 'full-back';
 
@@ -194,7 +195,7 @@ export default function ProductModal({ product, initialColor, onClose, onAddToCa
                   printImage={themeObj?.image || null}
                   frontPrintImage={themeObj?.frontImage || null}
                   frontPrintIsBrandLogo={Boolean(themeObj?.frontIsBrand)}
-                  frontLogoPos={frontLogoPos}
+                  frontLogoPos={showFrontLogoPosOption ? frontLogoPos : 'center'}
                   backPrintImage={themeObj?.backImage || themeObj?.image || null}
                   ideaText={
                     product.category === 'printed' && themeObj?.id === 'custom'
