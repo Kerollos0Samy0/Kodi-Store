@@ -95,7 +95,7 @@ export default function App() {
   };
 
   const handleOpenQuickShop = (product, color) => {
-    if (!product || product.category === 'printed') return;
+    if (!product) return;
     setActiveProductModal({ product, color: color || product.defaultColor });
   };
 
